@@ -195,13 +195,17 @@ Plans:
 
 ### Phase 22: Monitor, backup data daily, CI/CD workflow - git workflow; Public pages need strong SEO optimization for the system; Scan logic bugs, slow APIs, and security issues.
 
-**Goal:** [To be planned]
-**Requirements**: TBD
+**Goal:** Production hardening for BuMath LMS — CI/git workflow, daily Supabase backup and restore drill, monitoring, public SEO/Lighthouse gates, and repeatable security/performance scans.
+**Requirements**: PH22-CI-01, PH22-BACKUP-01, PH22-MON-01, PH22-SEO-01, PH22-PERF-01, PH22-SEC-01
 **Depends on:** Phase 21
-**Plans:** 0 plans
+**Plans:** 5 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 22 to break down)
+- [ ] 22-01-PLAN.md — CI/CD and git workflow hardening
+- [ ] 22-02-PLAN.md — Supabase daily backup and restore drill
+- [ ] 22-03-PLAN.md — Monitoring/observability with env-gated Sentry
+- [ ] 22-04-PLAN.md — Public SEO metadata, sitemap, robots, and Lighthouse CI
+- [ ] 22-05-PLAN.md — Logic bug, slow API, and security audit scans
 
 ---
 
