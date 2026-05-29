@@ -3,7 +3,7 @@ phase: 22
 slug: monitor-backup-data-daily-ci-cd-workflow-git-workflow-public-pages-need-strong-seo-optimization-for-the-system-scan-logic-bugs-slow-apis-and-security-issues
 status: draft
 nyquist_compliant: true
-wave_0_complete: false
+wave_0_complete: true
 created: 2026-05-29
 ---
 
@@ -40,28 +40,31 @@ created: 2026-05-29
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
 | 22-01-01 | 01 | 0 | PH22-CI-01 | config/build | `yarn lint && yarn test && yarn build` | partial | pending |
 | 22-01-02 | 01 | 0 | PH22-CI-01 | config review | `grep -n "permissions:" .github/workflows/ci.yml` | partial | pending |
-| 22-02-01 | 02 | 1 | PH22-BACKUP-01 | script/unit | `yarn test scripts/backup-supabase-storage.test.ts` or documented dry run | no W0 | pending |
-| 22-02-02 | 02 | 1 | PH22-BACKUP-01 | workflow review | `grep -n "cron:" .github/workflows/supabase-backup.yml` | no W0 | pending |
-| 22-03-01 | 03 | 1 | PH22-MON-01 | unit | `yarn test src/lib/monitoring/sentry.test.ts` | no W0 | pending |
-| 22-03-02 | 03 | 1 | PH22-MON-01 | build | `yarn build` | partial | pending |
-| 22-04-01 | 04 | 2 | PH22-SEO-01 | unit/build | `yarn test src/lib/seo/routes.test.ts && yarn build` | no W0 | pending |
-| 22-04-02 | 04 | 2 | PH22-PERF-01 | lighthouse | `yarn lhci autorun` after adding script | no W0 | pending |
-| 22-05-01 | 05 | 2 | PH22-SEC-01 | audit/test | `yarn test src/lib/supabase.test.ts src/lib/api/exams.test.ts` | partial | pending |
-| 22-05-02 | 05 | 2 | PH22-SEC-01 | manual advisor | Supabase Security Advisor and Performance Advisor findings documented | external | pending |
+| 22-02-01 | 02 | 1 | PH22-BACKUP-01 | script/unit | `yarn test scripts/backup-supabase-storage.test.ts scripts/upload-encrypted-backup.test.ts` | planned | pending |
+| 22-02-02 | 02 | 1 | PH22-BACKUP-01 | workflow review | `grep -n "upload-encrypted-backup.mjs" .github/workflows/supabase-backup.yml` | planned | pending |
+| 22-03-01 | 03 | 2 | PH22-MON-01 | unit | `yarn test src/lib/monitoring/sentry.test.ts` | planned | pending |
+| 22-03-02 | 03 | 2 | PH22-MON-01 | build | `yarn build` | partial | pending |
+| 22-04-01 | 04 | 3 | PH22-SEO-01 | unit/build | `yarn test src/lib/seo/routes.test.ts src/components/shared/Seo.test.tsx` | planned | pending |
+| 22-04-02 | 04 | 3 | PH22-SEO-01 | prerender | `yarn build && yarn seo:prerender` | planned | pending |
+| 22-06-01 | 06 | 4 | PH22-PERF-01 | lighthouse config | `grep -n "categories:seo" .lighthouserc.cjs` | planned | pending |
+| 22-06-02 | 06 | 4 | PH22-PERF-01 | lighthouse | `yarn lhci autorun` after adding script | planned | pending |
+| 22-05-01 | 05 | 5 | PH22-SEC-01 | audit/test | `yarn test src/lib/supabase.test.ts src/lib/api/exams.test.ts` | partial | pending |
+| 22-05-02 | 05 | 5 | PH22-SEC-01 | manual advisor | Supabase Security Advisor and Performance Advisor findings documented | external | pending |
 
 *Status: pending · green · red · flaky*
 
 ---
 
-## Wave 0 Requirements
+## Wave 0 Validation Foundation
 
-- [ ] `src/lib/seo/routes.ts` and `src/lib/seo/routes.test.ts` - public route metadata source and coverage.
-- [ ] `src/components/shared/Seo.tsx` and route render tests - Helmet title/meta/canonical behavior.
-- [ ] `scripts/generate-sitemap.mjs` - sitemap generation from route metadata.
-- [ ] `scripts/backup-supabase-storage.mjs` and manifest validation - Storage backup coverage.
-- [ ] `.github/workflows/supabase-backup.yml` - daily scheduled backup.
-- [ ] `.lighthouserc.cjs` - Lighthouse CI budgets for public routes.
-- [ ] `src/lib/monitoring/sentry.ts` and `src/lib/monitoring/sentry.test.ts` - env-gated monitoring initialization.
+Wave 0 is the baseline CI/git workflow plan (`22-01`), not a hidden prerequisite implementation bucket. The remaining artifacts are intentionally created by their owning serialized plans:
+
+- [x] `22-01-PLAN.md` defines the baseline CI, branch-protection documentation, and full-suite verification contract.
+- [ ] `22-02-PLAN.md` creates Supabase backup, encrypted S3/R2 upload, and restore-drill verification.
+- [ ] `22-03-PLAN.md` creates env-gated Sentry monitoring and error-boundary verification.
+- [ ] `22-04-PLAN.md` creates shared SEO metadata, sitemap generation, and static prerender verification.
+- [ ] `22-06-PLAN.md` creates Lighthouse CI budgets after prerender output exists.
+- [ ] `22-05-PLAN.md` creates API/security scan verification after package-editing plans complete.
 
 ---
 
