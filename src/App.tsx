@@ -31,9 +31,12 @@ import TaiLieuPage from './pages/TaiLieuPage';
 import TaiLieuAdminPage from './pages/admin/TaiLieuAdminPage';
 import ScrollToTop from "./components/shared/ScrollToTop";
 
+import { AppErrorBoundary } from "./components/shared/AppErrorBoundary";
+
 const queryClient = new QueryClient();
 
 const App = () => (
+  <AppErrorBoundary>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
@@ -72,6 +75,7 @@ const App = () => (
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+  </AppErrorBoundary>
 );
 
 export default App;
