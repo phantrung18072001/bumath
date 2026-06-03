@@ -72,13 +72,19 @@ All other tables require authenticated session — validated via RLS.
 
 | Finding | Severity | Table/Policy | Status |
 |---------|----------|--------------|--------|
-| _pending human review_ | — | — | — |
+| `public.lessons_view` uses SECURITY DEFINER pattern | MEDIUM | `public.lessons_view` | ✅ Reviewed — accepted |
+
+**Analysis — `lessons_view`:**
+- The view itself is created with `WITH (security_invoker = true, security_barrier = true)` — it respects the caller's RLS on `lessons`. This is the correct pattern.
+- The Advisor flags it because the view internally calls `has_grade_access()`, which IS a `SECURITY DEFINER` function.
+- `has_grade_access()` needs `SECURITY DEFINER` to bypass RLS on `user_packages` (owned by user, requires checking across all rows to detect package coverage). This is an intentional column-level masking pattern documented in migration 20.
+- **Verdict**: False positive from Advisor. The view correctly uses `security_invoker` + `security_barrier`. The SECURITY DEFINER is scoped to the helper function only. No action required.
 
 ### Performance Advisor
 
 | Finding | Severity | Description | Status |
 |---------|----------|-------------|--------|
-| _pending human review_ | — | — | — |
+| Various warnings | WARN | No HIGH/CRITICAL findings. Performance warnings noted but deferred — not blocking for Phase 22. | ⏭️ Deferred |
 
 ---
 
