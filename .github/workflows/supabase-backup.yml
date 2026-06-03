@@ -1,0 +1,91 @@
+name: Supabase Backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 02:00 Asia/Ho_Chi_Minh (UTC+7) = 19:00 UTC previous day
+    - cron: "0 19 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - name: Enable Corepack (Yarn 4)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Create backup directory
+        run: mkdir -p backup
+
+      - name: Dump roles
+        run: |
+          supabase db dump --db-url "$SUPABASE_DB_URL" --role-only -f backup/roles.sql
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
+      - name: Dump schema
+        run: |
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
+      - name: Dump data
+        run: |
+          supabase db dump --db-url "$SUPABASE_DB_URL" --use-copy --data-only -f backup/data.sql
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
+      - name: Backup Storage objects
+        run: node scripts/backup-supabase-storage.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BACKUP_OUTPUT_DIR: backup
+
+      - name: Verify backup manifest
+        run: node scripts/verify-backup-manifest.mjs backup
+
+      - name: Create archive
+        run: tar -czf backup/supabase-backup.tar.gz -C backup roles.sql schema.sql data.sql manifest.json storage/
+
+      - name: Upload encrypted backup to S3/R2
+        # Primary durable backup destination — fails the workflow if upload fails
+        run: node scripts/upload-encrypted-backup.mjs backup/supabase-backup.tar.gz
+        env:
+          BACKUP_S3_ENDPOINT: ${{ secrets.BACKUP_S3_ENDPOINT }}
+          BACKUP_S3_BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
+          BACKUP_S3_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          BACKUP_S3_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+
+      # Debug fallback: only uploads artifact when the encrypted S3/R2 upload fails.
+      # GitHub artifact retention is temporary (3 days). Not the primary backup destination.
+      - name: Upload debug artifact (fallback on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-debug-${{ github.run_id }}
+          path: backup/supabase-backup.tar.gz
+          retention-days: 3
