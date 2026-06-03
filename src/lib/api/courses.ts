@@ -110,6 +110,7 @@ export async function fetchAllCourses(): Promise<Course[]> {
     .select('*')
     .eq('is_published', true)
     .order('target_grade', { ascending: true })
+    .limit(500)
   if (error) throw error
   return data as Course[]
 }

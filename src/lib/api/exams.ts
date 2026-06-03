@@ -184,8 +184,7 @@ export async function fetchExamSessionsForAdmin(): Promise<ExamSession[]> {
     .from('exam_sessions')
     .select('*')
     .order('created_at', { ascending: false })
-
-  if (error) mapExamError(error)
+    .limit(200)
   return (data ?? []) as ExamSession[]
 }
 

@@ -15,7 +15,8 @@
     "seo:sitemap": "node scripts/generate-sitemap.mjs",
     "seo:prerender": "node scripts/prerender-public-routes.mjs",
     "build:seo": "yarn build && yarn seo:sitemap && yarn seo:prerender",
-    "lhci": "lhci autorun"
+    "lhci": "lhci autorun",
+    "audit:api": "node scripts/audit-api-queries.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
