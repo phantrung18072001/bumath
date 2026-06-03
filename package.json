@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "ci:local": "yarn lint && yarn test && yarn build"
+    "ci:local": "yarn lint && yarn test && yarn build",
+    "seo:sitemap": "node scripts/generate-sitemap.mjs",
+    "seo:prerender": "node scripts/prerender-public-routes.mjs",
+    "build:seo": "yarn build && yarn seo:sitemap && yarn seo:prerender"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
