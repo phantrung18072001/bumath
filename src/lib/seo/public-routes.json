@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/",
+    "title": "BuMath — Luyện Toán Trực Tuyến Lớp 7, 8, 9 & Ôn Thi Chuyên",
+    "description": "Nền tảng học Toán trực tuyến cho học sinh THCS. Khóa học lớp 7, 8, 9 và ôn thi chuyên Toán với video bài giảng, bài tập và chấm điểm tự động.",
+    "image": "/bumathx.png",
+    "changefreq": "weekly",
+    "priority": "1.0"
+  },
+  {
+    "path": "/gioi-thieu",
+    "title": "Giới Thiệu BuMath — Đội Ngũ Giáo Viên & Phương Pháp Học",
+    "description": "Tìm hiểu về BuMath: đội ngũ giáo viên Toán THCS giàu kinh nghiệm, phương pháp học tập hiệu quả và cam kết chất lượng giảng dạy.",
+    "image": "/bumathx.png",
+    "changefreq": "monthly",
+    "priority": "0.8"
+  },
+  {
+    "path": "/thanh-toan",
+    "title": "Đăng Ký Khóa Học Toán — Học Phí & Thanh Toán | BuMath",
+    "description": "Xem học phí và đăng ký khóa học Toán tại BuMath. Đa dạng gói học phù hợp cho học sinh lớp 7, 8, 9 và ôn thi chuyên Toán.",
+    "image": "/bumathx.png",
+    "changefreq": "monthly",
+    "priority": "0.7"
+  },
+  {
+    "path": "/huong-dan",
+    "title": "Hướng Dẫn Sử Dụng BuMath — Cách Học & Làm Bài Tập",
+    "description": "Hướng dẫn chi tiết cách học Toán trên BuMath: xem video bài giảng, làm bài tập, nộp bài và theo dõi tiến trình học tập.",
+    "image": "/bumathx.png",
+    "changefreq": "monthly",
+    "priority": "0.6"
+  },
+  {
+    "path": "/tai-lieu",
+    "title": "Tài Liệu Toán THCS Miễn Phí — Lớp 7, 8, 9 | BuMath",
+    "description": "Tải miễn phí tài liệu Toán THCS: đề cương, đề thi, bài tập và lời giải cho học sinh lớp 7, 8, 9 và ôn thi chuyên Toán.",
+    "image": "/bumathx.png",
+    "changefreq": "weekly",
+    "priority": "0.8"
+  },
+  {
+    "path": "/danh-muc",
+    "title": "Danh Mục Khóa Học Toán — Lớp 7, 8, 9 & Chuyên | BuMath",
+    "description": "Khám phá toàn bộ khóa học Toán tại BuMath dành cho học sinh lớp 7, 8, 9 và ôn thi chuyên Toán. Học thử miễn phí ngay hôm nay.",
+    "image": "/bumathx.png",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  }
+]

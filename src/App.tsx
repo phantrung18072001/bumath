@@ -30,18 +30,34 @@ import HuongDan from './pages/HuongDan';
 import TaiLieuPage from './pages/TaiLieuPage';
 import TaiLieuAdminPage from './pages/admin/TaiLieuAdminPage';
 import ScrollToTop from "./components/shared/ScrollToTop";
+import { Seo } from "./components/shared/Seo";
+import { HelmetProvider } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
+import { getSeoRoute } from "./lib/seo/routes";
+import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "./lib/seo/structured-data";
 
 import { AppErrorBoundary } from "./components/shared/AppErrorBoundary";
+
+function RouteSeo() {
+  const location = useLocation();
+  const route = getSeoRoute(location.pathname);
+  if (!route) return null;
+  const jsonLd =
+    location.pathname === "/" ? [buildOrganizationJsonLd(), buildWebsiteJsonLd()] : undefined;
+  return <Seo route={route} jsonLd={jsonLd} />;
+}
 
 const queryClient = new QueryClient();
 
 const App = () => (
+  <HelmetProvider>
   <AppErrorBoundary>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <RouteSeo />
         <ScrollToTop />
         <AuthProvider>
           <Routes>
@@ -76,6 +92,7 @@ const App = () => (
     </TooltipProvider>
   </QueryClientProvider>
   </AppErrorBoundary>
+  </HelmetProvider>
 );
 
 export default App;
