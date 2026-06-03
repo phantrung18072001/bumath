@@ -201,12 +201,12 @@ Plans:
 **Plans:** 6 plans
 
 Plans:
-- [ ] 22-01-PLAN.md — CI/CD and git workflow hardening
-- [ ] 22-02-PLAN.md — Supabase daily backup, encrypted S3/R2 storage, and restore drill
-- [ ] 22-03-PLAN.md — Monitoring/observability with env-gated Sentry
-- [ ] 22-04-PLAN.md — Public SEO metadata, sitemap, robots, and prerendered HTML snapshots
-- [ ] 22-05-PLAN.md — Logic bug, slow API, and security audit scans
-- [ ] 22-06-PLAN.md — Lighthouse CI performance and SEO budgets
+- [x] 22-01-PLAN.md — CI/CD and git workflow hardening
+- [x] 22-02-PLAN.md — Supabase daily backup, encrypted S3/R2 storage, and restore drill
+- [x] 22-03-PLAN.md — Monitoring/observability with env-gated Sentry
+- [x] 22-04-PLAN.md — Public SEO metadata, sitemap, robots, and prerendered HTML snapshots
+- [x] 22-05-PLAN.md — Logic bug, slow API, and security audit scans
+- [x] 22-06-PLAN.md — Lighthouse CI performance and SEO budgets
 
 ---
 
