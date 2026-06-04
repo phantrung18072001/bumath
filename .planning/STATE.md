@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Platform Expansion
-status: Milestone complete
-stopped_at: Phase 20 complete, ready to plan Phase 21
-last_updated: "2026-05-26T09:25:51.136Z"
+status: All phases complete — roadmap exhausted
+stopped_at: Phase 22 complete (incl. bundle loading audit add-on)
+last_updated: "2026-06-04T17:23:38.204+07:00"
 progress:
-  total_phases: 8
-  completed_phases: 8
-  total_plans: 28
-  completed_plans: 29
+  total_phases: 9
+  completed_phases: 9
+  total_plans: 35
+  completed_plans: 35
 ---
 
 # Project State
@@ -91,10 +91,10 @@ None.
 
 ### Blockers/Concerns
 
-- Node 18.20.8 in use: pin `@supabase/supabase-js` to 2.78.0 or upgrade Node to 20 LTS
+None. Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
 
 ## Session Continuity
 
-Last session: 2026-05-26T07:27:00Z
-Stopped at: Phase 20 complete, ready to plan Phase 21
+Last session: 2026-07-14T17:31:00+07:00
+Stopped at: Phase 22 complete (incl. bundle loading audit add-on — Tasks 3–6 done). All ROADMAP phases complete. Ready for new milestone or ad-hoc tasks.
 Resume file: None
