@@ -37,6 +37,17 @@ export default defineConfig(({ mode }) => ({
     target: "es2020",
     sourcemap: sentryEnabled,
     cssCodeSplit: true,
+    // Rolldown's codeSplitting.groups promotes shared vendor chunks into the initial
+    // bundle even when all consumers are lazy routes. Suppress modulepreload hints
+    // for heavy vendors that are not needed on the public initial render.
+    modulePreload: {
+      resolveDependencies: (_filename, deps, context) => {
+        if (context.hostType !== "html") {
+          return deps;
+        }
+        return deps.filter((dep) => !/vendor-(katex|dnd)/.test(dep));
+      },
+    },
     // rolldownOptions uses Rolldown's native API (not Rollup-compat shim)
     rolldownOptions: {
       output: {
