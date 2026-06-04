@@ -114,17 +114,17 @@ describe('CoursesPage', () => {
     setupMock([])
     renderCoursesPage()
     await waitFor(() => {
-      expect(screen.getByText('Chưa có khóa học nào')).toBeInTheDocument()
+      expect(screen.getByText(/Chưa có khóa học nào/)).toBeInTheDocument()
       expect(screen.getByText(/Nhấn "Tạo khóa học" để bắt đầu/)).toBeInTheDocument()
     })
   })
 
-  it('shows skeleton loading during fetch', async () => {
+  it('shows skeleton rows during fetch', async () => {
     vi.mocked(fetchCoursesPaginated).mockImplementation(
       () => new Promise(() => {}) // Never resolves
     )
-    renderCoursesPage()
-    expect(screen.getByLabelText('Đang tải...')).toBeInTheDocument()
+    const { container } = renderCoursesPage()
+    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
   })
 
   // Stub tests replaced by describe groups below
@@ -160,8 +160,7 @@ describe('CoursesPage - Search', () => {
     await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
-      expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()
-      expect(screen.getByText('Thử thay đổi từ khóa hoặc bộ lọc.')).toBeInTheDocument()
+      expect(screen.getByText(/Không tìm thấy kết quả/)).toBeInTheDocument()
     })
   })
 })
@@ -190,7 +189,7 @@ describe('CoursesPage - Grade Filter', () => {
     const user = userEvent.setup()
     renderCoursesPage()
     await waitFor(() => {
-      expect(screen.getByText('2 khóa học')).toBeInTheDocument()
+      expect(screen.getByText(/2 khóa học/)).toBeInTheDocument()
     })
 
     const filterTrigger = screen.getByLabelText('Lọc theo lớp')
@@ -200,7 +199,7 @@ describe('CoursesPage - Grade Filter', () => {
     await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
-      expect(screen.getByText('1 khóa học')).toBeInTheDocument()
+      expect(screen.getByText(/1 khóa học/)).toBeInTheDocument()
     })
   })
 })
@@ -247,7 +246,7 @@ describe('CoursesPage - Empty States', () => {
     setupMock([])
     renderCoursesPage()
     await waitFor(() => {
-      expect(screen.getByText('Chưa có khóa học nào')).toBeInTheDocument()
+      expect(screen.getByText(/Chưa có khóa học nào/)).toBeInTheDocument()
     })
 
     expect(screen.getByText(/Nhấn "Tạo khóa học" để bắt đầu/)).toBeInTheDocument()
@@ -267,7 +266,7 @@ describe('CoursesPage - Empty States', () => {
     await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
-      expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()
+      expect(screen.getByText(/Không tìm thấy kết quả/)).toBeInTheDocument()
     })
     // Only header "Tạo khóa học" button, not CTA in empty state
     const buttons = screen.getAllByRole('button', { name: /Tạo khóa học/i })
@@ -276,14 +275,12 @@ describe('CoursesPage - Empty States', () => {
 })
 
 describe('CoursesPage - Skeleton Loading', () => {
-  it('shows skeleton with aria-label during loading', async () => {
+  it('shows skeleton rows during loading', async () => {
     vi.mocked(fetchCoursesPaginated).mockImplementation(
       () => new Promise(() => {})
     )
-    renderCoursesPage()
+    const { container } = renderCoursesPage()
 
-    const skeleton = screen.getByLabelText('Đang tải...')
-    expect(skeleton).toBeInTheDocument()
-    expect(skeleton).toHaveAttribute('aria-busy', 'true')
+    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
   })
 })

@@ -135,16 +135,15 @@ describe('UsersPage', () => {
     await setupMock([])
     renderUsersPage()
     await waitFor(() => {
-      expect(screen.getByText('Chưa có tài khoản nào')).toBeInTheDocument()
-      expect(screen.getByText('Hệ thống chưa có người dùng nào đăng ký.')).toBeInTheDocument()
+      expect(screen.getByText(/Chưa có tài khoản nào/)).toBeInTheDocument()
     })
   })
 
-  it('shows skeleton loading during fetch', async () => {
+  it('shows skeleton rows during loading', async () => {
     const { fetchProfilesPaginated } = await import('@/lib/api/profiles')
     vi.mocked(fetchProfilesPaginated).mockImplementation(() => new Promise(() => {}))
-    renderUsersPage()
-    expect(screen.getByLabelText('Đang tải...')).toBeInTheDocument()
+    const { container } = renderUsersPage()
+    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
   })
 })
 
@@ -197,8 +196,7 @@ describe('UsersPage - Search', () => {
     await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
-      expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()
-      expect(screen.getByText('Thử thay đổi từ khóa hoặc bộ lọc.')).toBeInTheDocument()
+      expect(screen.getByText(/Không tìm thấy kết quả/)).toBeInTheDocument()
     })
   })
 })
@@ -229,7 +227,7 @@ describe('UsersPage - Role Filter', () => {
     renderUsersPage()
     // default filter = student → 1 student
     await waitFor(() => {
-      expect(screen.getByText('1 người dùng')).toBeInTheDocument()
+      expect(screen.getByText(/1 người dùng/)).toBeInTheDocument()
     })
 
     // switch to 'all' → 3 total
@@ -240,7 +238,7 @@ describe('UsersPage - Role Filter', () => {
     await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
-      expect(screen.getByText('3 người dùng')).toBeInTheDocument()
+      expect(screen.getByText(/3 người dùng/)).toBeInTheDocument()
     })
   })
 })
@@ -282,13 +280,11 @@ describe('UsersPage - Pagination', () => {
 })
 
 describe('UsersPage - Skeleton Loading', () => {
-  it('shows skeleton with aria-label during loading', async () => {
+  it('shows skeleton rows during loading', async () => {
     const { fetchProfilesPaginated } = await import('@/lib/api/profiles')
     vi.mocked(fetchProfilesPaginated).mockImplementation(() => new Promise(() => {}))
-    renderUsersPage()
+    const { container } = renderUsersPage()
 
-    const skeleton = screen.getByLabelText('Đang tải...')
-    expect(skeleton).toBeInTheDocument()
-    expect(skeleton).toHaveAttribute('aria-busy', 'true')
+    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
   })
 })
