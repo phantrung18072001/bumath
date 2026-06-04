@@ -139,6 +139,56 @@ The fallback should:
 - avoid layout shifts where possible
 - not import heavy dependencies
 
+## Error Boundary Audit Design
+
+The app currently has `src/components/shared/AppErrorBoundary.tsx`, which wraps the app with `Sentry.ErrorBoundary` and shows a Vietnamese full-screen fallback. This is useful, but the audit should treat ErrorBoundary behavior as its own concern because error boundaries, Sentry capture, and async API error states solve different problems.
+
+### React ErrorBoundary vs Sentry ErrorBoundary
+
+A React ErrorBoundary catches render/lifecycle errors in a React subtree and renders fallback UI. It does not automatically report errors to an external service.
+
+`Sentry.ErrorBoundary` is Sentry's wrapper around the React ErrorBoundary pattern. It catches the same class of React render-tree errors and also reports them to Sentry. The trade-off is that statically importing `Sentry.ErrorBoundary` from `@sentry/react` at the app shell may pull Sentry runtime code into the initial app path.
+
+Both forms do not replace query/mutation/manual async error handling. API failures, rejected promises inside event handlers, timers, and already-caught React Query errors still need explicit loading and error UI.
+
+### Top-Level Boundary
+
+Keep an app-level boundary with Vietnamese fallback copy and a reload action. It protects the app from full render-tree crashes.
+
+Audit whether the current Sentry-backed boundary causes `vendor-sentry` to be preloaded in `dist/index.html`. If it does, replace the static `Sentry.ErrorBoundary` dependency with a custom React ErrorBoundary that:
+
+- renders the same accessible Vietnamese fallback immediately
+- does not statically import `@sentry/react` in the app shell
+- captures errors through a guarded helper or lazy/dynamic Sentry import only when monitoring is configured
+- preserves current tests or updates them to assert fallback behavior and reload action
+
+If `vendor-sentry` is not eagerly loaded, keep the current boundary unless there is another concrete reason to decouple it.
+
+### Route-Level Boundaries
+
+Evaluate whether major lazy-loaded surfaces should have smaller route-level boundaries so one route crash does not always collapse the whole app shell.
+
+Candidate surfaces:
+
+- student course detail
+- mock exam attempt
+- admin exam session detail
+- admin data-heavy pages
+
+Route-level fallback should be smaller than the app-level crash screen and should preserve as much shell/navigation context as practical. It can offer `Tải lại trang` and, where useful, a safe back link.
+
+Do not wrap every small component. Add route-level boundaries only where the route is complex, stateful, or high-impact.
+
+### Async Error Distinction
+
+Document and preserve this distinction during implementation:
+
+- ErrorBoundary handles unexpected React render crashes.
+- `useQuery` / `useMutation` error states handle expected API failures.
+- Manual async handlers handle user-triggered failures with local state/toast/error copy.
+
+Do not hide missing API loading/error states by relying on ErrorBoundary.
+
 ## Verification Design
 
 ### Bundle Verification
@@ -156,6 +206,7 @@ Then verify:
 - `dist/index.html` does not preload `vendor-dnd`
 - `dist/index.html` does not preload `vendor-sentry`
 - if KaTeX CSS is moved out of `src/index.css`, landing/public base CSS still renders correctly
+- if ErrorBoundary is decoupled from static Sentry imports, fallback UI still renders and production Sentry capture remains guarded
 
 ### Loading Verification
 
@@ -164,6 +215,16 @@ For every file changed:
 - run targeted tests if existing tests cover the page/component
 - add or update tests when the loading state is important and practical to test
 - source-audit the changed async paths for `isLoading`, `isPending`, local loading state, or skeleton/loader rendering
+
+### Error Boundary Verification
+
+If ErrorBoundary code changes:
+
+- run `yarn test src/components/shared/AppErrorBoundary.test.tsx`
+- verify fallback heading `Đã có lỗi xảy ra`
+- verify reload action `Tải lại trang`
+- verify app shell no longer statically imports `@sentry/react` if decoupling is required by bundle audit
+- verify `yarn build` still passes
 
 ### Full Verification
 
@@ -183,6 +244,8 @@ In scope:
 - source/build audit for heavy package loading boundaries
 - targeted import/code-splitting fixes proven by the audit
 - loading/skeleton/spinner states for async UI gaps
+- top-level and route-level ErrorBoundary audit
+- targeted ErrorBoundary decoupling from Sentry if build artifacts show unwanted eager Sentry loading
 - lightweight tests or checks for changed behavior
 - implementation summary of audit findings
 
@@ -195,6 +258,7 @@ Out of scope:
 - large route/layout refactors
 - broad visual redesign
 - lowering Lighthouse thresholds or changing deployment strategy
+- wrapping every component in local error boundaries without evidence
 
 ## Success Criteria
 
@@ -204,7 +268,9 @@ The work is complete when:
 - confirmed unwanted preloads are removed
 - all user-visible async API/action paths touched by the audit have loading feedback
 - `Suspense fallback={null}` is replaced by an accessible lightweight fallback
+- app-level ErrorBoundary behavior is preserved
+- Sentry-backed error capture does not force unwanted public-path eager loading, or the reason is documented
+- route-level boundaries are added only where the audit confirms high-impact crash surfaces
 - targeted tests/checks pass
 - `yarn build` passes
 - final summary lists audit findings, fixes made, and any pre-existing verification failures
-
