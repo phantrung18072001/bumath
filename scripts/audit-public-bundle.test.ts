@@ -1,4 +1,7 @@
 import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   findForbiddenPreloads,
@@ -84,5 +87,32 @@ describe("public bundle audit", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toBe("");
     expect(result.stderr).toBe("");
+  });
+
+  it("exits non-zero when the CLI finds forbidden preloads", () => {
+    const repoRoot = process.cwd();
+    const tempDir = mkdtempSync(path.join(tmpdir(), "public-bundle-audit-"));
+    const distDir = path.join(tempDir, "dist");
+    mkdirSync(distDir);
+    writeFileSync(
+      path.join(distDir, "index.html"),
+      '<link rel="modulepreload" href="/assets/vendor-sentry.js">',
+    );
+
+    try {
+      const result = spawnSync(
+        process.execPath,
+        [path.join(repoRoot, "scripts/audit-public-bundle.mjs")],
+        {
+          cwd: tempDir,
+          encoding: "utf8",
+        },
+      );
+
+      expect(result.status).not.toBe(0);
+      expect(result.stderr).toContain("vendor-sentry");
+    } finally {
+      rmSync(tempDir, { force: true, recursive: true });
+    }
   });
 });
