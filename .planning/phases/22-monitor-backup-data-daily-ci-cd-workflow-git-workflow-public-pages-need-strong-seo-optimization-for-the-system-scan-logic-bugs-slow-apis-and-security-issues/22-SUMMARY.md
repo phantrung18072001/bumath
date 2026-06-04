@@ -33,6 +33,22 @@
 - LHCI skips: `third-party-cookies` (Google Fonts CDN), `valid-source-maps` (intentional Sentry-only build)
 - `lessons_view` SECURITY DEFINER Advisor warning: accepted as false positive (view uses `security_invoker=true`)
 
+## Bundle Loading and Async UI Audit (add-on)
+
+Post-phase add-on completed after 22-06.
+
+| Task | Title | Key deliverables |
+|------|-------|-----------------|
+| 1 | Public Bundle Audit Script | `scripts/audit-public-bundle.mjs`, `scripts/audit-public-bundle.test.ts`, `package.json` `audit:bundle:public` script |
+| 2 | Decouple ErrorBoundary from Sentry | `AppErrorBoundary.tsx` custom boundary, `sentry.ts` `captureReactBoundaryError`, dynamic import guard |
+| 3 | Route Fallback + Boundaries | `RouteLoadingFallback.tsx`, `BoundedRoute` in `App.tsx`, 4 routes wrapped, `ErrorFallback` branched styling |
+| 4 | KaTeX out of global CSS | Removed `@import` from `src/index.css`; `vite.config.ts` `modulePreload.resolveDependencies` filter |
+| 5 | Async loading gaps | ConsultationForm spinner, MockExamAttemptPage `isInitialLoading` + autosave + submit feedback, ExamSessionDetailPage per-question upload/delete spinners + save-all spinner |
+
+**Audit result:** `yarn audit:bundle:public` PASS — no forbidden heavy vendor preloads on public initial HTML.
+
+See `docs/operations/bundle-loading-audit.md` for full verification results.
+
 ## Test count delta (Phase 22)
 
 | Plan | Tests added |
@@ -41,4 +57,5 @@
 | 22-04 | +2 SEO tests |
 | 22-05 | +7 audit scanner + 9 security regression = +16 |
 | 22-06 | 0 (LHCI integration test) |
-| **Total** | **+31 tests** |
+| Bundle audit add-on | +8 audit script + 1 RouteLoadingFallback + 1 AppErrorBoundary reset = +10 |
+| **Total** | **+41 tests** |
