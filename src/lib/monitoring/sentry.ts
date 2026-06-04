@@ -29,6 +29,13 @@ export function sanitizeSentryEvent(event: Sentry.Event): Sentry.Event | null {
   return event;
 }
 
+export function captureReactBoundaryError(error: Error, componentStack?: string | null): void {
+  Sentry.withScope((scope) => {
+    scope.setContext("react", { componentStack });
+    Sentry.captureException(error);
+  });
+}
+
 export function initMonitoring(): void {
   const dsn = import.meta.env.VITE_SENTRY_DSN;
   if (!shouldInitMonitoring({ dsn, prod: import.meta.env.PROD })) {

@@ -1,5 +1,14 @@
-import * as Sentry from "@sentry/react";
+import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+
+type ErrorBoundaryProps = {
+  children: ReactNode;
+  fallback: ReactNode;
+};
+
+type ErrorBoundaryState = {
+  hasError: boolean;
+};
 
 function ErrorFallback() {
   return (
@@ -13,10 +22,40 @@ function ErrorFallback() {
   );
 }
 
-export function AppErrorBoundary({ children }: { children: React.ReactNode }) {
-  return (
-    <Sentry.ErrorBoundary fallback={<ErrorFallback />}>
-      {children}
-    </Sentry.ErrorBoundary>
-  );
+function captureBoundaryError(error: Error, errorInfo: ErrorInfo): void {
+  if (!(import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN)) {
+    return;
+  }
+
+  void import("@/lib/monitoring/sentry").then(({ captureReactBoundaryError }) => {
+    captureReactBoundaryError(error, errorInfo.componentStack);
+  });
+}
+
+class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+    captureBoundaryError(error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+
+    return this.props.children;
+  }
+}
+
+export function AppErrorBoundary({ children }: { children: ReactNode }) {
+  return <ErrorBoundary fallback={<ErrorFallback />}>{children}</ErrorBoundary>;
+}
+
+export function RouteErrorBoundary() {
+  return <ErrorFallback />;
 }
