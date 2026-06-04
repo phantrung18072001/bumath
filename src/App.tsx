@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -11,32 +12,33 @@ import { AuthProvider } from "./contexts/AuthContext";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import AdminLayout from "./components/admin/AdminLayout";
 import StudentLayout from "./components/student/StudentLayout";
-import UsersPage from "./pages/admin/UsersPage";
-import CoursesPage from "./pages/admin/CoursesPage";
-import SubmissionsPage from "./pages/admin/SubmissionsPage";
-import GradingPage from "./pages/admin/GradingPage";
-import PackagesPage from "./pages/admin/PackagesPage";
-import StudentCoursesPage from "./pages/student/CoursesPage";
-import StudentCourseDetailPage from "./pages/student/CourseDetailPage";
-import StudentCataloguePage from "./pages/student/CataloguePage";
-import ProfilePage from "./pages/student/ProfilePage";
-import ExamSessionsPage from './pages/admin/ExamSessionsPage';
-import ExamSessionDetailPage from './pages/admin/ExamSessionDetailPage';
-import MockExamsPage from './pages/student/MockExamsPage';
-import MockExamAttemptPage from './pages/student/MockExamAttemptPage';
-import GioiThieu from './pages/GioiThieu';
-import ThanhToan from './pages/ThanhToan';
-import HuongDan from './pages/HuongDan';
-import TaiLieuPage from './pages/TaiLieuPage';
-import TaiLieuAdminPage from './pages/admin/TaiLieuAdminPage';
 import ScrollToTop from "./components/shared/ScrollToTop";
 import { Seo } from "./components/shared/Seo";
 import { HelmetProvider } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { getSeoRoute } from "./lib/seo/routes";
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "./lib/seo/structured-data";
-
 import { AppErrorBoundary } from "./components/shared/AppErrorBoundary";
+
+// Lazy-loaded pages — only bundled when navigated to
+const UsersPage = lazy(() => import("./pages/admin/UsersPage"));
+const CoursesPage = lazy(() => import("./pages/admin/CoursesPage"));
+const SubmissionsPage = lazy(() => import("./pages/admin/SubmissionsPage"));
+const GradingPage = lazy(() => import("./pages/admin/GradingPage"));
+const PackagesPage = lazy(() => import("./pages/admin/PackagesPage"));
+const ExamSessionsPage = lazy(() => import("./pages/admin/ExamSessionsPage"));
+const ExamSessionDetailPage = lazy(() => import("./pages/admin/ExamSessionDetailPage"));
+const TaiLieuAdminPage = lazy(() => import("./pages/admin/TaiLieuAdminPage"));
+const StudentCoursesPage = lazy(() => import("./pages/student/CoursesPage"));
+const StudentCourseDetailPage = lazy(() => import("./pages/student/CourseDetailPage"));
+const StudentCataloguePage = lazy(() => import("./pages/student/CataloguePage"));
+const ProfilePage = lazy(() => import("./pages/student/ProfilePage"));
+const MockExamsPage = lazy(() => import("./pages/student/MockExamsPage"));
+const MockExamAttemptPage = lazy(() => import("./pages/student/MockExamAttemptPage"));
+const GioiThieu = lazy(() => import("./pages/GioiThieu"));
+const ThanhToan = lazy(() => import("./pages/ThanhToan"));
+const HuongDan = lazy(() => import("./pages/HuongDan"));
+const TaiLieuPage = lazy(() => import("./pages/TaiLieuPage"));
 
 function RouteSeo() {
   const location = useLocation();
@@ -60,7 +62,8 @@ const App = () => (
         <RouteSeo />
         <ScrollToTop />
         <AuthProvider>
-          <Routes>
+          <Suspense fallback={null}>
+            <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/dang-nhap" element={<Login />} />
             <Route path="/dang-ky" element={<Register />} />
@@ -86,7 +89,8 @@ const App = () => (
             <Route path="/danh-muc" element={<StudentCataloguePage />} />
             <Route path="/ho-so" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
-          </Routes>
+            </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

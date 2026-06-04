@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Comic+Neue:wght@400;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
 @import url('katex/dist/katex.min.css');
 @tailwind base;
 @tailwind components;
@@ -198,10 +197,10 @@
     --primary-foreground: 0 0% 100%;
 
     --secondary: 200 80% 50%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary-foreground: 20 30% 12%;
 
     --muted: 30 20% 94%;
-    --muted-foreground: 20 10% 45%;
+    --muted-foreground: 20 10% 40%;
 
     --accent: 245 100% 97%;
     --accent-foreground: 245 70% 42%;

@@ -6,11 +6,11 @@ module.exports = {
       staticDistDir: "./dist",
       url: [
         "/",
-        "/gioi-thieu",
-        "/thanh-toan",
-        "/huong-dan",
-        "/tai-lieu",
-        "/danh-muc",
+        "/gioi-thieu/",
+        "/thanh-toan/",
+        "/huong-dan/",
+        "/tai-lieu/",
+        "/danh-muc/",
       ],
       numberOfRuns: 1,
       settings: {

@@ -9,7 +9,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link to="/" className="mb-3 flex items-center gap-2">
-              <img src={`${import.meta.env.BASE_URL}bumathx.png`} alt="BuMath-X" className="h-9 w-9 rounded-lg object-cover" />
+              <img src={`${import.meta.env.BASE_URL}bumathx.webp`} alt="" className="h-9 w-9 rounded-lg object-cover" />
               <span className="text-lg font-extrabold">
                 Bu<span className="text-primary">Math</span>-X
               </span>
@@ -21,7 +21,7 @@ const Footer = () => {
 
           {/* Links */}
           <div>
-            <h4 className="mb-3 font-bold">Khóa học</h4>
+            <h3 className="mb-3 font-bold">Khóa học</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {([['grade_7', 7], ['grade_8', 8], ['grade_9', 9]] as const).map(([grade, l]) => (
                 <li key={grade}>
@@ -35,7 +35,7 @@ const Footer = () => {
 
           {/* Programs */}
           <div>
-            <h4 className="mb-3 font-bold">Chương trình</h4>
+            <h3 className="mb-3 font-bold">Chương trình</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link to="/danh-muc?lop=advanced" className="transition-colors hover:text-primary">Ôn thi chuyên</Link></li>
               <li><Link to="/danh-muc" className="transition-colors hover:text-primary">Học cơ bản</Link></li>
@@ -45,7 +45,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="mb-3 font-bold">Liên hệ</h4>
+            <h3 className="mb-3 font-bold">Liên hệ</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-primary" /> 0379 172 879
