@@ -18,7 +18,8 @@ import { HelmetProvider } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { getSeoRoute } from "./lib/seo/routes";
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "./lib/seo/structured-data";
-import { AppErrorBoundary } from "./components/shared/AppErrorBoundary";
+import { AppErrorBoundary, RouteErrorBoundary } from "./components/shared/AppErrorBoundary";
+import { RouteLoadingFallback } from "./components/shared/RouteLoadingFallback";
 
 // Lazy-loaded pages — only bundled when navigated to
 const UsersPage = lazy(() => import("./pages/admin/UsersPage"));
@@ -51,6 +52,10 @@ function RouteSeo() {
 
 const queryClient = new QueryClient();
 
+function routeBoundary(children: React.ReactNode) {
+  return <RouteErrorBoundary>{children}</RouteErrorBoundary>;
+}
+
 const App = () => (
   <HelmetProvider>
   <AppErrorBoundary>
@@ -62,7 +67,7 @@ const App = () => (
         <RouteSeo />
         <ScrollToTop />
         <AuthProvider>
-          <Suspense fallback={null}>
+          <Suspense fallback={<RouteLoadingFallback />}>
             <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/dang-nhap" element={<Login />} />
@@ -74,18 +79,18 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="/quan-tri/nguoi-dung" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><UsersPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/khoa-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><CoursesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/khoa-hoc/:courseSlug" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout fullBleed><StudentCourseDetailPage isAdmin /></AdminLayout></StudentLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/khoa-hoc/:courseSlug" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout fullBleed>{routeBoundary(<StudentCourseDetailPage isAdmin />)}</AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/goi-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><PackagesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/bai-nop" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><SubmissionsPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/bai-nop/:submissionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><GradingPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
 
             <Route path="/quan-tri/tai-lieu" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><TaiLieuAdminPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/de-thi" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><ExamSessionsPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><ExamSessionDetailPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout>{routeBoundary(<ExamSessionDetailPage />)}</AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/de-thi" element={<ProtectedRoute><MockExamsPage /></ProtectedRoute>} />
-            <Route path="/de-thi/:sessionId" element={<ProtectedRoute><MockExamAttemptPage /></ProtectedRoute>} />
+            <Route path="/de-thi/:sessionId" element={<ProtectedRoute>{routeBoundary(<MockExamAttemptPage />)}</ProtectedRoute>} />
             <Route path="/khoa-hoc" element={<ProtectedRoute><StudentCoursesPage /></ProtectedRoute>} />
-            <Route path="/khoa-hoc/:courseSlug" element={<StudentCourseDetailPage />} />
+            <Route path="/khoa-hoc/:courseSlug" element={routeBoundary(<StudentCourseDetailPage />)} />
             <Route path="/danh-muc" element={<StudentCataloguePage />} />
             <Route path="/ho-so" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
