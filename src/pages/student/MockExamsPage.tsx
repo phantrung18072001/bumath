@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { CalendarDays } from 'lucide-react'
@@ -61,7 +62,7 @@ export default function MockExamsPage() {
       grade: filters.grade,
     }),
   })
-  const sessions = data?.data ?? []
+  const sessions = useMemo(() => data?.data ?? [], [data])
   const totalCount = data?.total ?? 0
 
   // Auto-refetch when any open session's ends_at passes

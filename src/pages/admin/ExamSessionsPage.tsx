@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -78,7 +78,7 @@ export default function ExamSessionsPage() {
       grade: appliedFilters.gradeFilter,
     }),
   })
-  const sessions = data?.data ?? []
+  const sessions = useMemo(() => data?.data ?? [], [data])
   const totalCount = data?.total ?? 0
   const totalPages = Math.ceil(totalCount / pageSize)
 
