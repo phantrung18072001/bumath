@@ -71,13 +71,15 @@ describe("AppErrorBoundary", () => {
 });
 
 describe("RouteErrorBoundary", () => {
-  it("renders the route fallback", () => {
-    render(<RouteErrorBoundary />);
+  it("renders the route fallback when a child throws", () => {
+    render(
+      <RouteErrorBoundary>
+        <BrokenChild />
+      </RouteErrorBoundary>
+    );
 
-    expect(screen.getByText("Đã có lỗi xảy ra")).toBeInTheDocument();
-    expect(
-      screen.getByText("Vui lòng tải lại trang hoặc quay lại sau.")
-    ).toBeInTheDocument();
+    expect(screen.getByText("Không thể hiển thị nội dung này")).toBeInTheDocument();
+    expect(screen.queryByText("Đã có lỗi xảy ra")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tải lại trang" })).toBeInTheDocument();
   });
 });

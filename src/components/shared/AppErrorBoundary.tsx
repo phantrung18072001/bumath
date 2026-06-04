@@ -1,22 +1,30 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Component, type ErrorInfo } from "react";
+import type React from "react";
 import { Button } from "@/components/ui/button";
 
 type ErrorBoundaryProps = {
-  children: ReactNode;
-  fallback: ReactNode;
+  children: React.ReactNode;
+  fallback: React.ReactNode;
 };
 
 type ErrorBoundaryState = {
   hasError: boolean;
 };
 
-function ErrorFallback() {
+type ErrorBoundaryVariant = "app" | "route";
+
+function ErrorFallback({ variant }: { variant: ErrorBoundaryVariant }) {
+  const title =
+    variant === "route" ? "Không thể hiển thị nội dung này" : "Đã có lỗi xảy ra";
+  const message =
+    variant === "route"
+      ? "Vui lòng tải lại trang hoặc thử lại sau."
+      : "Vui lòng tải lại trang hoặc quay lại sau.";
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
-      <h1 className="text-2xl font-bold text-destructive">Đã có lỗi xảy ra</h1>
-      <p className="text-muted-foreground">
-        Vui lòng tải lại trang hoặc quay lại sau.
-      </p>
+      <h1 className="text-2xl font-bold text-destructive">{title}</h1>
+      <p className="text-muted-foreground">{message}</p>
       <Button onClick={() => window.location.reload()}>Tải lại trang</Button>
     </div>
   );
@@ -52,10 +60,24 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   }
 }
 
-export function AppErrorBoundary({ children }: { children: ReactNode }) {
-  return <ErrorBoundary fallback={<ErrorFallback />}>{children}</ErrorBoundary>;
+function ErrorBoundaryBase({
+  children,
+  variant,
+}: {
+  children: React.ReactNode;
+  variant: ErrorBoundaryVariant;
+}) {
+  return (
+    <ErrorBoundary fallback={<ErrorFallback variant={variant} />}>
+      {children}
+    </ErrorBoundary>
+  );
 }
 
-export function RouteErrorBoundary() {
-  return <ErrorFallback />;
+export function AppErrorBoundary({ children }: { children: React.ReactNode }) {
+  return <ErrorBoundaryBase variant="app">{children}</ErrorBoundaryBase>;
+}
+
+export function RouteErrorBoundary({ children }: { children: React.ReactNode }) {
+  return <ErrorBoundaryBase variant="route">{children}</ErrorBoundaryBase>;
 }
