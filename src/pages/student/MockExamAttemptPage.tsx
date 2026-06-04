@@ -9,6 +9,7 @@ import StudentLayout from '@/components/student/StudentLayout'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import ExamCountdown from '@/components/student/ExamCountdown'
 import { Button } from '@/components/ui/button'
+import { Loader2 } from 'lucide-react'
 import {
   fetchExamSessionById,
   fetchExamQuestions,
@@ -40,7 +41,7 @@ export default function MockExamAttemptPage() {
     queryFn: () => fetchExamQuestions(sessionId),
     enabled: !!sessionId && !isAttemptLoading,
   })
-  const { data: session } = useQuery({
+  const { data: session, isLoading: isSessionLoading } = useQuery({
     queryKey: ['student', 'exam-session', sessionId],
     queryFn: () => fetchExamSessionById(sessionId),
     enabled: !!sessionId && !isAttemptLoading,
@@ -52,6 +53,7 @@ export default function MockExamAttemptPage() {
       saveExamAttemptAnswers(attemptId, payload),
   })
   const submitMutation = useMutation({ mutationFn: submitExamAttempt })
+  const isInitialLoading = isAttemptLoading || isSessionLoading || isQuestionsLoading
 
   // Keep ref in sync so the debounced save effect never has stale closure
   useEffect(() => { saveMutateRef.current = saveMutation.mutate })
@@ -173,7 +175,7 @@ export default function MockExamAttemptPage() {
           <Alert variant="destructive"><AlertDescription>{errorMessage}</AlertDescription></Alert>
         ) : null}
 
-        {isQuestionsLoading ? (
+        {isInitialLoading ? (
           <div className="space-y-4">
             {Array.from({ length: 3 }).map((_, index) => (
               <div key={index} className="rounded-xl border border-slate-200 bg-white p-5">
@@ -189,7 +191,7 @@ export default function MockExamAttemptPage() {
           </div>
         ) : null}
 
-        {!isQuestionsLoading ? (
+        {!isInitialLoading ? (
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-none md:p-5">
               <div className="space-y-4">
@@ -299,8 +301,15 @@ export default function MockExamAttemptPage() {
                         Đề thi đã đóng. Không thể nộp bài.
                       </div>
                     ) : null}
+                    {saveMutation.isPending ? (
+                      <p className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                        Đang lưu nháp...
+                      </p>
+                    ) : null}
                     {!isExpired && !errorMessage ? (
-                      <Button onClick={() => handleSubmit()} disabled={!attemptId || submitMutation.isPending} className="w-full">
+                      <Button onClick={() => handleSubmit()} disabled={!attemptId || submitMutation.isPending} className="w-full gap-2">
+                        {submitMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
                         {submitMutation.isPending ? 'Đang nộp...' : 'Nộp bài'}
                       </Button>
                     ) : null}
