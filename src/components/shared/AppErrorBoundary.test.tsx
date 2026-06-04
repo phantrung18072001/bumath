@@ -37,27 +37,28 @@ describe("AppErrorBoundary", () => {
   it("reloads the page from the fallback button", async () => {
     const user = userEvent.setup();
     const reload = vi.fn();
-    const originalLocation = window.location;
+    const originalLocationDescriptor = Object.getOwnPropertyDescriptor(window, "location");
 
     Object.defineProperty(window, "location", {
       configurable: true,
-      value: { ...originalLocation, reload },
+      value: { ...window.location, reload },
     });
 
-    render(
-      <AppErrorBoundary>
-        <BrokenChild />
-      </AppErrorBoundary>
-    );
+    try {
+      render(
+        <AppErrorBoundary>
+          <BrokenChild />
+        </AppErrorBoundary>
+      );
 
-    await user.click(screen.getByRole("button", { name: "Tải lại trang" }));
+      await user.click(screen.getByRole("button", { name: "Tải lại trang" }));
 
-    expect(reload).toHaveBeenCalledTimes(1);
-
-    Object.defineProperty(window, "location", {
-      configurable: true,
-      value: originalLocation,
-    });
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally {
+      if (originalLocationDescriptor) {
+        Object.defineProperty(window, "location", originalLocationDescriptor);
+      }
+    }
   });
 
   it("renders children when no error is thrown", () => {

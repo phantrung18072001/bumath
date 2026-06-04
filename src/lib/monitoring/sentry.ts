@@ -5,6 +5,7 @@ export function shouldInitMonitoring({ dsn, prod }: { dsn?: string; prod: boolea
 }
 
 const PII_FIELDS = ["phone", "sdt", "full_name", "submission", "answer", "file_url"];
+let monitoringInitialized = false;
 
 export function sanitizeSentryEvent(event: Sentry.Event): Sentry.Event | null {
   // Remove user identity
@@ -34,6 +35,8 @@ export function captureReactBoundaryError(error: unknown, componentStack?: strin
     return;
   }
 
+  initMonitoring();
+
   Sentry.withScope((scope) => {
     if (componentStack) {
       scope.setContext("react", { componentStack });
@@ -44,7 +47,7 @@ export function captureReactBoundaryError(error: unknown, componentStack?: strin
 
 export function initMonitoring(): void {
   const dsn = import.meta.env.VITE_SENTRY_DSN;
-  if (!shouldInitMonitoring({ dsn, prod: import.meta.env.PROD })) {
+  if (!shouldInitMonitoring({ dsn, prod: import.meta.env.PROD }) || monitoringInitialized) {
     return;
   }
 
@@ -54,4 +57,5 @@ export function initMonitoring(): void {
     tracesSampleRate: 0.1,
     beforeSend: sanitizeSentryEvent,
   });
+  monitoringInitialized = true;
 }
