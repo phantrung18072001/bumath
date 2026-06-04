@@ -16,7 +16,8 @@
     "seo:prerender": "node scripts/prerender-public-routes.mjs",
     "build:seo": "yarn build && yarn seo:sitemap && yarn seo:prerender",
     "lhci": "lhci autorun",
-    "audit:api": "node scripts/audit-api-queries.mjs"
+    "audit:api": "node scripts/audit-api-queries.mjs",
+    "audit:bundle:public": "node scripts/audit-public-bundle.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
