@@ -7,7 +7,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 
 // ---- Hoisted vars (before vi.mock hoisting) -----------------------------------
 const { removeChannelSpy, channelNamesSpy, capturedCallbacksRef, mockProfileRef } = vi.hoisted(() => {
-  const capturedCallbacksRef = { current: [] as Array<(payload: any) => void> }
+  const capturedCallbacksRef = { current: [] as Array<(payload: unknown) => void> }
   const mockProfileRef = { current: { id: 'user-1', role: 'teacher' as 'student' | 'teacher' | 'admin', full_name: 'T' } }
   return {
     removeChannelSpy: vi.fn(),
@@ -20,7 +20,7 @@ const { removeChannelSpy, channelNamesSpy, capturedCallbacksRef, mockProfileRef 
 // ---- Supabase mock -----------------------------------------------------------
 vi.mock('@/lib/supabase', () => {
   const channelMock = {
-    on: (_event: any, _filter: any, cb: any) => {
+    on: (_event: unknown, _filter: unknown, cb: (payload: unknown) => void) => {
       capturedCallbacksRef.current.push(cb)
       return channelMock
     },
@@ -60,7 +60,7 @@ vi.mock('@/lib/supabase', () => {
       auth: {
         getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'user-1' } }, error: null }),
         signOut: vi.fn().mockResolvedValue({}),
-        onAuthStateChange: vi.fn((cb: any) => {
+        onAuthStateChange: vi.fn((cb: (event: string, session: { user: { id: string } } | null) => void) => {
           setTimeout(() => cb('SIGNED_IN', { user: { id: 'user-1' } }), 0)
           return { data: { subscription: { unsubscribe: vi.fn() } } }
         }),
@@ -78,10 +78,10 @@ const chatApi = {
 }
 
 vi.mock('@/lib/api/lesson-chat', () => ({
-  fetchMessages: (...args: any[]) => chatApi.fetchMessages(...args),
-  sendMessage: (...args: any[]) => chatApi.sendMessage(...args),
-  markChatRead: (...args: any[]) => chatApi.markChatRead(...args),
-  deleteMessage: (...args: any[]) => chatApi.deleteMessage(...args),
+  fetchMessages: (...args: unknown[]) => chatApi.fetchMessages(...args),
+  sendMessage: (...args: unknown[]) => chatApi.sendMessage(...args),
+  markChatRead: (...args: unknown[]) => chatApi.markChatRead(...args),
+  deleteMessage: (...args: unknown[]) => chatApi.deleteMessage(...args),
 }))
 
 // ---- Helper ------------------------------------------------------------------
