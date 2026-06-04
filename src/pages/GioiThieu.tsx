@@ -140,7 +140,7 @@ const GioiThieu = () => {
                   <div className="md:col-span-2 bg-gradient-to-br from-primary/20 to-amber-100/60 flex flex-col items-center justify-center py-12 px-8 gap-4">
                     <div className="w-40 h-40 rounded-full border-4 border-primary/30 overflow-hidden shadow-lg bg-white">
                       <img
-                        src="/bumathx.png"
+                        src="/bumathx.webp"
                         alt="Thầy Hoàng Anh - giáo viên BuMath-X"
                         className="w-full h-full object-cover"
                         loading="lazy"

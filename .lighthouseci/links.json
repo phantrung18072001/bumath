@@ -1,0 +1,8 @@
+{
+  "http://localhost:44915/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1780539110585-94625.report.html",
+  "http://localhost:44915/gioi-thieu/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1780539112102-85011.report.html",
+  "http://localhost:44915/thanh-toan/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1780539113720-3294.report.html",
+  "http://localhost:44915/huong-dan/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1780539115223-31424.report.html",
+  "http://localhost:44915/tai-lieu/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1780539116705-51257.report.html",
+  "http://localhost:44915/danh-muc/": "https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/reports/1780539118138-26988.report.html"
+}

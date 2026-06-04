@@ -34,7 +34,37 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    target: 'es2020',
+    target: "es2020",
     sourcemap: sentryEnabled,
+    cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        // Manual chunks: split heavy vendor libs so each route only loads what it needs
+        manualChunks(id) {
+          // KaTeX (~390KB) — only needed in exam/lesson pages
+          if (id.includes("node_modules/katex")) return "vendor-katex";
+          // heic2any (~1.3MB) — only needed in grading/submission pages
+          if (id.includes("node_modules/heic2any")) return "vendor-heic";
+          // Framer Motion — animations, not needed in admin flows
+          if (id.includes("node_modules/framer-motion")) return "vendor-motion";
+          // Radix UI primitives — shared UI components
+          if (id.includes("node_modules/@radix-ui")) return "vendor-radix";
+          // TanStack Query — data fetching
+          if (id.includes("node_modules/@tanstack")) return "vendor-query";
+          // React core — always needed
+          if (
+            id.includes("node_modules/react/") ||
+            id.includes("node_modules/react-dom/") ||
+            id.includes("node_modules/react-router")
+          )
+            return "vendor-react";
+          // Sentry — error monitoring, not on critical path
+          if (id.includes("node_modules/@sentry")) return "vendor-sentry";
+          // DND / sortable — admin-only
+          if (id.includes("node_modules/@dnd-kit") || id.includes("node_modules/sortablejs"))
+            return "vendor-dnd";
+        },
+      },
+    },
   },
 }));

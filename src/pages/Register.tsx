@@ -149,7 +149,7 @@ export default function Register() {
           transition={{ duration: 0.5, ease: 'easeOut' }}
         >
           <div className="bg-white rounded-2xl p-2 shadow-2xl">
-            <img src="/bumathx.png" alt="BuMath-X logo" className="h-32 w-auto rounded-xl" />
+            <img src="/bumathx.webp" alt="BuMath-X logo" className="h-32 w-auto rounded-xl" />
           </div>
         </motion.div>
 
