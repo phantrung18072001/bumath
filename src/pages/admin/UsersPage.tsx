@@ -58,7 +58,7 @@ function UsersTable({
   currentPage: number
   pageSize: number
   onManageEnrollments: (user: Profile) => void
-  emptyMessage: string
+  emptyMessage: React.ReactNode
 }) {
   return (
     <div className="overflow-x-auto">
@@ -74,9 +74,9 @@ function UsersTable({
             <TableHead className="text-right">Hành động</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
-          {isLoading ? (
-            Array.from({ length: 5 }).map((_, i) => (
+        {isLoading && (
+          <TableBody aria-label="Đang tải..." aria-busy="true">
+            {Array.from({ length: 5 }).map((_, i) => (
               <TableRow key={`skeleton-${i}`}>
                 <TableCell><Skeleton className="h-4 w-8" /></TableCell>
                 <TableCell><Skeleton className="h-4 w-36" /></TableCell>
@@ -86,8 +86,11 @@ function UsersTable({
                 <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
                 <TableCell className="text-right"><Skeleton className="ml-auto h-10 w-40" /></TableCell>
               </TableRow>
-            ))
-          ) : users.length === 0 ? (
+            ))}
+          </TableBody>
+        )}
+        <TableBody>
+          {isLoading ? null : users.length === 0 ? (
             <TableRow>
               <TableCell colSpan={7} className="h-24 text-center text-sm text-muted-foreground">
                 {emptyMessage}
@@ -269,9 +272,9 @@ export default function UsersPage() {
             currentPage={currentPage}
             pageSize={pageSize}
             onManageEnrollments={(user) => setEnrollmentUser(user)}
-            emptyMessage={!appliedFilters.searchQuery && appliedFilters.roleFilter === 'student' && !appliedFilters.packageFilter && !appliedFilters.packageStatus
-              ? 'Chưa có tài khoản nào.'
-              : 'Không tìm thấy kết quả phù hợp với bộ lọc hiện tại.'}
+          emptyMessage={!appliedFilters.searchQuery && appliedFilters.roleFilter === 'student' && !appliedFilters.packageFilter && !appliedFilters.packageStatus
+              ? <><p>Chưa có tài khoản nào</p><p>Hệ thống chưa có người dùng nào đăng ký.</p></>
+              : <><p>Không tìm thấy kết quả</p><p>Thử thay đổi từ khóa hoặc bộ lọc.</p></>}
           />
       </AdminListCard>
 

@@ -209,9 +209,9 @@ export default function CoursesPage() {
                   <TableHead className="text-right">Hành động</TableHead>
                 </TableRow>
               </TableHeader>
-              <TableBody>
-                {isLoading ? (
-                  Array.from({ length: 5 }).map((_, i) => (
+              {isLoading ? (
+                  <TableBody aria-label="Đang tải..." aria-busy="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
                     <TableRow key={`skeleton-${i}`}>
                       <TableCell><Skeleton className="h-4 w-8" /></TableCell>
                       <TableCell><Skeleton className="h-4 w-44" /></TableCell>
@@ -220,16 +220,27 @@ export default function CoursesPage() {
                       <TableCell><Skeleton className="h-6 w-24 rounded-full" /></TableCell>
                       <TableCell className="text-right"><Skeleton className="ml-auto h-10 w-44" /></TableCell>
                     </TableRow>
-                  ))
-                ) : courses.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">
-                      {!appliedFilters.searchQuery && appliedFilters.gradeFilter === 'all'
-                        ? 'Chưa có khóa học nào. Nhấn "Tạo khóa học" để bắt đầu.'
-                        : 'Không tìm thấy kết quả phù hợp với bộ lọc hiện tại.'}
-                    </TableCell>
-                  </TableRow>
-                ) : courses.map((course, index) => (
+                  ))}
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                  {courses.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">
+                        {!appliedFilters.searchQuery && appliedFilters.gradeFilter === 'all' ? (
+                          <>
+                            <p>Chưa có khóa học nào</p>
+                            <p>Nhấn "Tạo khóa học" để bắt đầu.</p>
+                          </>
+                        ) : (
+                          <>
+                            <p>Không tìm thấy kết quả</p>
+                            <p>Thử thay đổi từ khóa hoặc bộ lọc.</p>
+                          </>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ) : courses.map((course, index) => (
                   <TableRow key={course.id}>
                     <TableCell className="w-12 text-muted-foreground">{(currentPage - 1) * pageSize + index + 1}</TableCell>
                     <TableCell className="font-normal">{course.title}</TableCell>
@@ -299,9 +310,10 @@ export default function CoursesPage() {
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                  ))}
+                  </TableBody>
+                )}
+              </Table>
             </div>
           </AdminListCard>
 

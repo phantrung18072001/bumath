@@ -132,13 +132,15 @@ describe('CoursesPage', () => {
 
 describe('CoursesPage - Search', () => {
   it('filters courses by title search (case-insensitive)', async () => {
+    const user = userEvent.setup()
     renderCoursesPage()
     await waitFor(() => {
       expect(screen.getByText('Toán lớp 7 nâng cao')).toBeInTheDocument()
     })
 
     const searchInput = screen.getByPlaceholderText('Tìm theo tên khóa học…')
-    fireEvent.change(searchInput, { target: { value: 'chuyên' } })
+    await user.type(searchInput, 'chuyên')
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
       expect(screen.queryByText('Toán lớp 7 nâng cao')).not.toBeInTheDocument()
@@ -155,9 +157,12 @@ describe('CoursesPage - Search', () => {
 
     const searchInput = screen.getByPlaceholderText('Tìm theo tên khóa học…')
     await user.type(searchInput, 'xyz123nonexistent')
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
-    expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()
-    expect(screen.getByText('Thử thay đổi từ khóa hoặc bộ lọc.')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()
+      expect(screen.getByText('Thử thay đổi từ khóa hoặc bộ lọc.')).toBeInTheDocument()
+    })
   })
 })
 
@@ -173,9 +178,12 @@ describe('CoursesPage - Grade Filter', () => {
     await user.click(filterTrigger)
     const grade7Option = screen.getByRole('option', { name: 'Lớp 7' })
     await user.click(grade7Option)
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
-    expect(screen.getByText('Toán lớp 7 nâng cao')).toBeInTheDocument()
-    expect(screen.queryByText('Ôn thi chuyên toán')).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Toán lớp 7 nâng cao')).toBeInTheDocument()
+      expect(screen.queryByText('Ôn thi chuyên toán')).not.toBeInTheDocument()
+    })
   })
 
   it('shows count as "X khóa học" (server total)', async () => {
@@ -189,6 +197,7 @@ describe('CoursesPage - Grade Filter', () => {
     await user.click(filterTrigger)
     const grade7Option = screen.getByRole('option', { name: 'Lớp 7' })
     await user.click(grade7Option)
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
       expect(screen.getByText('1 khóa học')).toBeInTheDocument()
@@ -247,13 +256,15 @@ describe('CoursesPage - Empty States', () => {
   })
 
   it('shows filtered empty state without CTA', async () => {
+    const user = userEvent.setup()
     renderCoursesPage()
     await waitFor(() => {
       expect(screen.getByText('Toán lớp 7 nâng cao')).toBeInTheDocument()
     })
 
     const searchInput = screen.getByPlaceholderText('Tìm theo tên khóa học…')
-    fireEvent.change(searchInput, { target: { value: 'nonexistent' } })
+    await user.type(searchInput, 'nonexistent')
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
       expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()

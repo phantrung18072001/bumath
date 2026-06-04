@@ -31,7 +31,7 @@ export function AdminListCard({
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-none md:p-5">
       {filters}
       <div className="mb-4 pl-1 text-sm text-muted-foreground whitespace-nowrap">
-        Tổng số bản ghi: {totalLabel}
+        Tổng số bản ghi: <span>{totalLabel}</span>
       </div>
       {children}
       {footer}
