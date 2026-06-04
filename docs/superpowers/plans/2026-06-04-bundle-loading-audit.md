@@ -10,6 +10,65 @@
 
 ---
 
+## Execution Status Handoff
+
+**Paused at:** after Task 2, per user request.
+
+**Completed:**
+
+- Task 1: Public bundle audit script and tests.
+- Task 2: App ErrorBoundary decoupled from eager Sentry runtime.
+
+**Pending next:**
+
+- Continue at Task 3: Add Lightweight Lazy Route Fallback and Route Boundaries.
+- Then Task 4, Task 5, Task 6.
+
+**Important environment note:**
+
+- Default shell Node is `v18.20.8`, which fails current Vite/Rolldown startup because `node:util.styleText` is unavailable.
+- Use Node 22 for verification commands:
+
+```bash
+PATH=/home/trungpd-teko-pro/.nvm/versions/node/v22.15.0/bin:$PATH yarn test ...
+PATH=/home/trungpd-teko-pro/.nvm/versions/node/v22.15.0/bin:$PATH yarn build
+PATH=/home/trungpd-teko-pro/.nvm/versions/node/v22.15.0/bin:$PATH yarn audit:bundle:public
+```
+
+**Completed commits:**
+
+- `c31228d` — `test: add public bundle preload audit`
+- `b1c7c55` — `fix: harden public bundle audit script`
+- `41db163` — `test: cover bundle audit cli failure`
+- `b2d36aa` — `fix: decouple error boundary from eager sentry runtime`
+- `f223b3d` — `fix: make route error boundary wrap children`
+- `336093b` — `fix: guard sentry boundary capture helper`
+- `a32711a` — `fix: harden sentry boundary capture tests`
+
+**Verified after Task 2:**
+
+- `PATH=/home/trungpd-teko-pro/.nvm/versions/node/v22.15.0/bin:$PATH yarn test src/lib/monitoring/sentry.test.ts src/components/shared/AppErrorBoundary.test.tsx`
+  - PASS: 2 files, 14 tests.
+- `PATH=/home/trungpd-teko-pro/.nvm/versions/node/v22.15.0/bin:$PATH yarn build`
+  - PASS.
+- `PATH=/home/trungpd-teko-pro/.nvm/versions/node/v22.15.0/bin:$PATH yarn audit:bundle:public`
+  - FAIL expected at this point: `vendor-katex`, `vendor-dnd`.
+  - `vendor-sentry` is no longer listed.
+
+**Review gates completed:**
+
+- Task 1 spec review: APPROVED.
+- Task 1 code quality review: APPROVED after fixes.
+- Task 2 spec review: APPROVED after fixes.
+- Task 2 code quality review: APPROVED after fixes.
+
+**Do not redo:**
+
+- Do not reimplement Task 1 or Task 2 unless tests regress.
+- Do not add gzip/Brotli precompression or self-host/Nginx config; this remains out of scope.
+
+---
+
 ## File Structure
 
 Create:
