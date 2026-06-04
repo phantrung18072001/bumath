@@ -83,4 +83,20 @@ describe("RouteErrorBoundary", () => {
     expect(screen.queryByText("Đã có lỗi xảy ra")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tải lại trang" })).toBeInTheDocument();
   });
+
+  it("resets error state when key changes", () => {
+    const { rerender } = render(
+      <RouteErrorBoundary key="a">
+        <BrokenChild />
+      </RouteErrorBoundary>
+    );
+    expect(screen.getByText("Không thể hiển thị nội dung này")).toBeInTheDocument();
+
+    rerender(
+      <RouteErrorBoundary key="b">
+        <div>Recovered</div>
+      </RouteErrorBoundary>
+    );
+    expect(screen.getByText("Recovered")).toBeInTheDocument();
+  });
 });

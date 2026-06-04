@@ -83,6 +83,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [Phase 21 P02]: Fetch all grades once at mount, filter client-side — avoids N+1 queries on grade change
 - [Phase 21 P02]: Route /tai-lieu added without ProtectedRoute per D-01 (public access)
 - [Phase 21 P04]: Nav item 'Tài liệu' added to AdminLayout without adminOnly — teachers see it per D-05, D-10
+- [Deployment]: Current hosting is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS. Do not add self-host config or Vite precompressed asset generation unless the user starts a self-host deployment task. If moving away from Vercel, remind user to revisit SPA fallback routing, gzip/Brotli or build-time `.br`/`.gz` precompression, `Content-Encoding`/`Content-Type`/`Vary` headers, hashed asset cache headers, and `index.html` no-cache behavior.
 
 ### Pending Todos
 

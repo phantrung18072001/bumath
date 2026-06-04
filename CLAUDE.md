@@ -79,6 +79,11 @@ main   → flex-1 min-h-0 overflow-y-auto   (fills remainder; scrolls inside, NO
 - Dark mode via class strategy
 - Path alias: `@/` maps to `src/`
 
+### Deployment and compression context
+- Current deployment is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS.
+- Do not add Nginx config, self-host deployment config, or Vite build-time precompressed assets (`.br`/`.gz`) unless the user explicitly starts a self-host deployment task.
+- If the project moves away from Vercel, remind the user to set up SPA fallback routing, gzip/Brotli or build-time precompression, correct `Content-Encoding`/`Content-Type`/`Vary: Accept-Encoding` headers, long-lived cache headers for hashed assets, and safe no-cache behavior for `index.html`.
+
 ### Testing
 - Vitest + React Testing Library; jsdom environment; globals enabled (no imports needed for `describe`, `it`, `expect`)
 - Test files: `src/**/*.{test,spec}.{ts,tsx}`

@@ -52,8 +52,9 @@ function RouteSeo() {
 
 const queryClient = new QueryClient();
 
-function routeBoundary(children: React.ReactNode) {
-  return <RouteErrorBoundary>{children}</RouteErrorBoundary>;
+function BoundedRoute({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  return <RouteErrorBoundary key={location.pathname}>{children}</RouteErrorBoundary>;
 }
 
 const App = () => (
@@ -79,18 +80,18 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="/quan-tri/nguoi-dung" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><UsersPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/khoa-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><CoursesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/khoa-hoc/:courseSlug" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout fullBleed>{routeBoundary(<StudentCourseDetailPage isAdmin />)}</AdminLayout></StudentLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/khoa-hoc/:courseSlug" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout fullBleed><BoundedRoute><StudentCourseDetailPage isAdmin /></BoundedRoute></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/goi-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><PackagesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/bai-nop" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><SubmissionsPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/bai-nop/:submissionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><GradingPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
 
             <Route path="/quan-tri/tai-lieu" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><TaiLieuAdminPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/de-thi" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><ExamSessionsPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout>{routeBoundary(<ExamSessionDetailPage />)}</AdminLayout></StudentLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><BoundedRoute><ExamSessionDetailPage /></BoundedRoute></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/de-thi" element={<ProtectedRoute><MockExamsPage /></ProtectedRoute>} />
-            <Route path="/de-thi/:sessionId" element={<ProtectedRoute>{routeBoundary(<MockExamAttemptPage />)}</ProtectedRoute>} />
+            <Route path="/de-thi/:sessionId" element={<ProtectedRoute><BoundedRoute><MockExamAttemptPage /></BoundedRoute></ProtectedRoute>} />
             <Route path="/khoa-hoc" element={<ProtectedRoute><StudentCoursesPage /></ProtectedRoute>} />
-            <Route path="/khoa-hoc/:courseSlug" element={routeBoundary(<StudentCourseDetailPage />)} />
+            <Route path="/khoa-hoc/:courseSlug" element={<BoundedRoute><StudentCourseDetailPage /></BoundedRoute>} />
             <Route path="/danh-muc" element={<StudentCataloguePage />} />
             <Route path="/ho-so" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />

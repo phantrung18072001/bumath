@@ -14,17 +14,32 @@ type ErrorBoundaryState = {
 type ErrorBoundaryVariant = "app" | "route";
 
 function ErrorFallback({ variant }: { variant: ErrorBoundaryVariant }) {
-  const title =
-    variant === "route" ? "Không thể hiển thị nội dung này" : "Đã có lỗi xảy ra";
-  const message =
-    variant === "route"
-      ? "Vui lòng tải lại trang hoặc thử lại sau."
-      : "Vui lòng tải lại trang hoặc quay lại sau.";
+  if (variant === "route") {
+    return (
+      <div
+        className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-center"
+        role="alert"
+      >
+        <h2 className="text-lg font-semibold text-rose-700">
+          Không thể hiển thị nội dung này
+        </h2>
+        <p className="mt-2 text-sm text-rose-600">
+          Vui lòng tải lại trang hoặc thử lại sau.
+        </p>
+        <Button className="mt-4" onClick={() => window.location.reload()}>
+          Tải lại trang
+        </Button>
+      </div>
+    );
+  }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
-      <h1 className="text-2xl font-bold text-destructive">{title}</h1>
-      <p className="text-muted-foreground">{message}</p>
+    <div
+      className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center"
+      role="alert"
+    >
+      <h1 className="text-2xl font-bold text-destructive">Đã có lỗi xảy ra</h1>
+      <p className="text-muted-foreground">Vui lòng tải lại trang hoặc quay lại sau.</p>
       <Button onClick={() => window.location.reload()}>Tải lại trang</Button>
     </div>
   );
