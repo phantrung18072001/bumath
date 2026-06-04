@@ -37,32 +37,34 @@ export default defineConfig(({ mode }) => ({
     target: "es2020",
     sourcemap: sentryEnabled,
     cssCodeSplit: true,
-    rollupOptions: {
+    // rolldownOptions uses Rolldown's native API (not Rollup-compat shim)
+    rolldownOptions: {
       output: {
-        // Manual chunks: split heavy vendor libs so each route only loads what it needs
-        manualChunks(id) {
-          // KaTeX (~390KB) — only needed in exam/lesson pages
-          if (id.includes("node_modules/katex")) return "vendor-katex";
-          // heic2any (~1.3MB) — only needed in grading/submission pages
-          if (id.includes("node_modules/heic2any")) return "vendor-heic";
-          // Framer Motion — animations, not needed in admin flows
-          if (id.includes("node_modules/framer-motion")) return "vendor-motion";
-          // Radix UI primitives — shared UI components
-          if (id.includes("node_modules/@radix-ui")) return "vendor-radix";
-          // TanStack Query — data fetching
-          if (id.includes("node_modules/@tanstack")) return "vendor-query";
-          // React core — always needed
-          if (
-            id.includes("node_modules/react/") ||
-            id.includes("node_modules/react-dom/") ||
-            id.includes("node_modules/react-router")
-          )
-            return "vendor-react";
-          // Sentry — error monitoring, not on critical path
-          if (id.includes("node_modules/@sentry")) return "vendor-sentry";
-          // DND / sortable — admin-only
-          if (id.includes("node_modules/@dnd-kit") || id.includes("node_modules/sortablejs"))
-            return "vendor-dnd";
+        codeSplitting: {
+          groups: [
+            // KaTeX (~390KB) — only needed in exam/lesson pages
+            { name: "vendor-katex", test: /node_modules[\\/]katex/, priority: 50 },
+            // heic2any (~1.3MB) — grading/submission pages only
+            { name: "vendor-heic", test: /node_modules[\\/]heic2any/, priority: 50 },
+            // Framer Motion — animations
+            { name: "vendor-motion", test: /node_modules[\\/]framer-motion/, priority: 40 },
+            // DnD kit — admin drag-and-drop only
+            { name: "vendor-dnd", test: /node_modules[\\/]@dnd-kit/, priority: 40 },
+            // Sentry — error monitoring, not on critical path
+            { name: "vendor-sentry", test: /node_modules[\\/]@sentry/, priority: 30 },
+            // Radix UI primitives — shared UI components
+            { name: "vendor-radix", test: /node_modules[\\/]@radix-ui/, priority: 20 },
+            // TanStack Query — data fetching
+            { name: "vendor-query", test: /node_modules[\\/]@tanstack/, priority: 20 },
+            // React core — always needed, keep small and cacheable
+            {
+              name: "vendor-react",
+              test: /node_modules[\\/](react|react-dom|react-router)/,
+              priority: 10,
+            },
+            // Everything else in node_modules as a shared vendor chunk
+            { name: "vendor", test: /node_modules/, minSize: 20000, priority: 5 },
+          ],
         },
       },
     },
