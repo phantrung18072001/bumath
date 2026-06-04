@@ -177,8 +177,8 @@ export default function UsersPage() {
     setPackageFilter('')
   }
 
-  function handlePageSizeChange(value: string) {
-    setPageSize(Number(value))
+  function handlePageSizeChange(value: number) {
+    setPageSize(value)
     setCurrentPage(1)
   }
 
