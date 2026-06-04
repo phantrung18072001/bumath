@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import {
   findForbiddenPreloads,
@@ -28,6 +29,22 @@ describe("public bundle audit", () => {
     expect(findForbiddenPreloads(html, ["vendor-sentry"])).toEqual([]);
   });
 
+  it("reports forbidden vendors from mixed-case preload link hrefs", () => {
+    const html = `
+      <LINK href=/assets/vendor-sentry.js REL = "preload modulepreload">
+    `;
+
+    expect(findForbiddenPreloads(html, ["vendor-sentry"])).toEqual(["vendor-sentry"]);
+  });
+
+  it("does not report forbidden vendors from non-href link attributes", () => {
+    const html = `
+      <link rel="modulepreload" data-chunk="/assets/vendor-sentry.js" href="/assets/index.js">
+    `;
+
+    expect(findForbiddenPreloads(html, ["vendor-sentry"])).toEqual([]);
+  });
+
   it("formats bytes with stable units", () => {
     expect(formatBytes(512)).toBe("512 B");
     expect(formatBytes(1536)).toBe("1.5 KB");
@@ -42,5 +59,30 @@ describe("public bundle audit", () => {
     ]);
 
     expect(assets.map((asset) => asset.path)).toEqual(["b.js", "c.css", "a.js"]);
+  });
+
+  it("does not run the CLI when imported without argv[1]", () => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "--eval",
+        `
+          import { pathToFileURL } from "node:url";
+          import path from "node:path";
+
+          process.argv.length = 1;
+          await import(pathToFileURL(path.resolve("scripts/audit-public-bundle.mjs")).href);
+        `,
+      ],
+      {
+        cwd: process.cwd(),
+        encoding: "utf8",
+      },
+    );
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).toBe("");
   });
 });

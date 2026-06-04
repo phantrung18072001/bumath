@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 
 const DEFAULT_FORBIDDEN_PRELOADS = [
   "vendor-heic",
@@ -10,8 +10,27 @@ const DEFAULT_FORBIDDEN_PRELOADS = [
 ];
 
 export function findForbiddenPreloads(html, forbiddenNames = DEFAULT_FORBIDDEN_PRELOADS) {
-  const preloadTags = html.match(/<link[^>]+rel=["']modulepreload["'][^>]*>/g) ?? [];
-  return forbiddenNames.filter((name) => preloadTags.some((tag) => tag.includes(name)));
+  const preloadHrefs = [...html.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => parseLinkAttributes(tag))
+    .filter(({ rel }) => rel.toLowerCase().split(/\s+/).includes("modulepreload"))
+    .map(({ href }) => href);
+
+  return forbiddenNames.filter((name) => preloadHrefs.some((href) => href.includes(name)));
+}
+
+function parseLinkAttributes(tag) {
+  const attributes = {};
+  const attributePattern = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/gi;
+
+  for (const match of tag.matchAll(attributePattern)) {
+    const [, rawName, doubleQuotedValue, singleQuotedValue, unquotedValue] = match;
+    attributes[rawName.toLowerCase()] = doubleQuotedValue ?? singleQuotedValue ?? unquotedValue ?? "";
+  }
+
+  return {
+    href: attributes.href ?? "",
+    rel: attributes.rel ?? "",
+  };
 }
 
 export function formatBytes(bytes) {
@@ -69,6 +88,10 @@ function main() {
   console.log("Public bundle audit passed: no forbidden heavy vendor preloads found.");
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? fileURLToPath(import.meta.url)).href) {
+const isMain = process.argv[1]
+  ? import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+  : false;
+
+if (isMain) {
   main();
 }
