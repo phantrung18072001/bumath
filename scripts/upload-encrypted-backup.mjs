@@ -4,11 +4,11 @@
  *
  * Usage:  node scripts/upload-encrypted-backup.mjs <archive-path>
  *
- * Required environment variables (GitHub production environment secrets):
- *   BACKUP_S3_ENDPOINT           — e.g. https://ACCOUNT_ID.r2.cloudflarestorage.com
- *   BACKUP_S3_BUCKET             — bucket name
- *   BACKUP_S3_ACCESS_KEY_ID      — access key id
- *   BACKUP_S3_SECRET_ACCESS_KEY  — secret access key
+ * Required environment variables (GitHub Actions secrets):
+ *   BACKUP_R2_ENDPOINT           — e.g. https://ACCOUNT_ID.r2.cloudflarestorage.com
+ *   BACKUP_R2_BUCKET             — bucket name
+ *   BACKUP_R2_ACCESS_KEY_ID      — R2 access key id
+ *   BACKUP_R2_SECRET_ACCESS_KEY  — R2 secret access key
  *   BACKUP_ENCRYPTION_KEY        — hex-encoded 32-byte AES-256 key
  */
 
@@ -19,10 +19,10 @@ import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const REQUIRED_ENV = [
-  "BACKUP_S3_ENDPOINT",
-  "BACKUP_S3_BUCKET",
-  "BACKUP_S3_ACCESS_KEY_ID",
-  "BACKUP_S3_SECRET_ACCESS_KEY",
+  "BACKUP_R2_ENDPOINT",
+  "BACKUP_R2_BUCKET",
+  "BACKUP_R2_ACCESS_KEY_ID",
+  "BACKUP_R2_SECRET_ACCESS_KEY",
   "BACKUP_ENCRYPTION_KEY",
 ];
 
@@ -68,20 +68,20 @@ async function main() {
   const encrypted = encryptBuffer(plaintext, process.env.BACKUP_ENCRYPTION_KEY);
 
   const objectKey = buildObjectKey(archivePath);
-  console.log(`Uploading encrypted backup to: ${process.env.BACKUP_S3_BUCKET}/${objectKey}`);
+  console.log(`Uploading encrypted backup to: ${process.env.BACKUP_R2_BUCKET}/${objectKey}`);
 
   const client = new S3Client({
     region: "auto",
-    endpoint: process.env.BACKUP_S3_ENDPOINT,
+    endpoint: process.env.BACKUP_R2_ENDPOINT,
     credentials: {
-      accessKeyId: process.env.BACKUP_S3_ACCESS_KEY_ID,
-      secretAccessKey: process.env.BACKUP_S3_SECRET_ACCESS_KEY,
+      accessKeyId: process.env.BACKUP_R2_ACCESS_KEY_ID,
+      secretAccessKey: process.env.BACKUP_R2_SECRET_ACCESS_KEY,
     },
   });
 
   await client.send(
     new PutObjectCommand({
-      Bucket: process.env.BACKUP_S3_BUCKET,
+      Bucket: process.env.BACKUP_R2_BUCKET,
       Key: objectKey,
       Body: encrypted,
       ContentType: "application/octet-stream",

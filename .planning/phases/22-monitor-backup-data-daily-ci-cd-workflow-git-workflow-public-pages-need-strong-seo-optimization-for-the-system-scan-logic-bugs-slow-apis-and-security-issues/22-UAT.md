@@ -8,26 +8,29 @@ updated: 2026-06-04T12:28:38Z
 
 ## Current Test
 
-number: 1
-name: CI/CD Workflow Hardened
+number: 2
+name: Dependabot + CODEOWNERS Governance
 expected: |
-  `.github/workflows/ci.yml` exists with: `permissions: contents: read`, a `concurrency` group,
-  and `cache: yarn` on the setup-node step. `yarn ci:local` script exists in package.json.
+  `.github/dependabot.yml` exists with weekly npm package updates scheduled.
+  `CODEOWNERS` file exists and lists `@trungpd-teko-pro` as owner for
+  `.github/workflows/`, `supabase/migrations/`, `package.json`, `yarn.lock`.
 awaiting: user response
 
 ## Tests
 
 ### 1. CI/CD Workflow Hardened
 expected: `.github/workflows/ci.yml` exists with `permissions: contents: read`, a `concurrency` group, and `cache: yarn` on the setup-node step. `yarn ci:local` script is present in package.json.
-result: [pending]
+result: pass
 
 ### 2. Dependabot + CODEOWNERS Governance
 expected: `.github/dependabot.yml` exists with weekly npm package updates scheduled. `CODEOWNERS` file exists and lists `@trungpd-teko-pro` as owner for `.github/workflows/`, `supabase/migrations/`, `package.json`, `yarn.lock`.
-result: [pending]
+result: pass
 
 ### 3. Supabase Backup Workflow
 expected: `.github/workflows/supabase-backup.yml` exists with a daily cron `0 19 * * *` (02:00 ICT). Three backup scripts are present: `scripts/backup-supabase-storage.mjs`, `scripts/verify-backup-manifest.mjs`, `scripts/upload-encrypted-backup.mjs`.
-result: [pending]
+result: issue
+reported: "có file backup rồi nhưng mà tôi chưa biết sử dụng như thế nào, cần setup những gì, file yaml thì đang bị lỗi Value 'production' is not valid"
+severity: major
 
 ### 4. Sentry Init is Production-Only
 expected: Opening the app in **development** (`yarn dev`) produces NO Sentry network requests. Sentry only initialises when `VITE_SENTRY_DSN` is set AND `import.meta.env.PROD` is true. In dev the app loads normally with no Sentry errors in the console.
@@ -72,9 +75,9 @@ result: [pending]
 ## Summary
 
 total: 13
-passed: 0
+passed: 2
 issues: 0
-pending: 13
+pending: 11
 skipped: 0
 blocked: 0
 
