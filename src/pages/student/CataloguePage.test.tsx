@@ -175,9 +175,14 @@ describe('CataloguePage', () => {
 
     it('shows Tứ trụ-specific empty state when filter has no results', async () => {
       const { fetchCoursesPaginated } = await import('@/lib/api/courses')
-      ;(fetchCoursesPaginated as ReturnType<typeof vi.fn>).mockResolvedValue({
-        data: [{ id: 'c4', title: 'Ôn chuyên A-Z', slug: 'on-chuyen-az', target_grade: 'advanced', description: null, is_outstanding: false }],
-        total: 1,
+      ;(fetchCoursesPaginated as ReturnType<typeof vi.fn>).mockImplementation(({ isOutstanding }) => {
+        if (isOutstanding) {
+          return Promise.resolve({ data: [], total: 0 })
+        }
+        return Promise.resolve({
+          data: [{ id: 'c4', title: 'Ôn chuyên A-Z', slug: 'on-chuyen-az', target_grade: 'advanced', description: null, is_outstanding: false }],
+          total: 1,
+        })
       })
       const userEvent = (await import('@testing-library/user-event')).default
 

@@ -235,7 +235,7 @@ export default function TaiLieuPage() {
 
           {!isLoading && !isError && materials.length > 0 && (
             <section className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {materials.map((material) => {
+              {materials.map((material, idx) => {
                 const badge = GRADE_BADGE[material.grade] ?? GRADE_BADGE.grade_7
                 const isDownloading = downloadingId === material.id
                 const previewUrl = previewUrls[material.id]
@@ -247,6 +247,8 @@ export default function TaiLieuPage() {
                         src={materialThumbnail(material, thumbnailUrls[material.id])}
                         alt={material.title}
                         className="h-full w-full object-cover"
+                        loading={idx === 0 ? undefined : "lazy"}
+                        fetchPriority={idx === 0 ? "high" : undefined}
                       />
                     </div>
 

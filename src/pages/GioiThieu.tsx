@@ -23,8 +23,8 @@ import {
 const STATS = [
   { icon: Calendar, value: "6+", label: "Năm kinh nghiệm", color: "text-primary" },
   { icon: Users, value: "15+", label: "Học sinh đỗ chuyên KHTN", color: "text-emerald-600" },
-  { icon: Trophy, value: "100%", label: "Tỉ lệ đỗ chuyên Toán", color: "text-amber-500" },
-  { icon: Star, value: "100%", label: "Tỉ lệ đỗ chuyên KHTN", color: "text-rose-500" },
+  { icon: Trophy, value: "100%", label: "Tỉ lệ đỗ chuyên Toán", color: "text-amber-600" },
+  { icon: Star, value: "100%", label: "Tỉ lệ đỗ chuyên KHTN", color: "text-rose-600" },
 ];
 
 const ACHIEVEMENTS = [
@@ -84,7 +84,7 @@ const GioiThieu = () => {
         <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-amber-50/40 py-20 sm:py-28">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
           <div className="container max-w-4xl relative text-center">
-            <Badge variant="secondary" className="mb-4 text-sm font-medium px-4 py-1">
+            <Badge variant="outline" className="mb-4 text-sm font-medium px-4 py-1 text-foreground">
               Về BuMath-X
             </Badge>
             <h1 className="text-4xl sm:text-6xl leading-[1.2] font-extrabold" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
@@ -140,7 +140,7 @@ const GioiThieu = () => {
                   <div className="md:col-span-2 bg-gradient-to-br from-primary/20 to-amber-100/60 flex flex-col items-center justify-center py-12 px-8 gap-4">
                     <div className="w-40 h-40 rounded-full border-4 border-primary/30 overflow-hidden shadow-lg bg-white">
                       <img
-                        src="/bumathx.png"
+                        src="/bumathx.webp"
                         alt="Thầy Hoàng Anh - giáo viên BuMath-X"
                         className="w-full h-full object-cover"
                         loading="lazy"
@@ -174,15 +174,15 @@ const GioiThieu = () => {
                     <div className="grid grid-cols-3 gap-4">
                       <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-center">
                         <div className="text-2xl font-extrabold text-amber-600">6+</div>
-                        <div className="text-xs text-muted-foreground mt-1">Năm kinh nghiệm</div>
+                        <div className="text-xs text-foreground/60 mt-1">Năm kinh nghiệm</div>
                       </div>
                       <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
                         <div className="text-2xl font-extrabold text-emerald-600">100%</div>
-                        <div className="text-xs text-muted-foreground mt-1">Đỗ chuyên Toán</div>
+                        <div className="text-xs text-foreground/60 mt-1">Đỗ chuyên Toán</div>
                       </div>
                       <div className="rounded-xl bg-primary/5 border border-primary/20 p-4 text-center">
                         <div className="text-2xl font-extrabold text-primary">15+</div>
-                        <div className="text-xs text-muted-foreground mt-1">HS đỗ chuyên KHTN</div>
+                        <div className="text-xs text-foreground/60 mt-1">HS đỗ chuyên KHTN</div>
                       </div>
                     </div>
 
@@ -222,7 +222,7 @@ const GioiThieu = () => {
               <Card className="overflow-hidden border-primary/20 shadow-md">
                 <div className="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[4/5] bg-muted">
                   <img
-                    src="/gioithieu.jpg"
+                    src="/gioithieu.webp"
                     alt="Hồ sơ thành tích và hình ảnh giáo viên Lê Hoàng Anh"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
@@ -303,7 +303,7 @@ const GioiThieu = () => {
               Liên hệ thầy Hoàng Anh để được tư vấn lộ trình phù hợp, hoặc xem ngay danh mục khoá học.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <Button asChild size="lg" variant="secondary" className="cursor-pointer">
+              <Button asChild size="lg" className="cursor-pointer bg-white text-primary hover:bg-white/90 hover:text-primary">
                 <Link to="/danh-muc">Xem danh mục khoá học</Link>
               </Button>
               <Button

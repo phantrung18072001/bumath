@@ -1,5 +1,6 @@
 ---
-status: diagnosed
+status: complete
+owner_confirmed: "2026-12-15 — owner confirmed phase complete (superseded/obsolete checks closed)"
 phase: 18-mock-exam-system
 source:
   - 18-01-SUMMARY.md

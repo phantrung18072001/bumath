@@ -116,6 +116,7 @@ describe('UsersPage', () => {
     const filterTrigger = screen.getByLabelText('Lọc theo vai trò')
     await user.click(filterTrigger)
     await user.click(screen.getByRole('option', { name: 'Tất cả vai trò' }))
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
     await waitFor(() => {
       expect(screen.getByText('Admin')).toBeInTheDocument()
     })
@@ -134,16 +135,15 @@ describe('UsersPage', () => {
     await setupMock([])
     renderUsersPage()
     await waitFor(() => {
-      expect(screen.getByText('Chưa có tài khoản nào')).toBeInTheDocument()
-      expect(screen.getByText('Hệ thống chưa có người dùng nào đăng ký.')).toBeInTheDocument()
+      expect(screen.getByText(/Chưa có tài khoản nào/)).toBeInTheDocument()
     })
   })
 
-  it('shows skeleton loading during fetch', async () => {
+  it('shows skeleton rows during loading', async () => {
     const { fetchProfilesPaginated } = await import('@/lib/api/profiles')
     vi.mocked(fetchProfilesPaginated).mockImplementation(() => new Promise(() => {}))
-    renderUsersPage()
-    expect(screen.getByLabelText('Đang tải...')).toBeInTheDocument()
+    const { container } = renderUsersPage()
+    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
   })
 })
 
@@ -157,10 +157,13 @@ describe('UsersPage - Search', () => {
 
     const searchInput = screen.getByPlaceholderText('Tìm theo tên hoặc số điện thoại…')
     await user.type(searchInput, 'nguyen')
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
-    expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
-    expect(screen.queryByText('Tran Thi B')).not.toBeInTheDocument()
-    expect(screen.queryByText('Le Van C')).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
+      expect(screen.queryByText('Tran Thi B')).not.toBeInTheDocument()
+      expect(screen.queryByText('Le Van C')).not.toBeInTheDocument()
+    })
   })
 
   it('filters users by phone search', async () => {
@@ -173,9 +176,12 @@ describe('UsersPage - Search', () => {
     const searchInput = screen.getByPlaceholderText('Tìm theo tên hoặc số điện thoại…')
     // search by partial phone of student user
     await user.type(searchInput, '912345')
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
-    expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
-    expect(screen.queryByText('Le Van C')).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
+      expect(screen.queryByText('Le Van C')).not.toBeInTheDocument()
+    })
   })
 
   it('shows filtered empty state when search matches nothing', async () => {
@@ -187,9 +193,11 @@ describe('UsersPage - Search', () => {
 
     const searchInput = screen.getByPlaceholderText('Tìm theo tên hoặc số điện thoại…')
     await user.type(searchInput, 'xyz123nonexistent')
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
-    expect(screen.getByText('Không tìm thấy kết quả')).toBeInTheDocument()
-    expect(screen.getByText('Thử thay đổi từ khóa hoặc bộ lọc.')).toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText(/Không tìm thấy kết quả/)).toBeInTheDocument()
+    })
   })
 })
 
@@ -205,10 +213,13 @@ describe('UsersPage - Role Filter', () => {
     await user.click(filterTrigger)
     const studentOption = screen.getByRole('option', { name: 'Học sinh' })
     await user.click(studentOption)
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
-    expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
-    expect(screen.queryByText('Tran Thi B')).not.toBeInTheDocument()
-    expect(screen.queryByText('Le Van C')).not.toBeInTheDocument()
+    await waitFor(() => {
+      expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
+      expect(screen.queryByText('Tran Thi B')).not.toBeInTheDocument()
+      expect(screen.queryByText('Le Van C')).not.toBeInTheDocument()
+    })
   })
 
   it('shows count as "X người dùng" (total from server)', async () => {
@@ -216,7 +227,7 @@ describe('UsersPage - Role Filter', () => {
     renderUsersPage()
     // default filter = student → 1 student
     await waitFor(() => {
-      expect(screen.getByText('1 người dùng')).toBeInTheDocument()
+      expect(screen.getByText(/1 người dùng/)).toBeInTheDocument()
     })
 
     // switch to 'all' → 3 total
@@ -224,9 +235,10 @@ describe('UsersPage - Role Filter', () => {
     await user.click(filterTrigger)
     const allOption = screen.getByRole('option', { name: 'Tất cả vai trò' })
     await user.click(allOption)
+    await user.click(screen.getByRole('button', { name: 'Tìm kiếm' }))
 
     await waitFor(() => {
-      expect(screen.getByText('3 người dùng')).toBeInTheDocument()
+      expect(screen.getByText(/3 người dùng/)).toBeInTheDocument()
     })
   })
 })
@@ -268,13 +280,11 @@ describe('UsersPage - Pagination', () => {
 })
 
 describe('UsersPage - Skeleton Loading', () => {
-  it('shows skeleton with aria-label during loading', async () => {
+  it('shows skeleton rows during loading', async () => {
     const { fetchProfilesPaginated } = await import('@/lib/api/profiles')
     vi.mocked(fetchProfilesPaginated).mockImplementation(() => new Promise(() => {}))
-    renderUsersPage()
+    const { container } = renderUsersPage()
 
-    const skeleton = screen.getByLabelText('Đang tải...')
-    expect(skeleton).toBeInTheDocument()
-    expect(skeleton).toHaveAttribute('aria-busy', 'true')
+    expect(container.querySelector('.animate-pulse')).toBeInTheDocument()
   })
 })

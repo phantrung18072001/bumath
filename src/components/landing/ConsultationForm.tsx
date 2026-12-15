@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { isValidVnPhone } from "@/lib/validators";
@@ -92,7 +92,11 @@ const ConsultationForm = () => {
               </SelectContent>
             </Select>
             <Button type="submit" className="w-full gap-2 shadow-lg shadow-primary/25" size="lg" disabled={loading}>
-              <Send className="h-4 w-4" />
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Send className="h-4 w-4" aria-hidden="true" />
+              )}
               {loading ? "Đang gửi..." : "Gửi yêu cầu tư vấn"}
             </Button>
           </form>

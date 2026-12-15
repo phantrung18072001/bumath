@@ -2,9 +2,16 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, releases]
   pull_request:
-    branches: [main]
+    branches: [main, releases]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
@@ -19,8 +26,16 @@ jobs:
         with:
           node-version: 20
 
+      # Corepack must be enabled before setup-node's yarn cache step,
+      # otherwise it calls global Yarn 1 and fails on packageManager: yarn@4
       - name: Enable Corepack (Yarn 4)
         run: corepack enable
+
+      - name: Restore Yarn cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
 
       - name: Install dependencies
         run: yarn install --immutable

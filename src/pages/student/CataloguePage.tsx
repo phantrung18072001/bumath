@@ -209,7 +209,7 @@ export default function CataloguePage() {
 
       {!coursesLoading && !coursesError && allCourses.length > 0 && (
         <section className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {allCourses.map((course) => {
+          {allCourses.map((course, idx) => {
             const isEnrolled = isAuthenticated && enrolledCourseIds.has(course.id)
             const gradeBadge = GRADE_BADGE[course.target_grade]
             const thumbnail = getCourseThumbnail(course)
@@ -219,7 +219,7 @@ export default function CataloguePage() {
                 <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-slate-300">
                   <div className="relative h-40 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
                     {thumbnail ? (
-                      <img src={thumbnail} alt={course.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                      <img src={thumbnail} alt={course.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading={idx === 0 ? undefined : "lazy"} fetchPriority={idx === 0 ? "high" : undefined} />
                     ) : (
                       <div className="flex h-full items-center justify-center bg-[linear-gradient(135deg,#f8fafc,#e2e8f0)] text-slate-500">
                         <BookOpen className="h-6 w-6" />

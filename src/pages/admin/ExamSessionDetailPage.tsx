@@ -8,7 +8,7 @@ import 'katex/dist/katex.min.css'
 import { DndContext, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { SortableContext, arrayMove, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Eye, EyeOff, GripVertical, Plus, Save, Trash2, Upload, X } from 'lucide-react'
+import { Eye, EyeOff, GripVertical, Loader2, Plus, Save, Trash2, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -87,6 +87,8 @@ export default function ExamSessionDetailPage() {
   const [previewMode, setPreviewMode] = useState(false)
   const [orderedIds, setOrderedIds] = useState<string[]>([])
   const [isSavingAll, setIsSavingAll] = useState(false)
+  const [uploadingQuestionId, setUploadingQuestionId] = useState<string | null>(null)
+  const [deletingQuestionId, setDeletingQuestionId] = useState<string | null>(null)
 
   const { data: questions = [], isLoading: isQuestionsLoading } = useQuery({
     queryKey: ['admin', 'exam-questions', sessionId],
@@ -190,9 +192,14 @@ export default function ExamSessionDetailPage() {
 
   async function handleUploadImage(id: string, file?: File) {
     if (!file) return
-    const url = await uploadMutation.mutateAsync({ file })
-    const draft = currentDraft(id)
-    setDrafts((prev) => ({ ...prev, [id]: { ...draft, image_url: url } }))
+    setUploadingQuestionId(id)
+    try {
+      const url = await uploadMutation.mutateAsync({ file })
+      const draft = currentDraft(id)
+      setDrafts((prev) => ({ ...prev, [id]: { ...draft, image_url: url } }))
+    } finally {
+      setUploadingQuestionId(null)
+    }
   }
 
   async function handleDeleteQuestion(id: string) {
@@ -206,11 +213,16 @@ export default function ExamSessionDetailPage() {
       return
     }
 
-    await deleteMutation.mutateAsync(id)
-    const nextIds = orderedIds.filter((item) => item !== id)
-    setOrderedIds(nextIds)
-    await persistOrder(nextIds)
-    queryClient.invalidateQueries({ queryKey: ['admin', 'exam-questions', sessionId] })
+    setDeletingQuestionId(id)
+    try {
+      await deleteMutation.mutateAsync(id)
+      const nextIds = orderedIds.filter((item) => item !== id)
+      setOrderedIds(nextIds)
+      await persistOrder(nextIds)
+      queryClient.invalidateQueries({ queryKey: ['admin', 'exam-questions', sessionId] })
+    } finally {
+      setDeletingQuestionId(null)
+    }
   }
 
   async function handleSaveAll() {
@@ -275,7 +287,8 @@ export default function ExamSessionDetailPage() {
             </Button>
             {canShowSaveButton ? (
               <Button onClick={handleSaveAll} disabled={isLocked || isSavingAll}>
-                <Save className="mr-2 h-4 w-4" /> {isSavingAll ? 'Đang lưu...' : 'Lưu toàn bộ đề'}
+                {isSavingAll ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                {isSavingAll ? 'Đang lưu...' : 'Lưu toàn bộ đề'}
               </Button>
             ) : null}
           </div>
@@ -454,6 +467,8 @@ export default function ExamSessionDetailPage() {
               {orderedIds.map((id, index) => {
                 const draft = currentDraft(id)
                 const fieldErrors = errors[id] ?? {}
+                const isUploadingThisQuestion = uploadingQuestionId === id
+                const isDeletingThisQuestion = deletingQuestionId === id
                 return (
                   <SortableCard key={id} id={id}>
                     {({ attributes, listeners }: { attributes: Record<string, unknown>; listeners: Record<string, unknown> }) => (
@@ -485,9 +500,9 @@ export default function ExamSessionDetailPage() {
                           <div>
                             <Label>Ảnh minh họa câu hỏi (upload)</Label>
                             <div className="mt-1 flex items-center gap-2">
-                              <Input type="file" accept="image/*" disabled={isLocked || uploadMutation.isPending} onChange={(e) => handleUploadImage(id, e.target.files?.[0])} />
-                              <Button type="button" variant="outline" size="icon" disabled>
-                                <Upload className="h-4 w-4" />
+                              <Input type="file" accept="image/*" disabled={isLocked || isUploadingThisQuestion} onChange={(e) => handleUploadImage(id, e.target.files?.[0])} />
+                              <Button type="button" variant="outline" size="icon" disabled aria-label={isUploadingThisQuestion ? 'Đang upload ảnh' : 'Upload ảnh'}>
+                                {isUploadingThisQuestion ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                               </Button>
                               {draft.image_url ? (
                                 <Button type="button" variant="outline" size="icon" disabled={isLocked} onClick={() => setDrafts((prev) => ({ ...prev, [id]: { ...draft, image_url: '' } }))}>
@@ -495,6 +510,12 @@ export default function ExamSessionDetailPage() {
                                 </Button>
                               ) : null}
                             </div>
+                            {isUploadingThisQuestion ? (
+                              <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                                <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                                Đang upload ảnh...
+                              </p>
+                            ) : null}
                             {draft.image_url ? <img src={draft.image_url} alt="question" className="mt-2 max-h-40 rounded-md border" /> : null}
                           </div>
 
@@ -540,8 +561,9 @@ export default function ExamSessionDetailPage() {
                           <Button type="button" variant="outline" onClick={() => insertEmptyCard(index)} disabled={isLocked}>
                             <Plus className="mr-2 h-4 w-4" /> Thêm câu hỏi
                           </Button>
-                          <Button type="button" variant="destructive" onClick={() => handleDeleteQuestion(id)} disabled={isLocked || deleteMutation.isPending}>
-                            <Trash2 className="mr-2 h-4 w-4" /> Xóa câu hỏi
+                          <Button type="button" variant="destructive" onClick={() => handleDeleteQuestion(id)} disabled={isLocked || isDeletingThisQuestion}>
+                            {isDeletingThisQuestion ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="mr-2 h-4 w-4" />}
+                            {isDeletingThisQuestion ? 'Đang xóa...' : 'Xóa câu hỏi'}
                           </Button>
                         </div>
                       </div>

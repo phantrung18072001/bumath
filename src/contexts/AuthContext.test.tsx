@@ -2,7 +2,7 @@ import { render, screen, waitFor, act } from '@testing-library/react'
 import { AuthProvider, useAuth } from '@/contexts/AuthContext'
 
 const mockUnsubscribe = vi.fn()
-let authStateCallback: ((event: string, session: unknown) => void) | null = null
+const authStateCallback: ((event: string, session: unknown) => void) | null = null
 
 // vi.mock is hoisted — cannot reference outer variables in factory
 // Use a module-level mock with stable references

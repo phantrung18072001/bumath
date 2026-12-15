@@ -4,9 +4,9 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const classes = [
-  { level: 7, grade: "grade_7", desc: "Đại số, Hình học cơ bản, Số học", courses: 8, color: "from-orange-400 to-amber-500" },
-  { level: 8, grade: "grade_8", desc: "Phương trình, Tam giác đồng dạng, Hình học", courses: 10, color: "from-sky-400 to-blue-500" },
-  { level: 9, grade: "grade_9", desc: "Hệ PT, Đường tròn, Ôn thi vào chuyên", courses: 15, color: "from-emerald-400 to-green-500" },
+  { level: 7, grade: "grade_7", desc: "Đại số, Hình học cơ bản, Số học", courses: 8, color: "from-orange-400 to-amber-500", ring: "ring-orange-300", numBg: "bg-gradient-to-br from-orange-400 to-amber-500" },
+  { level: 8, grade: "grade_8", desc: "Phương trình, Tam giác đồng dạng, Hình học", courses: 10, color: "from-sky-400 to-blue-500", ring: "ring-sky-300", numBg: "bg-gradient-to-br from-sky-400 to-blue-500" },
+  { level: 9, grade: "grade_9", desc: "Hệ PT, Đường tròn, Ôn thi vào chuyên", courses: 15, color: "from-emerald-400 to-green-500", ring: "ring-emerald-300", numBg: "bg-gradient-to-br from-emerald-400 to-green-500" },
 ];
 
 const ClassGrid = () => {
@@ -36,8 +36,9 @@ const ClassGrid = () => {
                   <div className={`h-2 bg-gradient-to-r ${c.color}`} />
                   <CardContent className="p-5">
                     <div className="mb-3 flex items-center justify-between">
-                      <div className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${c.color} font-black text-white text-xl shadow-md`}>
-                        {c.level}
+                      <div className={`flex flex-col items-center justify-center h-14 w-14 rounded-2xl ${c.numBg} shadow-lg ring-2 ${c.ring} ring-offset-2 ring-offset-card`}>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-white/80 leading-none">Lớp</span>
+                        <span className="text-2xl font-black text-white leading-none">{c.level}</span>
                       </div>
                       <ArrowRight className="h-5 w-5 text-muted-foreground/50 transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                     </div>

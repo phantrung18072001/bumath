@@ -1,0 +1,7 @@
+# CODEOWNERS — protected paths require review from @trungpd-teko-pro
+* @trungpd-teko-pro
+.github/workflows/ @trungpd-teko-pro
+supabase/migrations/ @trungpd-teko-pro
+package.json @trungpd-teko-pro
+yarn.lock @trungpd-teko-pro
+docs/operations/ @trungpd-teko-pro

@@ -34,3 +34,15 @@ Recent history uses Conventional Commit-style messages such as `feat(chat): impl
 ## Security & Configuration Tips
 
 Copy `.env.example` to a local env file and provide `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_APPS_SCRIPT_ENDPOINT` as needed. Do not commit real secrets or local credentials.
+
+## Deployment & Compression Context
+
+Current deployment is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS. Do not add self-hosting config, Nginx config, or build-time precompressed assets (`.br`/`.gz`) unless the user explicitly starts a self-host deployment task.
+
+If the user later moves away from Vercel to self-hosting, remind them to revisit:
+
+- SPA fallback routing, e.g. Nginx `try_files $uri $uri/ /index.html`.
+- Static asset compression strategy: either server/CDN gzip/Brotli or Vite build-time precompression with server support for `gzip_static`/`brotli_static`.
+- Correct `Content-Encoding`, `Content-Type`, and `Vary: Accept-Encoding` headers for precompressed assets.
+- Long-lived cache headers for hashed `dist/assets/*` files and safe no-cache behavior for `index.html`.
+- Keeping original `.js`/`.css` files when generating `.br`/`.gz` fallbacks.

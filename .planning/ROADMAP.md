@@ -103,10 +103,10 @@ Full details: [.planning/milestones/v2.0-ROADMAP.md](.planning/milestones/v2.0-R
   5. Tab "Tài liệu & Kiểm tra" trong bài học hiển thị materials liên quan đến grade của khóa học đó
 **Plans**: 4 plans
 Plans:
-- [ ] 18-01-PLAN.md — DB schema + RLS + RPC enforcement for sessions/questions/attempts/grading
-- [ ] 18-02-PLAN.md — API contracts + Wave 0 tests for admin/student exam flows
-- [ ] 18-03-PLAN.md — Admin exam session lifecycle + question authoring UI
-- [ ] 18-04-PLAN.md — Student open-exam list + timed attempt + immediate result UI
+- [x] 18-01-PLAN.md — DB schema + RLS + RPC enforcement for sessions/questions/attempts/grading
+- [x] 18-02-PLAN.md — API contracts + Wave 0 tests for admin/student exam flows
+- [x] 18-03-PLAN.md — Admin exam session lifecycle + question authoring UI
+- [x] 18-04-PLAN.md — Student open-exam list + timed attempt + immediate result UI
 **UI hint**: yes
 
 **⚠️ Storage:** Tạo bucket `study-materials` riêng biệt (không dùng bucket `assignments`). Signed URL 1 giờ, regenerate mỗi lần load trang.
@@ -123,10 +123,10 @@ Plans:
   3. Chat tab hiển thị badge số tin nhắn chưa đọc (vd: "Chat (2)") khi có câu hỏi mới
   4. Chuyển sang bài học khác và quay lại không tạo ra duplicate messages hoặc orphaned subscriptions
 **Plans**: 4 plans
-- [ ] 17-01-PLAN.md — DB foundation: lesson_chat_messages + lesson_chat_reads tables, RLS policies, delete_chat_message + get_teacher_unread_chat_count RPCs, REPLICA IDENTITY FULL
-- [ ] 17-02-PLAN.md — API contract (src/lib/api/lesson-chat.ts) + Wave 0 test scaffolds (ChatPanel, ChatMessage, ChatInput, BellNotification chat-unread stubs)
-- [ ] 17-03-PLAN.md — ChatMessage + ChatInput + ChatPanel components; integrate into LessonContent.tsx Tab 3 (remove !isAdmin guards); activate component tests
-- [ ] 17-04-PLAN.md — Extend BellNotification.tsx with merged graded+chat unread badge; activate chat-unread tests
+- [x] 17-01-PLAN.md — DB foundation: lesson_chat_messages + lesson_chat_reads tables, RLS policies, delete_chat_message + get_teacher_unread_chat_count RPCs, REPLICA IDENTITY FULL
+- [x] 17-02-PLAN.md — API contract (src/lib/api/lesson-chat.ts) + Wave 0 test scaffolds (ChatPanel, ChatMessage, ChatInput, BellNotification chat-unread stubs)
+- [x] 17-03-PLAN.md — ChatMessage + ChatInput + ChatPanel components; integrate into LessonContent.tsx Tab 3 (remove !isAdmin guards); activate component tests
+- [x] 17-04-PLAN.md — Extend BellNotification.tsx with merged graded+chat unread badge; activate chat-unread tests
 **UI hint**: yes
 
 **⚠️ Realtime:** Mọi `supabase.channel().subscribe()` PHẢI có cleanup `return () => supabase.removeChannel(channel)`. Chỉ mở channel khi Chat tab active (lazy-open). Deduplicate messages bằng UUID. Test với React StrictMode bật.
@@ -191,17 +191,24 @@ Plans:
 | 18. Mock Exam System | 4/4 | ✅ Complete | - |
 | 19. Landing Page + Navigator + Video | 1/1 | ✅ Complete | 2026-05-18 |
 | 20. UI/UX Redesign (P01–P05) | 5/5 | Complete    | 2026-05-26 |
-| 21. Tài liệu Page | 0/? | Complete    | 2026-05-26 |
+| 21. Tài liệu Page | 4/4 | Complete    | 2026-05-26 |
+| 22. Production Hardening | 6/6 code | 🟡 In progress — ops activation + UAT pending | - |
 
 ### Phase 22: Monitor, backup data daily, CI/CD workflow - git workflow; Public pages need strong SEO optimization for the system; Scan logic bugs, slow APIs, and security issues.
 
-**Goal:** [To be planned]
-**Requirements**: TBD
+**Goal:** Production hardening for BuMath LMS — CI/git workflow, daily Supabase backup and restore drill, monitoring, public SEO/Lighthouse gates, and repeatable security/performance scans.
+**Requirements**: PH22-CI-01, PH22-BACKUP-01, PH22-MON-01, PH22-SEO-01, PH22-PERF-01, PH22-SEC-01
 **Depends on:** Phase 21
-**Plans:** 0 plans
+**Plans:** 6 plans
+**Status:** 🟡 Reopened 2026-12-15 — code done, production activation + UAT pending (see STATE.md)
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 22 to break down)
+- [x] 22-01-PLAN.md — CI/CD and git workflow hardening
+- [x] 22-02-PLAN.md — Supabase daily backup, encrypted S3/R2 storage, and restore drill — ⚠️ secrets + first real run + restore drill pending
+- [x] 22-03-PLAN.md — Monitoring/observability with env-gated Sentry — ⚠️ Sentry account/DSN + smoke test pending
+- [x] 22-04-PLAN.md — Public SEO metadata, sitemap, robots, and prerendered HTML snapshots — ⚠️ verify Vercel runs build:seo; Search Console pending
+- [x] 22-05-PLAN.md — Logic bug, slow API, and security audit scans
+- [x] 22-06-PLAN.md — Lighthouse CI performance and SEO budgets
 
 ---
 

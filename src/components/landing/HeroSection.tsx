@@ -97,7 +97,7 @@ const HeroSection = () => {
                 src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="Học sinh đang học toán"
                 className="h-full w-full object-cover"
-                loading="lazy"
+                fetchPriority="high"
               />
             </div>
             <div className="space-y-4">

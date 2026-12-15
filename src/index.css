@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Comic+Neue:wght@400;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
-@import url('katex/dist/katex.min.css');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -198,13 +196,13 @@
     --primary-foreground: 0 0% 100%;
 
     --secondary: 200 80% 50%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary-foreground: 20 30% 12%;
 
     --muted: 30 20% 94%;
-    --muted-foreground: 20 10% 45%;
+    --muted-foreground: 20 10% 40%;
 
-    --accent: 245 100% 97%;
-    --accent-foreground: 245 70% 42%;
+    --accent: 38 100% 55%;
+    --accent-foreground: 20 25% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -254,8 +252,8 @@
     --muted: 20 15% 18%;
     --muted-foreground: 30 10% 60%;
 
-    --accent: 245 30% 22%;
-    --accent-foreground: 245 95% 92%;
+    --accent: 38 95% 62%;
+    --accent-foreground: 20 25% 10%;
 
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;

@@ -27,3 +27,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code agent worktrees
+.claude/worktrees/
+
+# Lighthouse CI local reports
+.lighthouseci/

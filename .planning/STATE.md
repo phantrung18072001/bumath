@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Platform Expansion
-status: Milestone complete
-stopped_at: Phase 20 complete, ready to plan Phase 21
-last_updated: "2026-05-26T09:25:51.136Z"
+status: Phase 22 in progress — code done, ops activation + UAT pending
+stopped_at: Phase 22 reopened 2026-12-15 — external config (Sentry, R2 backup secrets, Vercel build:seo, Search Console) + 10 UAT items pending
+last_updated: "2026-06-16T14:49:58+07:00"
 progress:
-  total_phases: 8
+  total_phases: 9
   completed_phases: 8
-  total_plans: 28
-  completed_plans: 29
+  total_plans: 35
+  completed_plans: 35
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-26 — after Phase 20 transition)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Transition-ready — Phase 21 planning/execution
+**Current focus:** Close Phase 22 — activate monitoring/backup/SEO in production, finish UAT
 
 ## Current Position
 
-Phase: 21
-Plan: Not started
+Phase: 22 (reopened)
+Plan: Code 6/6 done; ops activation + UAT pending
 
 ## Performance Metrics
 
@@ -65,8 +65,13 @@ Plan: Not started
 | 17 | In-Lesson Chat | CHAT-01–03 | ✅ Complete |
 | 18 | Mock Exam System | EXAM-01–06 | ✅ Complete (4/4 plans) |
 | 19 | Landing + Navigator + Video | NAV-01–02, LAND-03, VIDEO-02, PRICE-04 | ✅ Complete (1 plan) |
-| 20 | UI/UX Redesign | TBD | ✅ Complete (5/5 plans) |
-| 21 | Tài liệu Page | D-01–D-10 | ⏳ Ready to plan |
+| 20 | UI/UX Redesign | TBD | ✅ Complete (5/5 plans; no formal UAT — owner confirmed 2026-12-15) |
+| 21 | Tài liệu Page | D-01–D-10 | ✅ Complete (4/4 plans) |
+| 22 | Production Hardening | PH22-CI/BACKUP/MON/SEO/PERF/SEC | 🟡 Code done (6/6), ops + UAT pending |
+
+### Phase Audit (2026-12-15)
+
+Owner confirmed all phases 01–21 complete. Stale statuses closed: 01/02/11/21 VERIFICATION → passed, 11/18 UAT → complete, 10 UAT/VERIFICATION → superseded (claymorphism UI replaced by Phase 20), ROADMAP checkboxes 17/18 ticked, REQUIREMENTS traceability → Complete. Only Phase 22 remains open.
 
 ### Decisions
 
@@ -83,17 +88,25 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [Phase 21 P02]: Fetch all grades once at mount, filter client-side — avoids N+1 queries on grade change
 - [Phase 21 P02]: Route /tai-lieu added without ProtectedRoute per D-01 (public access)
 - [Phase 21 P04]: Nav item 'Tài liệu' added to AdminLayout without adminOnly — teachers see it per D-05, D-10
+- [Deployment]: Current hosting is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS. Do not add self-host config or Vite precompressed asset generation unless the user starts a self-host deployment task. If moving away from Vercel, remind user to revisit SPA fallback routing, gzip/Brotli or build-time `.br`/`.gz` precompression, `Content-Encoding`/`Content-Type`/`Vary` headers, hashed asset cache headers, and `index.html` no-cache behavior.
 
 ### Pending Todos
 
-None.
+- Install all shadcn/radix components (`.planning/todos/pending/2026-04-27-install-all-shadcn-radix-components.md`)
 
 ### Blockers/Concerns
 
-- Node 18.20.8 in use: pin `@supabase/supabase-js` to 2.78.0 or upgrade Node to 20 LTS
+None. Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
 
 ## Session Continuity
 
-Last session: 2026-05-26T07:27:00Z
-Stopped at: Phase 20 complete, ready to plan Phase 21
+Last session: 2026-06-16T14:49:58+07:00
+Stopped at: Phase 22 reopened (2026-12-15). Code complete but not active in production. Remaining:
+  - Sentry: no account yet → VITE_SENTRY_DSN not set, smoke test not run (22-03)
+  - Backup: R2 bucket + GitHub secrets missing → workflow never ran for real; restore drill not done (22-02)
+  - SEO: verify Vercel build command runs `yarn build:seo` (vite build alone skips prerender/sitemap); submit sitemap to Search Console (22-04)
+  - Security: review audit allowlist; add CSP/HSTS/nosniff/Referrer-Policy headers; rerun Supabase Advisor (22-05)
+  - LHCI not wired into ci.yml (22-06)
+  - 22-UAT.md: 10 items pending
+  - 19 pre-existing failing tests
 Resume file: None

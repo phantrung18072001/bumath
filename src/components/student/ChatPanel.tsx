@@ -22,7 +22,7 @@ interface ChatPanelProps {
 
 export default function ChatPanel({ lessonId, onNewMessage }: ChatPanelProps) {
   const { profile } = useAuth()
-  const role: 'student' | 'teacher' | 'admin' = (profile?.role as any) ?? 'student'
+  const role: 'student' | 'teacher' | 'admin' = profile?.role ?? 'student'
   const isStaff = role === 'teacher' || role === 'admin'
   const queryClient = useQueryClient()
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -62,7 +62,7 @@ export default function ChatPanel({ lessonId, onNewMessage }: ChatPanelProps) {
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'lesson_chat_messages', filter: `lesson_id=eq.${lessonId}` },
-        (payload: any) => {
+        (payload: { eventType: string; new: ChatMessageType; old: ChatMessageType }) => {
           if (payload.eventType === 'INSERT') {
             const incoming = payload.new as ChatMessageType
             setMessages(prev => prev.some(m => m.id === incoming.id) ? prev : [...prev, incoming])

@@ -1,5 +1,6 @@
 ---
-status: partial
+status: superseded
+owner_confirmed: "2026-12-15 — owner confirmed phase complete (superseded/obsolete checks closed)"
 phase: 10-auth-pages-ui
 source: [10-VERIFICATION.md]
 started: 2026-05-01T12:30:00Z

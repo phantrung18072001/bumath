@@ -3,19 +3,22 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router-dom'
 
 vi.mock('@/lib/api/exams', () => ({
-  fetchOpenExamSessionsForStudent: vi.fn().mockResolvedValue([
-    {
-      id: 's1',
-      title: 'Đề quý 2',
-      grade: 'grade_9',
-      session_type: 'quarterly',
-      status: 'open',
-      duration_minutes: 60,
-      starts_at: '2026-05-01T00:00:00Z',
-      ends_at: '2026-05-01T02:00:00Z',
-      score_10: null,
-    },
-  ]),
+  fetchStudentExamSessionsPaginated: vi.fn().mockResolvedValue({
+    data: [
+      {
+        id: 's1',
+        title: 'Đề quý 2',
+        grade: 'grade_9',
+        session_type: 'quarterly',
+        status: 'open',
+        duration_minutes: 60,
+        starts_at: '2026-05-01T00:00:00Z',
+        ends_at: '2026-05-01T02:00:00Z',
+        score_10: null,
+      },
+    ],
+    total: 1,
+  }),
 }))
 
 vi.mock('@/components/student/StudentLayout', () => ({
