@@ -3,17 +3,17 @@ status: testing
 phase: 22-monitor-backup-data-daily-ci-cd-workflow-git-workflow-public-pages-need-strong-seo-optimization-for-the-system-scan-logic-bugs-slow-apis-and-security-issues
 source: 22-01-SUMMARY.md, 22-02-SUMMARY.md, 22-03-SUMMARY.md, 22-04-SUMMARY.md, 22-05-SUMMARY.md, 22-06-SUMMARY.md, 22-SUMMARY.md
 started: 2026-06-04T12:28:38Z
-updated: 2026-06-04T12:28:38Z
+updated: 2026-06-16T14:49:58+07:00
 ---
 
 ## Current Test
 
-number: 2
-name: Dependabot + CODEOWNERS Governance
+number: 4
+name: Sentry Init is Production-Only
 expected: |
-  `.github/dependabot.yml` exists with weekly npm package updates scheduled.
-  `CODEOWNERS` file exists and lists `@trungpd-teko-pro` as owner for
-  `.github/workflows/`, `supabase/migrations/`, `package.json`, `yarn.lock`.
+  Opening the app in **development** (`yarn dev`) produces NO Sentry network requests.
+  Sentry only initialises when `VITE_SENTRY_DSN` is set AND `import.meta.env.PROD` is true.
+  In dev the app loads normally with no Sentry errors in the console.
 awaiting: user response
 
 ## Tests
@@ -76,11 +76,25 @@ result: [pending]
 
 total: 13
 passed: 2
-issues: 0
-pending: 11
+issues: 1
+pending: 10
 skipped: 0
 blocked: 0
 
 ## Gaps
 
-[none yet]
+- truth: "Backup workflow and restore docs clearly explain required setup, use matching secret names, and the workflow can read secrets from the configured GitHub production environment."
+  status: failed
+  reason: "User reported: có file backup rồi nhưng mà tôi chưa biết sử dụng như thế nào, cần setup những gì, file yaml thì đang bị lỗi Value 'production' is not valid; user also clarified no Phase 22 env has been configured yet."
+  severity: major
+  test: 3
+  root_cause: "Workflow/docs/config drift: docs instruct using GitHub production environment secrets, but `.github/workflows/supabase-backup.yml` does not attach the `production` environment; docs mention `BACKUP_S3_*` names while the implemented workflow/scripts/env example use `BACKUP_R2_*`; production dispatch remains blocked until external Supabase and R2 secrets are configured."
+  artifacts:
+    - path: ".github/workflows/supabase-backup.yml"
+      issue: "Backup job does not bind to the GitHub `production` environment, so environment-scoped secrets documented for production would not be available."
+    - path: "docs/operations/supabase-backup-restore.md"
+      issue: "Required secrets section uses `BACKUP_S3_*` names that do not match the implemented `BACKUP_R2_*` workflow/script variables."
+  missing:
+    - "Bind the backup job to the GitHub `production` environment using the same object form as the deploy workflow."
+    - "Update backup/restore docs to use the implemented `BACKUP_R2_*` secret names and clarify that manual dispatch is blocked until those external secrets are configured."
+  debug_session: ""

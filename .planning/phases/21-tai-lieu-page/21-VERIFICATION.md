@@ -1,7 +1,8 @@
 ---
 phase: 21-tai-lieu-page
 verified: 2026-05-18T17:30:00Z
-status: human_needed
+status: passed
+owner_confirmed: "2026-12-15 — owner confirmed phase complete (superseded/obsolete checks closed)"
 score: 11/12 must-haves verified
 overrides_applied: 0
 human_verification:
