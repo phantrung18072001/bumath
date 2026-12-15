@@ -3,20 +3,20 @@ import { validateUploadEnv, encryptBuffer, buildObjectKey } from "./upload-encry
 describe("encrypted backup upload", () => {
   const VALID_KEY = "0".repeat(64); // 32 bytes as 64 hex chars
 
-  it("validateUploadEnv throws when BACKUP_S3_ENDPOINT is missing", () => {
+  it("validateUploadEnv throws when BACKUP_R2_ENDPOINT is missing", () => {
     const saved = { ...process.env };
-    delete process.env.BACKUP_S3_ENDPOINT;
-    expect(() => validateUploadEnv()).toThrow("BACKUP_S3_ENDPOINT");
+    delete process.env.BACKUP_R2_ENDPOINT;
+    expect(() => validateUploadEnv()).toThrow("BACKUP_R2_ENDPOINT");
     Object.assign(process.env, saved);
   });
 
   it("validateUploadEnv throws when BACKUP_ENCRYPTION_KEY is missing", () => {
     const saved = { ...process.env };
     [
-      "BACKUP_S3_ENDPOINT",
-      "BACKUP_S3_BUCKET",
-      "BACKUP_S3_ACCESS_KEY_ID",
-      "BACKUP_S3_SECRET_ACCESS_KEY",
+      "BACKUP_R2_ENDPOINT",
+      "BACKUP_R2_BUCKET",
+      "BACKUP_R2_ACCESS_KEY_ID",
+      "BACKUP_R2_SECRET_ACCESS_KEY",
     ].forEach((k) => (process.env[k] = "test"));
     delete process.env.BACKUP_ENCRYPTION_KEY;
     expect(() => validateUploadEnv()).toThrow("BACKUP_ENCRYPTION_KEY");
@@ -25,10 +25,10 @@ describe("encrypted backup upload", () => {
 
   it("validateUploadEnv passes when all vars are set", () => {
     const saved = { ...process.env };
-    process.env.BACKUP_S3_ENDPOINT = "https://endpoint.example.com";
-    process.env.BACKUP_S3_BUCKET = "test-bucket";
-    process.env.BACKUP_S3_ACCESS_KEY_ID = "AKID";
-    process.env.BACKUP_S3_SECRET_ACCESS_KEY = "secret";
+    process.env.BACKUP_R2_ENDPOINT = "https://endpoint.example.com";
+    process.env.BACKUP_R2_BUCKET = "test-bucket";
+    process.env.BACKUP_R2_ACCESS_KEY_ID = "AKID";
+    process.env.BACKUP_R2_SECRET_ACCESS_KEY = "secret";
     process.env.BACKUP_ENCRYPTION_KEY = VALID_KEY;
     expect(() => validateUploadEnv()).not.toThrow();
     Object.assign(process.env, saved);

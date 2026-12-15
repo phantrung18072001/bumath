@@ -4,6 +4,12 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
 const submitMock = vi.fn()
 
+// Dates relative to now so the attempt window never expires as the calendar moves on
+const { startedAt, endsAt } = vi.hoisted(() => ({
+  startedAt: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
+  endsAt: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
+}))
+
 vi.mock('@/lib/api/exams', () => ({
   fetchExamSessionById: vi.fn().mockResolvedValue({
     id: 's1',
@@ -12,8 +18,8 @@ vi.mock('@/lib/api/exams', () => ({
     session_type: 'quarterly',
     status: 'published',
     duration_minutes: 60,
-    starts_at: '2026-12-01T00:00:00Z',
-    ends_at: '2026-12-01T02:00:00Z',
+    starts_at: startedAt,
+    ends_at: endsAt,
     created_by: 'admin',
     created_at: '2026-05-01T00:00:00Z',
     updated_at: '2026-05-01T00:00:00Z',
@@ -36,7 +42,7 @@ vi.mock('@/lib/api/exams', () => ({
     id: 'a1',
     exam_session_id: 's1',
     user_id: 'u1',
-    started_at: '2026-12-01T00:00:00Z',
+    started_at: startedAt,
     submitted_at: null,
     answers_payload: {},
     raw_score: null,
