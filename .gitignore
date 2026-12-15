@@ -30,3 +30,6 @@ dist-ssr
 
 # Claude Code agent worktrees
 .claude/worktrees/
+
+# Lighthouse CI local reports
+.lighthouseci/

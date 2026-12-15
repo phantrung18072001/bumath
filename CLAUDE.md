@@ -135,7 +135,7 @@ main   → flex-1 min-h-0 overflow-y-auto   (fills remainder; scrolls inside, NO
 - Test files colocated: `src/**/*.{test,spec}.{ts,tsx}`; scripts tested in `scripts/*.test.ts`
 - Setup: `src/test/setup.ts` (includes `matchMedia` polyfill required for component tests)
 - Mock Supabase in unit tests; `react-helmet-async` must be mocked in jsdom
-- Baseline (2026-12-15): 209 passing, 3 failing in 2 files — do not add new failures; fix rather than skip
+- Baseline (2026-12-15): all 212 tests passing — keep it green; fix rather than skip
 
 ## Development Rules
 
