@@ -73,7 +73,7 @@ Sizes (spec §7.2, fixed):
 Deliberate exception: the number of sizes (9 roles) and heading weights (700/800) exceeds the usual 3-4 sizes / 2 weights because §7.2 fixes them. Planner and executor must NOT trim or merge them.
 
 Rules:
-- Weights: body family uses exactly 400 + 600 (500 and 700 are removed from Be Vietnam Pro usage; bold in running text = 600). Baloo 2 uses 700 + 800 only. Patrick Hand has a single weight (400) and is never bolded. (Spec fixes the heading weights, so heading-family weights are an accepted exception to the "2 weights" rule: 2 weights per family.)
+- Weights: Be Vietnam Pro loads 400/500/600/700 (owner decision: existing `font-medium`/`font-bold` keep rendering as today; new designs use 400 body + 600 label/bold-in-text). Baloo 2 uses 700 + 800 only. Patrick Hand has a single weight (400) and is never bolded. (Spec fixes the heading weights, so this is an accepted exception to the usual "2 weights" rule.)
 - Numbers in tables, clock, score bars: `font-variant-numeric: tabular-nums` (utility `.bm-tabular`).
 - Measure: long text max-width 75ch (`.bm-prose`). Headings must not split compound words: `text-wrap: balance` + `word-break: keep-all` is NOT used (Vietnamese), instead use `&nbsp;` between syllables of compounds like "điều kiện", "mô phỏng" in titles authored in this phase.
 - Global heading rule in `index.css` stays (`h1–h6` = Baloo 2) but `letter-spacing: -0.01em` removed (spec has none).
@@ -81,7 +81,7 @@ Rules:
 
 ### Font loading (THEME-02, public-page perf budget)
 
-- index.html: change the existing Google Fonts URL (keep preconnect x2, `display=swap`, async preload+onload pattern, `<noscript>` fallback) to: `family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600` (drop Baloo 400, Be Vietnam Pro 500/700/800/900 — verify with grep that no `font-medium/bold/extrabold/black` remains critical; mapping `font-medium`→400-synthesised is not allowed, so replace `font-medium`/`font-bold` in `src/components/{landing,shared,ui}` touched this phase with `font-semibold`; the rest of the app falls back to the nearest loaded weight, accepted until phase 30). Current `src` counts: `font-medium` 75, `font-bold` 67, `font-extrabold` 14; these render with the nearest loaded weight (400/600 body, 800 Baloo) until Phase 30).
+- index.html: change the existing Google Fonts URL (keep preconnect x2, `display=swap`, async preload+onload pattern, `<noscript>` fallback) to: `family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700` (drop Baloo 400 and Be Vietnam Pro 800/900). Current `src` counts: `font-medium` 75, `font-bold` 67 keep rendering as today (500/700 are loaded) until each screen is redesigned; `font-extrabold` 14 still falls back to 700 until Phase 30. Owner accepted the extra ~20-40KB font cost for the 500/700 weights.
 - Vietnamese subset: Google CSS serves `unicode-range` slices automatically (latin, latin-ext, vietnamese); browsers download only the slices used. Do not self-host this phase.
 - Patrick Hand (`family=Patrick+Hand`, weight 400) is NOT added to index.html. It loads lazily (inject a `<link rel=stylesheet>` from a `useHandwritingFont()` hook) only on screens that need it (phiếu báo điểm, phòng thi, `/__ui`). Keeps `/`, `/danh-muc`, `/tai-lieu` free of the extra request, protecting LHCI budgets.
 - Times New Roman is a system font; no loading. KaTeX stays lazy.
@@ -297,11 +297,11 @@ Third-party registries: none. Google Fonts is the only external asset source (CS
 
 1. Ratio label names for 65–<80% ("Khá tốt") and ≥80% ("Rất tốt") and <50% ("Cần cố gắng thêm") are my defaults; spec only fixes "Đang tiến bộ".
 2. Score slip four colors map: đỏ <50, cam 50–65, vàng 65–80, xanh lá ≥80 (from §7.1 "Dùng cho").
-3. Be Vietnam Pro weights trimmed to 400/600 for perf; leftover `font-medium/bold` elsewhere falls back until phase 30 (visual weight may differ slightly).
+3. DECIDED (owner): Be Vietnam Pro loads 400;500;600;700 so existing `font-medium/bold` keep rendering as today; extra ~20-40KB accepted. `font-extrabold` (14 usages) still falls back to 700 until phase 30.
 4. Breakpoints are added as new names `xs` (480) and `tab` (720) under `theme.extend.screens` per spec §7.4; defaults sm/md/lg are unchanged, so legacy screens do not shift.
 5. Patrick Hand loaded lazily rather than in index.html to protect LHCI budgets.
 6. `.bm-clay-card` mapped to the "emphasis" card (ink border + hard shadow) and `.bm-glass-card` to the normal card; both deprecated until phase 30.
-7. Body/heading weight rule interpreted as 2 weights per font family because the spec fixes 800/700 for Baloo 2.
+7. Weight rule: Baloo 2 fixed at 700/800 by the spec; Be Vietnam Pro carries 4 weights per owner decision (item 3), an accepted exception to the usual 2-weight rule.
 8. Spec 22px block gap is kept as a documented non-multiple-of-4 exception.
 
 ---
