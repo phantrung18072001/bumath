@@ -196,7 +196,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 23. Theme bản 2 và mèo Abu | 4/11 | In Progress|  | - |
+| 23. Theme bản 2 và mèo Abu | 6/11 | In Progress|  | - |
 | 24. Khung chung | v4.0 | 0/TBD | Not started | - |
 | 25. Công khai và tài khoản | v4.0 | 0/TBD | Not started | - |
 | 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 0/TBD | Not started | - |
