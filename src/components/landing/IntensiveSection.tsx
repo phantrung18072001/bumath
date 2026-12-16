@@ -4,10 +4,10 @@ import { Trophy, Target, BookOpen, Zap, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 const features = [
-  { icon: Target, title: "Lộ trình cá nhân", desc: "Chọn trường chuyên → nhận lộ trình học phù hợp", iconBg: "bg-sky-100 dark:bg-sky-900/40", iconColor: "text-sky-600 dark:text-sky-400" },
-  { icon: BookOpen, title: "Từ cơ bản đến đỗ chuyên", desc: "Xây nền vững chắc, tiến dần đến mức độ thi chuyên", iconBg: "bg-emerald-100 dark:bg-emerald-900/40", iconColor: "text-emerald-600 dark:text-emerald-400" },
-  { icon: Zap, title: "Toàn bộ chuyên đề cần thiết", desc: "Bao phủ đầy đủ các chuyên đề trọng tâm trong đề thi chuyên", iconBg: "bg-amber-100 dark:bg-amber-900/40", iconColor: "text-amber-600 dark:text-amber-400" },
-  { icon: CheckCircle, title: "Luyện tập và sửa lỗi", desc: "Bài tập có chọn lọc, phân tích lỗi sai và hướng dẫn khắc phục", iconBg: "bg-violet-100 dark:bg-violet-900/40", iconColor: "text-violet-600 dark:text-violet-400" },
+  { icon: Target, title: "Lộ trình cá nhân", desc: "Chọn trường chuyên → nhận lộ trình học phù hợp", iconBg: "bg-sky-100", iconColor: "text-sky-600" },
+  { icon: BookOpen, title: "Từ cơ bản đến đỗ chuyên", desc: "Xây nền vững chắc, tiến dần đến mức độ thi chuyên", iconBg: "bg-emerald-100", iconColor: "text-emerald-600" },
+  { icon: Zap, title: "Toàn bộ chuyên đề cần thiết", desc: "Bao phủ đầy đủ các chuyên đề trọng tâm trong đề thi chuyên", iconBg: "bg-amber-100", iconColor: "text-amber-600" },
+  { icon: CheckCircle, title: "Luyện tập và sửa lỗi", desc: "Bài tập có chọn lọc, phân tích lỗi sai và hướng dẫn khắc phục", iconBg: "bg-violet-100", iconColor: "text-violet-600" },
 ];
 
 const IntensiveSection = () => {
