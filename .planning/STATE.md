@@ -2,12 +2,12 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath-X (Bản 2)
-status: awaiting_human_uat
-stopped_at: Phase 25 code & automated verification complete (awaiting human UAT)
-last_updated: "2026-12-17T00:25:00.000Z"
+status: ready_for_next_phase
+stopped_at: Completed Phase 25 (7/7 UAT passed)
+last_updated: "2026-12-17T01:08:00.000Z"
 progress:
   total_phases: 10
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 19
   completed_plans: 19
 ---
@@ -19,11 +19,11 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Phase 25 — Công khai và tài khoản (automated passed; awaiting human UAT)
+**Current focus:** Phase 25 — Công khai và tài khoản (Complete; next: Phase 26)
 
 ## Current Position
 
-Phase: 25 (Công khai và tài khoản) — AWAITING HUMAN UAT (4/4 plans done; 60/60 test files green)
+Phase: 25 (Công khai và tài khoản) — COMPLETE (4/4 plans; 7/7 UAT passed); next: Phase 26 (Kho đề thi đặc sắc và ngưỡng màu)
 Plan: 4 of 4 (xong: 25-01..25-04)
 
 ## Performance Metrics
@@ -104,6 +104,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
   - Tuition & payment: configurable 2 installments (default `2.000.000đ`/installment, `20 days`), allow 1-shot full payment, keep Phase 31 SePay webhook + VietQR + manual approval fallback + manual due-date extension.
   - Pre-launch Phase 32: redesign `/huong-dan` last, remove legacy code/routes, wipe all test data cleanly before importing official school list.
 - [Phase 24 UAT]: Brand set to `BuMath-X` (`BRAND_CONFIG`); English-only code/token rule enforced (`bm-*` tokens refactored). Deferred to Phase 25: distinct block separation on Landing `/` + `bm-grid-paper` Hero + `BuMath-X` landing header. Deferred to Phase 30: invalid `/de-thi/:sessionId` routes to 404 v2 instead of 400 Alert.
+- [Phase 25 UAT]: Dual Email/Phone login (`resolve_login_email` RPC + `@bumath.local` fallback), Resend SMTP recommended for prod password reset, `is_free_preview` guest playback inside `/khoa-hoc/:courseSlug`, light parent-consent checkbox + single shared phone on `/dang-ky`, pure grade-10 Landing `/` & `/gioi-thieu`, and `VITE_APPS_SCRIPT_ENDPOINT` / `ConsultationForm` removed (`7/7` UAT passed).
 
 ### Pending Todos
 

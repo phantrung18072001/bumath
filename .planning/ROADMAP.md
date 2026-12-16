@@ -65,7 +65,7 @@ Full details: [.planning/milestones/v3.0-ROADMAP.md](.planning/milestones/v3.0-R
 
 - [x] **Phase 23: Theme bản 2 và mèo Abu** - Token màu, font, khoảng cách, 17 component, Abu 5 biểu cảm giữ chỗ, truy cập; bỏ dark mode
 - [x] **Phase 24: Khung chung và nút hỗ trợ nổi** - Thanh trên cam logo "BuMath-X", cột trái 264px, thanh đáy điện thoại, khung quản trị/tổ chấm gọn theo §3.1, nút nổi "Hỗ trợ" (Zalo + Facebook), trang 404 v2
-- [ ] **Phase 25: Công khai và tài khoản** - Landing thuần ôn thi vào 10 (bỏ lớp 7–8, bảng giá cũ, form Google Sheets), giới thiệu, học thử cho khách, đăng nhập, đăng ký không cần admin duyệt, quên mật khẩu
+- [x] **Phase 25: Công khai và tài khoản** - Landing thuần ôn thi vào 10 (bỏ lớp 7–8, bảng giá cũ, form Google Sheets), giới thiệu, học thử cho khách, đăng nhập, đăng ký không cần admin duyệt, quên mật khẩu
 - [ ] **Phase 26: Kho đề thi đặc sắc và ngưỡng màu** - Kho đề có lọc không dấu, xem nhanh, tải PDF & lời giải cho học viên đã đóng học phí (khách chỉ xem đề), quản trị đăng đề nhanh, cấu hình ngưỡng màu và mẫu câu
 - [ ] **Phase 27: Trang chủ và chọn trường** - Trang chủ 4 ô, chọn trường/tỉnh có tìm không dấu, dữ liệu 22 trường mẫu + tỉnh/thành trong DB, điểm mốc `m` tuỳ chọn theo trường, quản trị trường và khoá
 - [ ] **Phase 28: Học bài và mục tiêu** - Khoá học của tôi, trang học hai cột, video dài/ngắn AI (tự ẩn tab nếu chưa có, chừa `source_lesson_id`/`status`), mờ nước, nhớ vị trí; hồ sơ; mục tiêu và tiến độ
@@ -128,7 +128,12 @@ Plans:
   2. Khách mở một bài học thử, xem được video mà không đăng nhập, và thấy lời mời đăng ký dẫn tới trang đăng ký
   3. Người dùng đăng ký (có bước xác nhận phụ huynh đồng ý) và đăng nhập trên giao diện mới; đăng ký xong vào thẳng ở mức miễn phí (không còn bước chờ admin duyệt), quyền học/thi dựa theo trạng thái học phí
   4. Người dùng quên mật khẩu nhập email, nhận thư đặt lại, đặt mật khẩu mới và đăng nhập được bằng mật khẩu đó
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 26: Kho đề thi đặc sắc và ngưỡng màu
@@ -141,7 +146,12 @@ Plans:
   3. Khách và tài khoản chưa đóng học phí chỉ xem được đề trên trang, không tải PDF và không xem được lời giải; truy cập trực tiếp đường dẫn tệp lời giải/PDF tải về bị Storage/RLS từ chối
   4. Quản trị đăng một đề mới (tiêu đề, trường, tỉnh, năm, loại, tệp đề, tệp lời giải) trong dưới một phút, sửa và ẩn được đề
   5. Quản trị sửa 4 mức ngưỡng (<50, 50–65, 65–80, ≥80) gồm màu, nhãn, sticker và mẫu câu thông báo; giá trị đã lưu đọc lại đúng
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 27: Trang chủ và chọn trường
@@ -154,7 +164,12 @@ Plans:
   3. Bấm thẻ trường thì vào khoá của trường đó và trường được đặt làm trường mục tiêu (hiện ở thanh trên và trang chủ); không tìm thấy thì thấy Abu đeo kính, "Học khoá chung toàn quốc" và "Đề xuất thêm trường này" (đề xuất được lưu cho quản trị xem)
   4. Ở nội dung 2, công tắc chuyển giữa chọn trường ("Toán điều kiện vào trường chuyên") và chọn tỉnh ("Toán thường theo tỉnh, thành")
   5. Dữ liệu tỉnh/thành hiện hành và 22 trường mẫu nằm trong DB; quản trị thêm/sửa/ẩn trường và tỉnh, đặt tuỳ chọn điểm mốc `m` riêng trên từng trường (để trống = `7,0`), gắn khoá với trường và nội dung ô 1/ô 2
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 28: Học bài và mục tiêu
@@ -167,7 +182,12 @@ Plans:
   3. Rời bài rồi quay lại thì video phát tiếp từ vị trí cũ; xem tới 85% thời lượng thì bài chuyển sang "đã học"; khung video có mờ nước mã học sinh + số điện thoại trôi bốn góc, chọn được tốc độ 0,75x–2x, và URL video vẫn không lộ cho học sinh không có quyền
   4. Quản trị khi thêm/sửa bài giảng chọn được loại video (dài / ngắn AI, trạng thái `draft/published`, liên kết video dài gốc) và đánh dấu nửa đầu / nửa sau
   5. Học sinh mở hồ sơ thấy mã học sinh, trường mục tiêu, trạng thái học phí; mở "Mục tiêu và kết quả" thấy thẻ mục tiêu với "Chưa có điểm thi thử" + nút "Vào thi thử" và số video dài, video ngắn đã học
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 29: Hỏi đáp dưới video dài
@@ -180,7 +200,12 @@ Plans:
   3. Giảng viên/trợ giảng mở "Hỏi đáp chờ trả lời" thấy mọi câu chưa trả lời kèm tên bài và mốc, lọc theo bài và tuần, trả lời bất cứ lúc nào có công thức và ảnh; khi một trợ giảng đang mở câu, người khác thấy câu bị khoá mềm; trả lời xong câu rời hàng chờ
   4. Khi được trả lời, câu đổi nhãn **`Đã trả lời`** với câu trả lời nền xanh nhạt ngay dưới, học sinh nhận thông báo ở chuông; trang "Câu hỏi của tôi" liệt kê mọi câu đã hỏi kèm bộ lọc trạng thái và lối về đúng bài, đúng mốc
   5. Giữ nguyên schema/realtime `lesson_chat_messages` đã nâng cấp và thông báo chuông; dữ liệu test cũ được dọn ở Phase 32
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 30: Thi thử tự luận linh hoạt và phiếu báo điểm
@@ -193,7 +218,12 @@ Plans:
   3. Phòng thi tự luận dùng số câu & đồng hồ máy chủ theo cấu hình đợt, tự lưu nháp, đánh dấu câu, nộp ảnh/PDF từng câu (6 tệp, 10MB) và hỗ trợ **mã QR một lần chụp từ điện thoại không cần đăng nhập**; hết giờ có thêm 10 phút tải ảnh rồi tự thu bài; ẩn nút nổi Hỗ trợ khi đang thi
   4. Tổ chấm chấm ảnh từng câu `0–10` bước `0,25`, tải file chấm, xem trước tỉ lệ `x ÷ m × k × 100` (số nguyên, cắt 1 chữ số thập phân, trần `100%`), trả điểm và ghi nhật ký sửa điểm
   5. Phiếu báo điểm và trang Mục tiêu & kết quả hiển thị điểm, file chấm, tỉ lệ đỗ (với `m` snapshot từ trường mục tiêu hoặc `7,0`), màu theo 4 ngưỡng, sticker Abu, biểu đồ động qua các đợt và bảng "Cần bao nhiêu điểm"; các màn bài tập về nhà (`/quan-tri/bai-nop*`) và đề trắc nghiệm cũ được gỡ bỏ sạch sẽ
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 31: Thanh toán hai đợt và webhook SePay
@@ -206,7 +236,12 @@ Plans:
   2. Supabase Edge Function nhận webhook từ **SePay** (xác thực secret/HMAC, chống trùng mã tham chiếu) tự động đối soát và mở khoá toàn bộ bài giảng/thi thử tức thì khi nhận đúng tiền & nội dung
   3. Tài khoản đợt 1 trong hạn 20 ngày mở nửa đầu mỗi loại video (lẻ làm tròn lên) và được thi thử; quá hạn 20 ngày giữ nửa đầu, tạm khoá nửa sau (máy chủ trả `403` khi gọi video nửa sau) và tạm khoá thi thử kèm băng đỏ nhắc đóng đợt 2
   4. Quản trị học viên và học phí (`/quan-tri/nguoi-dung`) xem trạng thái 2 đợt, lịch sử webhook SePay, duyệt tay dự phòng 1 bấm (khi chuyển sai nội dung/thiếu tiền) và gia hạn tay ngày hết hạn đợt 2 cho từng học sinh; gỡ bỏ `/quan-tri/goi-hoc`
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ### Phase 32: Hoàn thiện ra mắt — Mèo Abu WebP, Hướng dẫn mới và Dọn sạch dữ liệu
@@ -218,7 +253,12 @@ Plans:
   2. Trang `/huong-dan` được thiết kế lại và cập nhật nội dung khớp 100% với luồng sử dụng & giao diện thực tế của BuMath-X bản 2 (tài khoản miễn phí, chọn trường, học bài, hỏi đáp, thi thử QR, thanh toán 2 đợt)
   3. Các class CSS `DEPRECATED` (`.bm-glass-card`, `.bm-clay-card*`...) và toàn bộ route/component cũ không còn sử dụng (lớp 7–8, gói học, bài tập về nhà, trắc nghiệm cũ, tài liệu 7–8, form Google Sheets) đã được gỡ sạch; `yarn ci:local`, `build:seo`, `audit:bundle:public`, `audit:api` đều đạt
   4. Có quy trình & script dọn sạch toàn bộ dữ liệu test/cũ (tài khoản test, tin nhắn hỏi đáp test, đề/bài nộp cũ, gói cũ, phiên thi test) và sẵn sàng nhập danh sách trường chuyên + tỉnh/thành chính thức từ PO để vận hành
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
+- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
+- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
+- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
 **UI hint**: yes
 
 ## Progress
@@ -229,7 +269,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 23. Theme bản 2 và mèo Abu | v4.0 | 11/11 | Complete | 2026-12-16 |
 | 24. Khung chung và nút hỗ trợ nổi | v4.0 | 4/4 | Complete | 2026-12-16 |
-| 25. Công khai và tài khoản | v4.0 | 0/TBD | Not started | - |
+| 25. Công khai và tài khoản | v4.0 | 4/4 | Complete | 2026-12-17 |
 | 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 0/TBD | Not started | - |
 | 27. Trang chủ và chọn trường | v4.0 | 0/TBD | Not started | - |
 | 28. Học bài và mục tiêu | v4.0 | 0/TBD | Not started | - |

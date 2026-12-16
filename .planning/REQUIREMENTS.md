@@ -28,12 +28,12 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **BuMath-X (Bản 2)** chỉ ô
 
 ### Công khai và tài khoản
 
-- [ ] **AUTH-01**: Đăng nhập theo theme mới, giữ luồng hiện có
-- [ ] **AUTH-02**: Quên mật khẩu: gửi email đặt lại và trang đặt mật khẩu mới (Supabase Auth)
-- [ ] **AUTH-03**: Đăng ký theo theme mới (thêm bước xác nhận phụ huynh đồng ý theo bản 2); **bỏ bước admin duyệt tài khoản** — đăng ký xong vào ngay ở mức miễn phí, quyền học & thi dựa theo trạng thái học phí
-- [ ] **PUB-01**: Landing thiết kế lại hoàn toàn theo bản 2 thuần **BuMath-X — ôn thi vào 10** (Abu, cam trắng, học phí 4.000.000đ chia 2 đợt; bỏ khối lớp 7–8, bỏ bảng giá 6 gói, bỏ form tư vấn Google Sheets vì đã có `LAYOUT-05`)
-- [ ] **PUB-02**: Trang giới thiệu theo theme mới, nội dung thuần ôn thi vào 10
-- [ ] **PUB-03**: Học thử: khách xem được bài học thử miễn phí không cần đăng nhập, có lời mời đăng ký (FR-12)
+- [x] **AUTH-01**: Đăng nhập theo theme mới, giữ luồng hiện có
+- [x] **AUTH-02**: Quên mật khẩu: gửi email đặt lại và trang đặt mật khẩu mới (Supabase Auth)
+- [x] **AUTH-03**: Đăng ký theo theme mới (thêm bước xác nhận phụ huynh đồng ý theo bản 2); **bỏ bước admin duyệt tài khoản** — đăng ký xong vào ngay ở mức miễn phí, quyền học & thi dựa theo trạng thái học phí
+- [x] **PUB-01**: Landing thiết kế lại hoàn toàn theo bản 2 thuần **BuMath-X — ôn thi vào 10** (Abu, cam trắng, học phí 4.000.000đ chia 2 đợt; bỏ khối lớp 7–8, bỏ bảng giá 6 gói, bỏ form tư vấn Google Sheets vì đã có `LAYOUT-05`)
+- [x] **PUB-02**: Trang giới thiệu theo theme mới, nội dung thuần ôn thi vào 10
+- [x] **PUB-03**: Học thử: khách xem được bài học thử miễn phí không cần đăng nhập, có lời mời đăng ký (FR-12)
 
 ### Trang chủ và chọn trường (FR-01)
 
@@ -154,12 +154,12 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 | LAYOUT-03 | Phase 24 | Complete |
 | LAYOUT-04 | Phase 24 | Complete |
 | LAYOUT-05 | Phase 24 | Complete |
-| AUTH-01 | Phase 25 | Pending |
-| AUTH-02 | Phase 25 | Pending |
-| AUTH-03 | Phase 25 | Pending |
-| PUB-01 | Phase 25 | Pending |
-| PUB-02 | Phase 25 | Pending |
-| PUB-03 | Phase 25 | Pending |
+| AUTH-01 | Phase 25 | Complete |
+| AUTH-02 | Phase 25 | Complete |
+| AUTH-03 | Phase 25 | Complete |
+| PUB-01 | Phase 25 | Complete |
+| PUB-02 | Phase 25 | Complete |
+| PUB-03 | Phase 25 | Complete |
 | BANK-01 | Phase 26 | Pending |
 | BANK-02 | Phase 26 | Pending |
 | BANK-03 | Phase 26 | Pending |
