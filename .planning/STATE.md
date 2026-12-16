@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Toán Abu (BuMath bản 2)
-status: ready_for_next_phase
-stopped_at: Completed Phase 23 (23-11-PLAN.md)
-last_updated: "2026-12-16T22:22:00.000Z"
+status: planned
+stopped_at: Planned Phase 24 (24-CONTEXT.md + 24-01..24-04-PLAN.md)
+last_updated: "2026-12-16T23:05:00.000Z"
 progress:
   total_phases: 10
   completed_phases: 1
-  total_plans: 11
+  total_plans: 15
   completed_plans: 11
 ---
 
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Phase 23 — Theme bản 2 và mèo Abu
+**Current focus:** Phase 24 — Khung chung và nút hỗ trợ nổi (Planned 0/4)
 
 ## Current Position
 
-Phase: 23 (Theme bản 2 và mèo Abu) — COMPLETE (11/11); next: Phase 24 (Khung chung và nút hỗ trợ nổi)
-Plan: 11 of 11 (xong: 23-01..23-11)
+Phase: 24 (Khung chung và nút hỗ trợ nổi) — PLANNED (4 plans ready; next: gsd-execute-phase)
+Plan: 0 of 4 (24-01..24-04-PLAN.md)
 
 ## Performance Metrics
 

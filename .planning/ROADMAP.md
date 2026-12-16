@@ -111,7 +111,12 @@ Plans:
   3. Ở 720–1023px cột trái thay bằng thanh đáy 5 mục với Thi thử nổi giữa; dưới 720px một cột; dưới 480px thanh trên chỉ còn đầu mèo; mọi vùng chạm ≥44px; không tràn viewport ở 375/768/1024/1440px
   4. Góc dưới phải hiển thị nút nổi **"Hỗ trợ"** theo theme bản 2; bấm vào mở popup **Chat Zalo** và **Facebook trang chủ** (SĐT/link đọc từ config chung); tự ẩn khi vào phòng thi tập trung; đường dẫn không tồn tại hiện trang 404 theme bản 2
   5. Tổ chấm và quản trị đăng nhập thấy khung cùng theme với menu gọn theo §3.1 (gỡ bỏ mục bài nộp bài tập, gói học, tài liệu lớp 7–8)
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 24-01-PLAN.md — Brand/nav config, profile fields, useShellStatus hook
+- [ ] 24-02-PLAN.md — BellNotification v2, AppTopBar, FloatingSupportButton
+- [ ] 24-03-PLAN.md — StudentLayout & AdminLayout v2 Viewport NO-SCROLL shells
+- [ ] 24-04-PLAN.md — NotFound v2, ComingSoonPage, App.tsx wiring, audits & UAT
 **UI hint**: yes
 
 ### Phase 25: Công khai và tài khoản
@@ -223,7 +228,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 23. Theme bản 2 và mèo Abu | v4.0 | 11/11 | Complete | 2026-12-16 |
-| 24. Khung chung và nút hỗ trợ nổi | v4.0 | 0/TBD | Not started | - |
+| 24. Khung chung và nút hỗ trợ nổi | v4.0 | 0/4 | Planned | - |
 | 25. Công khai và tài khoản | v4.0 | 0/TBD | Not started | - |
 | 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 0/TBD | Not started | - |
 | 27. Trang chủ và chọn trường | v4.0 | 0/TBD | Not started | - |
