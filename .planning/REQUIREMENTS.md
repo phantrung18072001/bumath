@@ -10,12 +10,12 @@ Phạm vi đợt này: theme bản 2 + 21 màn hình làm được ngay (phần 
 
 ### Theme (§7)
 
-- [ ] **THEME-01**: Toàn bộ token màu bản 2 (Cam Abu #FF7A1A, Cam đậm, Cam nhạt, nền #FFF7EE, Mực, Mực nhạt, Viền, Xám ấm, Xanh bảng, Đỏ/Vàng/Xanh lá kèm nền và chữ, mực chấm đỏ) thay theme cũ; chỉ chế độ sáng, bỏ dark mode
-- [ ] **THEME-02**: Font Baloo 2 (tiêu đề), Be Vietnam Pro (thân), Times New Roman (đề thi), Patrick Hand (điểm, lời phê) theo thang cỡ §7; KaTeX giữ nạp lười
+- [x] **THEME-01**: Toàn bộ token màu bản 2 (Cam Abu #FF7A1A, Cam đậm, Cam nhạt, nền #FFF7EE, Mực, Mực nhạt, Viền, Xám ấm, Xanh bảng, Đỏ/Vàng/Xanh lá kèm nền và chữ, mực chấm đỏ) thay theme cũ; chỉ chế độ sáng, bỏ dark mode
+- [x] **THEME-02**: Font Baloo 2 (tiêu đề), Be Vietnam Pro (thân), Times New Roman (đề thi), Patrick Hand (điểm, lời phê) theo thang cỡ §7; KaTeX giữ nạp lười
 - [ ] **THEME-03**: Thang khoảng cách 4–36px, bo góc 22/18/12, viền mực 2px + bóng cứng 3–6px cho phần tử nhấn, nền giấy kẻ ô; nút cao ≥44px
 - [ ] **THEME-04**: 17 component bản 2 với đủ trạng thái (§7.5), dựng trên shadcn/Radix; chữ trên nền Cam Abu luôn màu mực
 - [ ] **THEME-05**: Component mèo Abu 5 biểu cảm (ảnh giữ chỗ, thay được khi có art thật)
-- [ ] **THEME-06**: Đạt yêu cầu truy cập §7.7 (tương phản, focus, giảm chuyển động)
+- [x] **THEME-06**: Đạt yêu cầu truy cập §7.7 (tương phản, focus, giảm chuyển động)
 - [ ] **THEME-07**: 6 màn chỉ có ở bản hiện tại (/huong-dan, /tai-lieu, /quan-tri/bai-nop, /quan-tri/bai-nop/:id, /quan-tri/goi-hoc, /quan-tri/tai-lieu) và trang 404 giữ chức năng, chỉ đổi sang theme mới
 
 ### Khung chung (§4.1, §4.14)
@@ -135,12 +135,12 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| THEME-01 | Phase 23 | Pending |
-| THEME-02 | Phase 23 | Pending |
+| THEME-01 | Phase 23 | Complete |
+| THEME-02 | Phase 23 | Complete |
 | THEME-03 | Phase 23 | Pending |
 | THEME-04 | Phase 23 | Pending |
 | THEME-05 | Phase 23 | Pending |
-| THEME-06 | Phase 23 | Pending |
+| THEME-06 | Phase 23 | Complete |
 | THEME-07 | Phase 30 | Pending |
 | LAYOUT-01 | Phase 24 | Pending |
 | LAYOUT-02 | Phase 24 | Pending |
