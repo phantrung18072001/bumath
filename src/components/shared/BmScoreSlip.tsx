@@ -22,7 +22,7 @@ export function BmScoreSlip({ ratio, scoreLabel, comment, title, className }: Bm
     <article data-tier={tier} className={cn("rounded-card border-2 border-bm-muc p-6 shadow-hard-m", TINT[tier], className)}>
       {title && <h3 className="mb-3 font-display text-lg font-bold">{title}</h3>}
       <div className="flex items-center justify-between gap-4">
-        <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-bm-muc-do bg-bm-trang font-hand text-[46px] leading-none text-bm-muc-do">
+        <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-4 border-bm-muc-do bg-bm-trang px-2 text-center font-hand text-[28px] leading-none whitespace-nowrap text-bm-muc-do">
           {scoreLabel}
         </div>
         <Abu expression={abuForRatio(r)} size={104} />

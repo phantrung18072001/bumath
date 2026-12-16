@@ -12,7 +12,7 @@ const STATE_MAP: Record<ExamRoundState, { text: string; variant: "xam" | "cam" |
   inProgress: { text: "Đang làm bài", variant: "vang", Icon: Pencil },
   submitted: { text: "Đã nộp", variant: "xanh", Icon: CheckCircle2 },
   scored: { text: "Đã có điểm", variant: "muc", Icon: Award },
-  lockedByTuition: { text: "Cần đóng học phí để mở", variant: "do", Icon: Lock },
+  lockedByTuition: { text: "Tạm khoá", variant: "do", Icon: Lock },
 };
 
 export type BmExamRoundCardProps = {
@@ -30,7 +30,7 @@ export function BmExamRoundCard({ title, state, dateLabel, actionLabel, onAction
     <Card variant={state === "open" ? "emphasis" : "normal"} className={cn("p-6", className)}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-display text-lg font-bold">{title}</h3>
-        <Badge variant={variant}>
+        <Badge variant={variant} className="shrink-0">
           <Icon className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
           {text}
         </Badge>

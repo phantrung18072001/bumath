@@ -18,8 +18,10 @@ describe("UiShowcasePage", () => {
     expect(h1.className).toContain("bm-display");
     const root = container.firstElementChild as HTMLElement;
     expect(root.className).toContain("h-screen overflow-hidden flex flex-col");
+    expect(root.className).toContain("relative");
     const main = container.querySelector("main")!;
     expect(main.className).toContain("flex-1 min-h-0 overflow-y-auto");
+    expect(main.className).toContain("relative");
     expect(main.className).not.toMatch(/border|\bp-|\bm-/);
     expect(screen.getByRole("navigation", { name: "Mục lục" }).className).toContain("hidden lg:block");
     expect(container.querySelectorAll("[data-swatch]").length).toBe(21);

@@ -34,7 +34,7 @@ export function BmExamClock({ remainingSeconds, uploadWindow = false, className 
   }, [phase]);
   const Icon = phase === "upload" ? Upload : phase === "last5" ? TriangleAlert : Clock;
   return (
-    <div className={cn("inline-flex items-center gap-2 rounded-lg border-2 border-bm-muc px-3 py-2 font-semibold", PHASE_CLASS[phase], className)} data-phase={phase}>
+    <div className={cn("relative inline-flex items-center gap-2 rounded-lg border-2 border-bm-muc px-3 py-2 font-semibold", PHASE_CLASS[phase], className)} data-phase={phase}>
       <Icon className="h-5 w-5" aria-hidden="true" />
       <span className="bm-tabular text-xl">{formatClock(remainingSeconds)}</span>
       {PHASE_LABEL[phase] && <span className="text-sm">{PHASE_LABEL[phase]}</span>}

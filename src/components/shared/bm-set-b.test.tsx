@@ -12,7 +12,7 @@ describe("BmExamRoundCard", () => {
     ["inProgress", "Đang làm bài", false],
     ["submitted", "Đã nộp", false],
     ["scored", "Đã có điểm", false],
-    ["lockedByTuition", "Cần đóng học phí để mở", true],
+    ["lockedByTuition", "Tạm khoá", true],
   ] as const)("%s shows %s", (state, text, disabled) => {
     render(<BmExamRoundCard title="Vòng 1" state={state} actionLabel="Vào thi" />);
     expect(screen.getByText(text)).toBeTruthy();
@@ -107,7 +107,7 @@ describe("BmScoreSlip", () => {
     expect(c.className).toContain("font-hand");
     expect(c.className).toContain("text-[20px]");
     expect(c.className).toContain("text-bm-muc-do");
-    expect(screen.getByText("10").className).toContain("text-[46px]");
+    expect(screen.getByText("10").className).toContain("text-[28px]");
   });
 });
 

@@ -32,7 +32,9 @@ describe("BmSearchInput", () => {
   });
   it("sizes and no results", () => {
     const { rerender } = render(<BmSearchInput value="" onChange={() => {}} size="lg" />);
-    expect(screen.getByRole("searchbox").className).toContain("h-14");
+    const input = screen.getByRole("searchbox");
+    expect(input.className).toContain("h-14");
+    expect(input.className).toContain("[&::-webkit-search-cancel-button]:hidden");
     rerender(<BmSearchInput value="x" onChange={() => {}} noResults />);
     expect(screen.getByRole("searchbox").className).toContain("min-h-11");
     expect(screen.getByText("Không tìm thấy trường")).toBeInTheDocument();

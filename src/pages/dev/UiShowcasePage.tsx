@@ -28,21 +28,24 @@ const NAV: [string, string][] = [
 
 export default function UiShowcasePage() {
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-background text-foreground">
+    <div className="h-screen overflow-hidden flex flex-col relative bg-background text-foreground max-h-dvh">
       <div data-sentinel={BM_UI_SHOWCASE_SENTINEL} hidden />
       <header className="h-20 shrink-0 bg-bm-cam text-bm-muc flex items-center gap-3 px-4">
         <Abu expression="welcome" size={44} headOnly />
         <h1 className="bm-display">Hệ giao diện BuMath bản 2</h1>
         <span className="ml-auto text-sm">Chỉ dành cho dev</span>
       </header>
-      <div className="flex flex-1 min-h-0">
-        <nav aria-label="Mục lục" className="hidden lg:block w-[264px] shrink-0 overflow-y-auto border-r border-bm-vien p-4">
-          <ul className="space-y-1">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
+        <nav
+          aria-label="Mục lục"
+          className="hidden lg:block w-[264px] shrink-0 overflow-y-auto border-r border-bm-vien p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <ul className="space-y-0.5">
             {NAV.map(([id, label]) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="block cursor-pointer rounded-lg px-2 py-1 text-bm-cam-dam hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                  className="block cursor-pointer rounded-lg px-2 py-1 text-sm leading-snug text-bm-cam-dam hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                 >
                   {label}
                 </a>
@@ -50,7 +53,7 @@ export default function UiShowcasePage() {
             ))}
           </ul>
         </nav>
-        <main className="flex-1 min-h-0 overflow-y-auto">
+        <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden relative">
           <div className="mx-auto max-w-[1120px] space-y-block p-4 tab:p-6">
             <FoundationSections />
             <ComponentSectionsA />
