@@ -2,7 +2,7 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath bản 2
-status: unknown
+status: executing
 stopped_at: Completed 23-04-PLAN.md
 last_updated: "2026-12-16T03:34:49.210Z"
 progress:
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 ## Current Position
 
 Phase: 23 (Theme bản 2 và mèo Abu) — EXECUTING
-Plan: 1 of 11
+Plan: 4 of 11 (wave 1 xong: 23-01, 23-02, 23-04)
 
 ## Performance Metrics
 
