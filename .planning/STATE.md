@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath-X (Bản 2)
-status: awaiting_uat
-stopped_at: Executed Phase 24 (24-01..24-04 + 24-VERIFICATION.md); awaiting human UAT (24-UAT.md)
-last_updated: "2026-12-16T23:12:00.000Z"
+status: ready_for_next_phase
+stopped_at: Completed Phase 24 (10/10 UAT passed)
+last_updated: "2026-12-16T23:46:30.000Z"
 progress:
   total_phases: 10
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 15
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Phase 24 — Khung chung và nút hỗ trợ nổi (Awaiting Human UAT)
+**Current focus:** Phase 24 — Khung chung và nút hỗ trợ nổi (Complete; next: Phase 25)
 
 ## Current Position
 
-Phase: 24 (Khung chung và nút hỗ trợ nổi) — AWAITING UAT (24-VERIFICATION.md pass; 10 cases pending in 24-UAT.md)
-Plan: 4 of 4 executed (24-01..24-04-SUMMARY.md); awaiting owner UAT sign-off before Phase 25
+Phase: 24 (Khung chung và nút hỗ trợ nổi) — COMPLETE (4/4 plans; 10/10 UAT passed); next: Phase 25 (Công khai và tài khoản)
+Plan: 4 of 4 (xong: 24-01..24-04)
 
 ## Performance Metrics
 
@@ -103,6 +103,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
   - Q&A: extend `lesson_chat_messages`, labels `Chờ trả lời` / `Đã trả lời`, no weekend SLA lock.
   - Tuition & payment: configurable 2 installments (default `2.000.000đ`/installment, `20 days`), allow 1-shot full payment, keep Phase 31 SePay webhook + VietQR + manual approval fallback + manual due-date extension.
   - Pre-launch Phase 32: redesign `/huong-dan` last, remove legacy code/routes, wipe all test data cleanly before importing official school list.
+- [Phase 24 UAT]: Brand set to `BuMath-X` (`BRAND_CONFIG`); English-only code/token rule enforced (`bm-*` tokens refactored). Deferred to Phase 25: distinct block separation on Landing `/` + `bm-grid-paper` Hero + `BuMath-X` landing header. Deferred to Phase 30: invalid `/de-thi/:sessionId` routes to 404 v2 instead of 400 Alert.
 
 ### Pending Todos
 

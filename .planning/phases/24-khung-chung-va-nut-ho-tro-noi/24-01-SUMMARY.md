@@ -5,7 +5,7 @@ subsystem: config-and-hooks
 tags: [brand, navigation, shell-status, typescript]
 requires: []
 provides:
-  - "BRAND_CONFIG with Toán Abu, Zalo 0379 172 879, Facebook 61580702137180"
+  - "BRAND_CONFIG with BuMath-X, Zalo 0379 172 879, Facebook 61580702137180"
   - "Navigation metadata (STUDENT_SIDEBAR_NAV, STUDENT_BOTTOM_NAV, INTERNAL_NAV_GROUPS)"
   - "useShellStatus & deriveExamBannerStatus hook"
 key-files:
@@ -23,7 +23,7 @@ metrics:
 
 # Phase 24 Plan 01: Brand, Navigation Config & Shell Status Summary
 
-Centralized `"Toán Abu"` brand metadata, support URLs, student/internal route maps (`§3.1`, `§4.1`, `§4.14`), `Profile` v2 metadata fields, and live exam banner state derivation.
+Centralized `"BuMath-X"` brand metadata, support URLs, student/internal route maps (`§3.1`, `§4.1`, `§4.14`), `Profile` v2 metadata fields, and live exam banner state derivation.
 
 ## Verification
 

@@ -64,7 +64,7 @@ Full details: [.planning/milestones/v3.0-ROADMAP.md](.planning/milestones/v3.0-R
 **Thứ tự:** 23 (theme) là nền cho mọi phase giao diện → 24 (khung chung) → 25, 26 có thể chạy song song → 27 → 28 → 29 → 30 (thi thử linh hoạt) → 31 (thanh toán SePay — chốt flow & design trước khi làm) → 32 (hoàn thiện ra mắt & clear data).
 
 - [x] **Phase 23: Theme bản 2 và mèo Abu** - Token màu, font, khoảng cách, 17 component, Abu 5 biểu cảm giữ chỗ, truy cập; bỏ dark mode
-- [ ] **Phase 24: Khung chung và nút hỗ trợ nổi** - Thanh trên cam logo "BuMath-X", cột trái 264px, thanh đáy điện thoại, khung quản trị/tổ chấm gọn theo §3.1, nút nổi "Hỗ trợ" (Zalo + Facebook), trang 404 v2
+- [x] **Phase 24: Khung chung và nút hỗ trợ nổi** - Thanh trên cam logo "BuMath-X", cột trái 264px, thanh đáy điện thoại, khung quản trị/tổ chấm gọn theo §3.1, nút nổi "Hỗ trợ" (Zalo + Facebook), trang 404 v2
 - [ ] **Phase 25: Công khai và tài khoản** - Landing thuần ôn thi vào 10 (bỏ lớp 7–8, bảng giá cũ, form Google Sheets), giới thiệu, học thử cho khách, đăng nhập, đăng ký không cần admin duyệt, quên mật khẩu
 - [ ] **Phase 26: Kho đề thi đặc sắc và ngưỡng màu** - Kho đề có lọc không dấu, xem nhanh, tải PDF & lời giải cho học viên đã đóng học phí (khách chỉ xem đề), quản trị đăng đề nhanh, cấu hình ngưỡng màu và mẫu câu
 - [ ] **Phase 27: Trang chủ và chọn trường** - Trang chủ 4 ô, chọn trường/tỉnh có tìm không dấu, dữ liệu 22 trường mẫu + tỉnh/thành trong DB, điểm mốc `m` tuỳ chọn theo trường, quản trị trường và khoá
@@ -116,7 +116,7 @@ Plans:
 - [x] 24-01-PLAN.md — Brand/nav config, profile fields, useShellStatus hook
 - [x] 24-02-PLAN.md — BellNotification v2, AppTopBar, FloatingSupportButton
 - [x] 24-03-PLAN.md — StudentLayout & AdminLayout v2 Viewport NO-SCROLL shells
-- [~] 24-04-PLAN.md — NotFound v2, ComingSoonPage, App.tsx wiring, audits & UAT
+- [x] 24-04-PLAN.md — NotFound v2, ComingSoonPage, App.tsx wiring, audits & UAT
 **UI hint**: yes
 
 ### Phase 25: Công khai và tài khoản
@@ -228,7 +228,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 23. Theme bản 2 và mèo Abu | v4.0 | 11/11 | Complete | 2026-12-16 |
-| 24. Khung chung và nút hỗ trợ nổi | v4.0 | 3/4 | Awaiting UAT | - |
+| 24. Khung chung và nút hỗ trợ nổi | v4.0 | 4/4 | Complete | 2026-12-16 |
 | 25. Công khai và tài khoản | v4.0 | 0/TBD | Not started | - |
 | 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 0/TBD | Not started | - |
 | 27. Trang chủ và chọn trường | v4.0 | 0/TBD | Not started | - |

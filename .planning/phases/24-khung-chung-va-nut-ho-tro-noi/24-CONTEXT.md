@@ -6,7 +6,7 @@
 <domain>
 ## Phase Boundary
 
-Rebuild the authenticated student shell (`StudentLayout`), internal teacher/admin shell (`AdminLayout`), shared top bar (`AppTopBar`), bell notifications (`BellNotification`), floating support widget (`FloatingSupportButton`), and 404 v2 page (`NotFound`) under the **Toán Abu** v2 design system (`docs/specs/v2/01-overview-roles-layout.md` §3.1, §4.1, §4.14 and `05-design-system.md` §7).
+Rebuild the authenticated student shell (`StudentLayout`), internal teacher/admin shell (`AdminLayout`), shared top bar (`AppTopBar`), bell notifications (`BellNotification`), floating support widget (`FloatingSupportButton`), and 404 v2 page (`NotFound`) under the **BuMath-X** v2 design system (`docs/specs/v2/01-overview-roles-layout.md` §3.1, §4.1, §4.14 and `05-design-system.md` §7).
 
 Out of scope: public landing/auth pages (Phase 25), exam bank CRUD & PDF viewer (Phase 26), 4-tile home & school picker (Phase 27), lesson/goal/QA/essay-exam/SePay screens (Phases 28–31), legacy route/CSS deletion (Phase 32).
 
@@ -16,7 +16,7 @@ Out of scope: public landing/auth pages (Phase 25), exam bank CRUD & PDF viewer 
 ## Implementation Decisions
 
 ### Support Links & Brand Config (`LAYOUT-05`)
-- **D-01:** Centralize brand name (`"Toán Abu"`) and support contact links in `src/lib/config/brand.ts` (`BRAND_CONFIG`). Default Zalo is `https://zalo.me/0379172879` (`0379 172 879`); default Facebook is `https://www.facebook.com/profile.php?id=61580702137180`. Both can be overridden via `VITE_SUPPORT_ZALO_URL` and `VITE_SUPPORT_FACEBOOK_URL` (hide a channel button if its env override is explicitly set to empty string).
+- **D-01:** Centralize brand name (`"BuMath-X"`) and support contact links in `src/lib/config/brand.ts` (`BRAND_CONFIG`). Default Zalo is `https://zalo.me/0379172879` (`0379 172 879`); default Facebook is `https://www.facebook.com/profile.php?id=61580702137180`. Both can be overridden via `VITE_SUPPORT_ZALO_URL` and `VITE_SUPPORT_FACEBOOK_URL` (hide a channel button if its env override is explicitly set to empty string).
 
 ### Unbuilt Phase 26–30 Menu Destinations
 - **D-02:** All v2 navigation targets for future phases (`/trang-chu`, `/kho-de`, `/muc-tieu`, `/cau-hoi`, `/quan-tri/cham-thi`, `/quan-tri/hoi-dap`, `/quan-tri/kho-de`, `/quan-tri/nguong-mau`) mount a v2 `ComingSoonPage` (`BmEmptyState` with Abu + back CTA) inside `StudentLayout`/`AdminLayout` so every shell link works cleanly without 404. Legacy routes (`/quan-tri/goi-hoc`, `/quan-tri/bai-nop*`, `/quan-tri/tai-lieu`) remain mounted until Phases 30–32, but are removed from `AdminLayout` sidebar navigation.
@@ -34,7 +34,7 @@ Out of scope: public landing/auth pages (Phase 25), exam bank CRUD & PDF viewer 
 <specifics>
 ## Specific Ideas
 
-- Top bar (`62px`, `bg-bm-cam` `#FF7A1A`, `border-b-2 border-bm-muc`): ink text only (`#2A1A0E`, 6.4:1 contrast — never white on orange). Below `480px`, hide `"Toán Abu"` text leaving only Abu head (`44px`). Below `720px`, shorten `"Các đề thi đặc sắc trên cả nước"` to `"Đề thi đặc sắc"`.
+- Top bar (`62px`, `bg-bm-cam` `#FF7A1A`, `border-b-2 border-bm-muc`): ink text only (`#2A1A0E`, 6.4:1 contrast — never white on orange). Below `480px`, hide `"BuMath-X"` text leaving only Abu head (`44px`). Below `720px`, shorten `"Các đề thi đặc sắc trên cả nước"` to `"Đề thi đặc sắc"`.
 - Focused exam room (`/de-thi/:sessionId` or `focused` prop): hides `AppTopBar`, left sidebar, bottom nav, and `FloatingSupportButton`.
 - All touch targets `>= 44px` (`min-h-[44px]`, `min-w-[44px]` for icon buttons), zero horizontal overflow at `375/768/1024/1440px`, light mode only.
 

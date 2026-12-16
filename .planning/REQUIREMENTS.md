@@ -20,11 +20,11 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **BuMath-X (Bản 2)** chỉ ô
 
 ### Khung chung (§4.1, §4.14)
 
-- [ ] **LAYOUT-01**: Thanh trên 62px nền Cam Abu, viền dưới 2px, dính khi cuộn: logo **"BuMath-X"** + Abu, "Các đề thi đặc sắc trên cả nước" có nhãn đếm đề mới 7 ngày (dưới 720px rút gọn), chuông, tài khoản (mã học sinh, trường mục tiêu)
-- [ ] **LAYOUT-02**: Cột trái 264px: thẻ cam "Thi thử định kỳ, mô phỏng thực chiến" trên cùng (trạng thái động theo đợt thi sắp/đang mở), Trang chủ, Khoá học của tôi, Mục tiêu và kết quả, Câu hỏi của tôi, Thanh toán
-- [ ] **LAYOUT-03**: Responsive: ≥1024 có cột trái, nội dung tối đa 1120px; 720–1023 thanh đáy 5 mục (Thi thử nổi giữa); <720 một cột; <480 chỉ đầu mèo. Giữ quy tắc không tràn viewport
-- [ ] **LAYOUT-04**: Khung quản trị và tổ chấm dùng cùng theme; menu theo §3.1 khu nội bộ (gỡ bỏ các mục cũ không giữ: bài nộp bài tập, gói học, tài liệu lớp 7–8)
-- [ ] **LAYOUT-05**: Nút nổi **"Hỗ trợ"** góc dưới phải: bấm vào hiện popup **Chat Zalo** + **Facebook trang chủ** theo theme bản 2; SĐT/link lấy từ config chung; tự ẩn khi vào phòng thi tập trung
+- [x] **LAYOUT-01**: Thanh trên 62px nền Cam Abu, viền dưới 2px, dính khi cuộn: logo **"BuMath-X"** + Abu, "Các đề thi đặc sắc trên cả nước" có nhãn đếm đề mới 7 ngày (dưới 720px rút gọn), chuông, tài khoản (mã học sinh, trường mục tiêu)
+- [x] **LAYOUT-02**: Cột trái 264px: thẻ cam "Thi thử định kỳ, mô phỏng thực chiến" trên cùng (trạng thái động theo đợt thi sắp/đang mở), Trang chủ, Khoá học của tôi, Mục tiêu và kết quả, Câu hỏi của tôi, Thanh toán
+- [x] **LAYOUT-03**: Responsive: ≥1024 có cột trái, nội dung tối đa 1120px; 720–1023 thanh đáy 5 mục (Thi thử nổi giữa); <720 một cột; <480 chỉ đầu mèo. Giữ quy tắc không tràn viewport
+- [x] **LAYOUT-04**: Khung quản trị và tổ chấm dùng cùng theme; menu theo §3.1 khu nội bộ (gỡ bỏ các mục cũ không giữ: bài nộp bài tập, gói học, tài liệu lớp 7–8)
+- [x] **LAYOUT-05**: Nút nổi **"Hỗ trợ"** góc dưới phải: bấm vào hiện popup **Chat Zalo** + **Facebook trang chủ** theo theme bản 2; SĐT/link lấy từ config chung; tự ẩn khi vào phòng thi tập trung
 
 ### Công khai và tài khoản
 
@@ -149,11 +149,11 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 | THEME-04 | Phase 23 | Complete |
 | THEME-05 | Phase 23 | Complete |
 | THEME-06 | Phase 23 | Complete |
-| LAYOUT-01 | Phase 24 | Awaiting UAT |
-| LAYOUT-02 | Phase 24 | Awaiting UAT |
-| LAYOUT-03 | Phase 24 | Awaiting UAT |
-| LAYOUT-04 | Phase 24 | Awaiting UAT |
-| LAYOUT-05 | Phase 24 | Awaiting UAT |
+| LAYOUT-01 | Phase 24 | Complete |
+| LAYOUT-02 | Phase 24 | Complete |
+| LAYOUT-03 | Phase 24 | Complete |
+| LAYOUT-04 | Phase 24 | Complete |
+| LAYOUT-05 | Phase 24 | Complete |
 | AUTH-01 | Phase 25 | Pending |
 | AUTH-02 | Phase 25 | Pending |
 | AUTH-03 | Phase 25 | Pending |
