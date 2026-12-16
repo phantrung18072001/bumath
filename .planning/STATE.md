@@ -1,15 +1,15 @@
 ---
 gsd_state_version: 1.0
 milestone: v4.0
-milestone_name: Toán Abu (BuMath bản 2)
-status: planned
-stopped_at: Planned Phase 24 (24-CONTEXT.md + 24-01..24-04-PLAN.md)
-last_updated: "2026-12-16T23:05:00.000Z"
+milestone_name: BuMath-X (Bản 2)
+status: awaiting_uat
+stopped_at: Executed Phase 24 (24-01..24-04 + 24-VERIFICATION.md); awaiting human UAT (24-UAT.md)
+last_updated: "2026-12-16T23:12:00.000Z"
 progress:
   total_phases: 10
   completed_phases: 1
   total_plans: 15
-  completed_plans: 11
+  completed_plans: 14
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Phase 24 — Khung chung và nút hỗ trợ nổi (Planned 0/4)
+**Current focus:** Phase 24 — Khung chung và nút hỗ trợ nổi (Awaiting Human UAT)
 
 ## Current Position
 
-Phase: 24 (Khung chung và nút hỗ trợ nổi) — PLANNED (4 plans ready; next: gsd-execute-phase)
-Plan: 0 of 4 (24-01..24-04-PLAN.md)
+Phase: 24 (Khung chung và nút hỗ trợ nổi) — AWAITING UAT (24-VERIFICATION.md pass; 10 cases pending in 24-UAT.md)
+Plan: 4 of 4 executed (24-01..24-04-SUMMARY.md); awaiting owner UAT sign-off before Phase 25
 
 ## Performance Metrics
 
@@ -95,7 +95,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [v4.0]: Theme bản 2 (§7) replaces glass/indigo theme; light mode only
 - [v4.0]: lesson_chat_messages extended into v2 Q&A (attachments, timestamp, status) — not a new feature
 - [v4.0 PO Confirmed 2026-12-16]: All 17 questions in `docs/specs/current-vs-v2-gap-analysis.md` and 16 items in `docs/specs/v2/INDEX.md` (`docs/specs/archive/system_version2-full.md`) locked in:
-  - Brand name set temporarily to **"Toán Abu"** (centralized config); 5 Abu expressions to be custom SVG → WebP in Phase 32 (`LAUNCH-01`).
+  - Brand name locked to **"BuMath-X"** (centralized config); 5 Abu expressions to be custom SVG → WebP in Phase 32 (`LAUNCH-01`).
   - Product scope switched completely to grade 10 entrance exam prep (drop grades 7–8, old 6 class packages, homework `/quan-tri/bai-nop*`, MCQ exams, `/tai-lieu` 7–8, Google Sheets consultation form).
   - Replace consultation form with floating **"Hỗ trợ"** widget (Chat Zalo + Facebook trang chủ, hidden inside focused exam room).
   - Remove admin account approval gate (`AUTH-03`); access governed by tuition status.

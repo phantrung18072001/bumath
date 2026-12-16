@@ -20,6 +20,8 @@ import { getSeoRoute } from "./lib/seo/routes";
 import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "./lib/seo/structured-data";
 import { AppErrorBoundary, RouteErrorBoundary } from "./components/shared/AppErrorBoundary";
 import { RouteLoadingFallback } from "./components/shared/RouteLoadingFallback";
+import { FloatingSupportButton } from "./components/shared/FloatingSupportButton";
+import ComingSoonPage from "./pages/ComingSoonPage";
 
 // Lazy-loaded pages — only bundled when navigated to
 const UsersPage = lazy(() => import("./pages/admin/UsersPage"));
@@ -80,16 +82,25 @@ const App = () => (
             <Route path="/tai-lieu" element={<TaiLieuPage />} />
             {UiShowcasePage && <Route path="/__ui" element={<UiShowcasePage />} />}
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="/quan-tri/nguoi-dung" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><UsersPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/khoa-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><CoursesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/khoa-hoc/:courseSlug" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout fullBleed><BoundedRoute><StudentCourseDetailPage isAdmin /></BoundedRoute></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/goi-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><PackagesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/bai-nop" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><SubmissionsPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/bai-nop/:submissionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><GradingPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/nguoi-dung" element={<ProtectedRoute requiredRole="admin"><AdminLayout><UsersPage /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/khoa-hoc" element={<ProtectedRoute requiredRole="admin"><AdminLayout><CoursesPage /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/khoa-hoc/:courseSlug" element={<ProtectedRoute requiredRole="admin"><AdminLayout fullBleed><BoundedRoute><StudentCourseDetailPage isAdmin /></BoundedRoute></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/goi-hoc" element={<ProtectedRoute requiredRole="admin"><AdminLayout><PackagesPage /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/bai-nop" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><SubmissionsPage /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/bai-nop/:submissionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><GradingPage /></AdminLayout></ProtectedRoute>} />
 
-            <Route path="/quan-tri/tai-lieu" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><TaiLieuAdminPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/de-thi" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><ExamSessionsPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><StudentLayout><AdminLayout><BoundedRoute><ExamSessionDetailPage /></BoundedRoute></AdminLayout></StudentLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/tai-lieu" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><TaiLieuAdminPage /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/de-thi" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><ExamSessionsPage /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><BoundedRoute><ExamSessionDetailPage /></BoundedRoute></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/cham-thi" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><ComingSoonPage title="Chấm thi thử" description="Cổng chấm bài thi thử tự luận sẽ được mở ở giai đoạn tiếp theo." backTo="/quan-tri/de-thi" backLabel="Xem đợt thi" /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/hoi-dap" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><ComingSoonPage title="Hỏi đáp chờ trả lời" description="Hàng chờ giải đáp câu hỏi học sinh sẽ được mở ở giai đoạn tiếp theo." backTo="/quan-tri/de-thi" backLabel="Xem đợt thi" /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/kho-de" element={<ProtectedRoute requiredRole="admin"><AdminLayout><ComingSoonPage title="Quản lý kho đề" description="Công cụ đăng đề thi đặc sắc nhanh đang được hoàn thiện." backTo="/quan-tri/khoa-hoc" backLabel="Về khoá học" /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/nguong-mau" element={<ProtectedRoute requiredRole="admin"><AdminLayout><ComingSoonPage title="Ngưỡng màu và mẫu câu" description="Cấu hình 4 mức ngưỡng tỉ lệ đỗ và lời nhắn đang được hoàn thiện." backTo="/quan-tri/nguoi-dung" backLabel="Về học viên" /></AdminLayout></ProtectedRoute>} />
+
+            <Route path="/trang-chu" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Trang chủ Toán Abu" description="Trang chủ 4 ô và chọn trường mục tiêu sẽ ra mắt ở giai đoạn tiếp theo." backTo="/khoa-hoc" backLabel="Vào khoá học của tôi" /></StudentLayout></ProtectedRoute>} />
+            <Route path="/kho-de" element={<StudentLayout><ComingSoonPage title="Các đề thi đặc sắc trên cả nước" description="Kho đề thi vào 10 chọn lọc đang được cập nhật." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout>} />
+            <Route path="/muc-tieu" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Mục tiêu và kết quả" description="Theo dõi tiến độ học và tỉ lệ đỗ mục tiêu sẽ sớm mở." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout></ProtectedRoute>} />
+            <Route path="/cau-hoi" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Câu hỏi của tôi" description="Danh sách mọi câu hỏi bạn gửi dưới video bài giảng sẽ hiển thị tại đây." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout></ProtectedRoute>} />
             <Route path="/de-thi" element={<ProtectedRoute><MockExamsPage /></ProtectedRoute>} />
             <Route path="/de-thi/:sessionId" element={<ProtectedRoute><BoundedRoute><MockExamAttemptPage /></BoundedRoute></ProtectedRoute>} />
             <Route path="/khoa-hoc" element={<ProtectedRoute><StudentCoursesPage /></ProtectedRoute>} />
@@ -99,6 +110,7 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          <FloatingSupportButton />
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

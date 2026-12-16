@@ -3,6 +3,8 @@ import { Session, User } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import { Profile, AuthContextValue } from '@/types/auth'
 import { Loader2 } from 'lucide-react'
+import { Abu } from '@/components/shared/Abu'
+import { BRAND_CONFIG } from '@/lib/config/brand'
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
 
@@ -47,13 +49,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-white">
-        <img
-          src={`${import.meta.env.BASE_URL}bumathx.png`}
-          alt="BuMath"
-          className="h-14 w-14 rounded-2xl object-cover"
-        />
-        <Loader2 className="h-5 w-5 animate-spin text-primary" />
+      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-bm-nen text-bm-muc">
+        <Abu expression="welcome" size={72} headOnly title={BRAND_CONFIG.name} />
+        <p className="font-display text-xl font-extrabold text-bm-muc">{BRAND_CONFIG.name}</p>
+        <Loader2 className="h-5 w-5 animate-spin text-bm-cam-dam" aria-hidden="true" />
       </div>
     )
   }

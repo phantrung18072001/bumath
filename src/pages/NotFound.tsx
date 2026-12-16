@@ -1,26 +1,34 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { Abu } from "@/components/shared/Abu";
+import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
   const location = useLocation();
   const { profile } = useAuth();
 
-  // Role-aware redirect: students go to /courses, others go to /
-  const homeLink = profile?.role === 'student' ? '/khoa-hoc' : '/';
+  // Role-aware redirect: students go to /khoa-hoc, others go to /
+  const homeLink = profile?.role === "student" ? "/khoa-hoc" : "/";
 
   useEffect(() => {
     console.error("404 Error: User attempted to access non-existent route:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Trang không tìm thấy</p>
-        <Link to={homeLink} className="text-primary underline hover:text-primary/90">
-          Về trang chủ
-        </Link>
+    <div className="min-h-screen flex items-center justify-center bg-bm-nen px-4 py-10">
+      <div className="max-w-md w-full rounded-tile border-2 border-bm-muc bg-bm-trang shadow-hard-l p-8 text-center flex flex-col items-center gap-4">
+        <Abu expression="encourage" size={138} title="Mèo Abu động viên" />
+        <p className="font-display text-5xl font-extrabold text-bm-cam-dam bm-tabular">404</p>
+        <h1 className="font-display text-[26px] font-extrabold text-bm-muc">
+          Trang không tìm thấy
+        </h1>
+        <p className="text-sm text-bm-muc-nhat bm-prose">
+          Đường dẫn bạn vừa mở không tồn tại hoặc đã được chuyển đi.
+        </p>
+        <Button asChild className="mt-1">
+          <Link to={homeLink}>Về trang chủ</Link>
+        </Button>
       </div>
     </div>
   );

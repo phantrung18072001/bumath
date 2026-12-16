@@ -5,7 +5,7 @@
 - ✅ **v1.0 MVP** — Phases 1-8, 38 plans (shipped 2026-05-01) — [Archive](.planning/milestones/v1.0-ROADMAP.md)
 - ✅ **v2.0 UI Refactor** — Phases 9-13, 26 plans (shipped 2026-05-03) — [Archive](.planning/milestones/v2.0-ROADMAP.md)
 - ✅ **v3.0 Platform Expansion** — Phases 14-22 (Phases 14–21 complete; Phase 22 ops leftovers carried into v5.0) — [Archive](.planning/milestones/v3.0-ROADMAP.md)
-- 🚧 **v4.0 Toán Abu — BuMath bản 2** — Phases 23-32 (in progress)
+- 🚧 **v4.0 BuMath-X — Bản 2** — Phases 23-32 (in progress)
 - 📋 **v5.0 Vận hành production** — planned (Phase 22 leftovers: OPS-01..06)
 
 ## Phases
@@ -57,14 +57,14 @@ Full details: [.planning/milestones/v3.0-ROADMAP.md](.planning/milestones/v3.0-R
 
 </details>
 
-### 🚧 v4.0 Toán Abu — BuMath bản 2 (Phases 23–32)
+### 🚧 v4.0 BuMath-X — Bản 2 (Phases 23–32)
 
-**Milestone goal:** Đưa sản phẩm sang bản thiết kế 2.0 dưới tên thương hiệu tạm **"Toán Abu"** (`docs/specs/v2/INDEX.md` + 17 quyết định PO đã chốt ngày 2026-12-16): chỉ ôn thi vào lớp 10, theme bản 2 (cam Abu, chỉ chế độ sáng), toàn bộ các màn hình bản 2 gồm Thi thử tự luận linh hoạt, Thanh toán 2 đợt qua SePay webhook, nút nổi Hỗ trợ, Mèo Abu SVG→WebP, trang Hướng dẫn thiết kế mới và dọn sạch dữ liệu test trước go-live.
+**Milestone goal:** Đưa sản phẩm sang bản thiết kế 2.0 dưới thương hiệu **"BuMath-X"** (`docs/specs/v2/INDEX.md` + 17 quyết định PO đã chốt ngày 2026-12-16): chỉ ôn thi vào lớp 10, theme bản 2 (cam Abu, chỉ chế độ sáng), toàn bộ các màn hình bản 2 gồm Thi thử tự luận linh hoạt, Thanh toán 2 đợt qua SePay webhook, nút nổi Hỗ trợ, Mèo Abu SVG→WebP, trang Hướng dẫn thiết kế mới và dọn sạch dữ liệu test trước go-live.
 
 **Thứ tự:** 23 (theme) là nền cho mọi phase giao diện → 24 (khung chung) → 25, 26 có thể chạy song song → 27 → 28 → 29 → 30 (thi thử linh hoạt) → 31 (thanh toán SePay — chốt flow & design trước khi làm) → 32 (hoàn thiện ra mắt & clear data).
 
 - [x] **Phase 23: Theme bản 2 và mèo Abu** - Token màu, font, khoảng cách, 17 component, Abu 5 biểu cảm giữ chỗ, truy cập; bỏ dark mode
-- [ ] **Phase 24: Khung chung và nút hỗ trợ nổi** - Thanh trên cam logo "Toán Abu", cột trái 264px, thanh đáy điện thoại, khung quản trị/tổ chấm gọn theo §3.1, nút nổi "Hỗ trợ" (Zalo + Facebook), trang 404 v2
+- [ ] **Phase 24: Khung chung và nút hỗ trợ nổi** - Thanh trên cam logo "BuMath-X", cột trái 264px, thanh đáy điện thoại, khung quản trị/tổ chấm gọn theo §3.1, nút nổi "Hỗ trợ" (Zalo + Facebook), trang 404 v2
 - [ ] **Phase 25: Công khai và tài khoản** - Landing thuần ôn thi vào 10 (bỏ lớp 7–8, bảng giá cũ, form Google Sheets), giới thiệu, học thử cho khách, đăng nhập, đăng ký không cần admin duyệt, quên mật khẩu
 - [ ] **Phase 26: Kho đề thi đặc sắc và ngưỡng màu** - Kho đề có lọc không dấu, xem nhanh, tải PDF & lời giải cho học viên đã đóng học phí (khách chỉ xem đề), quản trị đăng đề nhanh, cấu hình ngưỡng màu và mẫu câu
 - [ ] **Phase 27: Trang chủ và chọn trường** - Trang chủ 4 ô, chọn trường/tỉnh có tìm không dấu, dữ liệu 22 trường mẫu + tỉnh/thành trong DB, điểm mốc `m` tuỳ chọn theo trường, quản trị trường và khoá
@@ -102,29 +102,29 @@ Plans:
 **UI hint**: yes
 
 ### Phase 24: Khung chung và nút hỗ trợ nổi
-**Goal**: Học sinh, tổ chấm và quản trị đều di chuyển trong khung bản 2 thương hiệu **"Toán Abu"** (thanh trên, cột trái, thanh đáy, nút nổi Hỗ trợ Zalo/Facebook, trang 404 v2) trên mọi cỡ màn hình mà không bị tràn viewport
+**Goal**: Học sinh, tổ chấm và quản trị đều di chuyển trong khung bản 2 thương hiệu **"BuMath-X"** (thanh trên, cột trái, thanh đáy, nút nổi Hỗ trợ Zalo/Facebook, trang 404 v2) trên mọi cỡ màn hình mà không bị tràn viewport
 **Depends on**: Phase 23
 **Requirements**: LAYOUT-01, LAYOUT-02, LAYOUT-03, LAYOUT-04, LAYOUT-05
 **Success Criteria** (what must be TRUE):
-  1. Học sinh đăng nhập thấy thanh trên 62px nền Cam Abu dính khi cuộn, có logo **"Toán Abu"** + Abu (từ config chung), mục "Các đề thi đặc sắc trên cả nước" (rút gọn dưới 720px) kèm nhãn đếm đề mới, chuông và tài khoản hiện mã học sinh + trường mục tiêu
+  1. Học sinh đăng nhập thấy thanh trên 62px nền Cam Abu dính khi cuộn, có logo **"BuMath-X"** + Abu (từ config chung), mục "Các đề thi đặc sắc trên cả nước" (rút gọn dưới 720px) kèm nhãn đếm đề mới, chuông và tài khoản hiện mã học sinh + trường mục tiêu
   2. Ở ≥1024px có cột trái 264px với thẻ cam "Thi thử định kỳ, mô phỏng thực chiến" trên cùng (hiển thị trạng thái động theo đợt thi) và đủ các mục Trang chủ, Khoá học của tôi, Mục tiêu và kết quả, Câu hỏi của tôi, Thanh toán; nội dung không rộng quá 1120px
   3. Ở 720–1023px cột trái thay bằng thanh đáy 5 mục với Thi thử nổi giữa; dưới 720px một cột; dưới 480px thanh trên chỉ còn đầu mèo; mọi vùng chạm ≥44px; không tràn viewport ở 375/768/1024/1440px
   4. Góc dưới phải hiển thị nút nổi **"Hỗ trợ"** theo theme bản 2; bấm vào mở popup **Chat Zalo** và **Facebook trang chủ** (SĐT/link đọc từ config chung); tự ẩn khi vào phòng thi tập trung; đường dẫn không tồn tại hiện trang 404 theme bản 2
   5. Tổ chấm và quản trị đăng nhập thấy khung cùng theme với menu gọn theo §3.1 (gỡ bỏ mục bài nộp bài tập, gói học, tài liệu lớp 7–8)
 **Plans**: 4 plans
 Plans:
-- [ ] 24-01-PLAN.md — Brand/nav config, profile fields, useShellStatus hook
-- [ ] 24-02-PLAN.md — BellNotification v2, AppTopBar, FloatingSupportButton
-- [ ] 24-03-PLAN.md — StudentLayout & AdminLayout v2 Viewport NO-SCROLL shells
-- [ ] 24-04-PLAN.md — NotFound v2, ComingSoonPage, App.tsx wiring, audits & UAT
+- [x] 24-01-PLAN.md — Brand/nav config, profile fields, useShellStatus hook
+- [x] 24-02-PLAN.md — BellNotification v2, AppTopBar, FloatingSupportButton
+- [x] 24-03-PLAN.md — StudentLayout & AdminLayout v2 Viewport NO-SCROLL shells
+- [~] 24-04-PLAN.md — NotFound v2, ComingSoonPage, App.tsx wiring, audits & UAT
 **UI hint**: yes
 
 ### Phase 25: Công khai và tài khoản
-**Goal**: Khách đến Toán Abu thấy giao diện bản 2 thuần ôn thi vào lớp 10 (không còn lớp 7–8 hay form Google Sheets), học thử được không cần tài khoản, và đăng ký vào ngay không cần admin duyệt
+**Goal**: Khách đến BuMath-X thấy giao diện bản 2 thuần ôn thi vào lớp 10 (không còn lớp 7–8 hay form Google Sheets), học thử được không cần tài khoản, và đăng ký vào ngay không cần admin duyệt
 **Depends on**: Phase 23, Phase 24 (nút Hỗ trợ nổi trên trang công khai)
 **Requirements**: AUTH-01, AUTH-02, AUTH-03, PUB-01, PUB-02, PUB-03
 **Success Criteria** (what must be TRUE):
-  1. Khách mở `/` thấy landing bản 2 thuần **Toán Abu — ôn thi vào 10** (Abu, cam trắng, học phí 4.000.000đ chia 2 đợt), không còn khối lớp 7–8, không còn bảng giá 6 gói và không còn form tư vấn Google Sheets (đã có nút Hỗ trợ nổi); trang giới thiệu cùng theme
+  1. Khách mở `/` thấy landing bản 2 thuần **BuMath-X — ôn thi vào 10** (Abu, cam trắng, học phí 4.000.000đ chia 2 đợt), không còn khối lớp 7–8, không còn bảng giá 6 gói và không còn form tư vấn Google Sheets (đã có nút Hỗ trợ nổi); trang giới thiệu cùng theme
   2. Khách mở một bài học thử, xem được video mà không đăng nhập, và thấy lời mời đăng ký dẫn tới trang đăng ký
   3. Người dùng đăng ký (có bước xác nhận phụ huynh đồng ý) và đăng nhập trên giao diện mới; đăng ký xong vào thẳng ở mức miễn phí (không còn bước chờ admin duyệt), quyền học/thi dựa theo trạng thái học phí
   4. Người dùng quên mật khẩu nhập email, nhận thư đặt lại, đặt mật khẩu mới và đăng nhập được bằng mật khẩu đó
@@ -214,8 +214,8 @@ Plans:
 **Depends on**: Phase 31 (toàn bộ UI/UX bản 2 đã ổn định)
 **Requirements**: THEME-07, LAUNCH-01, LAUNCH-02, LAUNCH-03
 **Success Criteria** (what must be TRUE):
-  1. Toàn bộ 5 biểu cảm mèo Abu được vẽ hoàn chỉnh bằng **SVG** theo phong cách bản 2 và xuất sang **WebP** tối ưu thay thế bộ giữ chỗ trong `ABU_ART`; thương hiệu **"Toán Abu"** hiển thị thống nhất mọi nơi từ config chung
-  2. Trang `/huong-dan` được thiết kế lại và cập nhật nội dung khớp 100% với luồng sử dụng & giao diện thực tế của Toán Abu bản 2 (tài khoản miễn phí, chọn trường, học bài, hỏi đáp, thi thử QR, thanh toán 2 đợt)
+  1. Toàn bộ 5 biểu cảm mèo Abu được vẽ hoàn chỉnh bằng **SVG** theo phong cách bản 2 và xuất sang **WebP** tối ưu thay thế bộ giữ chỗ trong `ABU_ART`; thương hiệu **"BuMath-X"** hiển thị thống nhất mọi nơi từ config chung
+  2. Trang `/huong-dan` được thiết kế lại và cập nhật nội dung khớp 100% với luồng sử dụng & giao diện thực tế của BuMath-X bản 2 (tài khoản miễn phí, chọn trường, học bài, hỏi đáp, thi thử QR, thanh toán 2 đợt)
   3. Các class CSS `DEPRECATED` (`.bm-glass-card`, `.bm-clay-card*`...) và toàn bộ route/component cũ không còn sử dụng (lớp 7–8, gói học, bài tập về nhà, trắc nghiệm cũ, tài liệu 7–8, form Google Sheets) đã được gỡ sạch; `yarn ci:local`, `build:seo`, `audit:bundle:public`, `audit:api` đều đạt
   4. Có quy trình & script dọn sạch toàn bộ dữ liệu test/cũ (tài khoản test, tin nhắn hỏi đáp test, đề/bài nộp cũ, gói cũ, phiên thi test) và sẵn sàng nhập danh sách trường chuyên + tỉnh/thành chính thức từ PO để vận hành
 **Plans**: TBD
@@ -228,7 +228,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 23. Theme bản 2 và mèo Abu | v4.0 | 11/11 | Complete | 2026-12-16 |
-| 24. Khung chung và nút hỗ trợ nổi | v4.0 | 0/4 | Planned | - |
+| 24. Khung chung và nút hỗ trợ nổi | v4.0 | 3/4 | Awaiting UAT | - |
 | 25. Công khai và tài khoản | v4.0 | 0/TBD | Not started | - |
 | 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 0/TBD | Not started | - |
 | 27. Trang chủ và chọn trường | v4.0 | 0/TBD | Not started | - |
