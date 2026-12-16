@@ -10,6 +10,7 @@
     "lint": "eslint . --max-warnings=-1",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:fast": "vitest run --reporter=dot",
     "test:watch": "vitest",
     "ci:local": "yarn lint && yarn test && yarn build",
     "seo:sitemap": "node scripts/generate-sitemap.mjs",

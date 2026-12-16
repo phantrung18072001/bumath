@@ -8,12 +8,12 @@ Bản 2.0, gửi người thiết kế và lập trình website
 
 ![1797386890106](image/system_version2/1797386890106.png)
 
-| **Tên dự án**         | Nền tảng học trực tuyến và luyện thi Toán. Tên dùng tạm trong các hình: Toán Abu.                                                          |
+| **Tên dự án**         | Nền tảng học trực tuyến và luyện thi Toán (chỉ ôn thi vào lớp 10). Tên thương hiệu đã chốt tạm thời: **Toán Abu** (lưu qua config tập trung để dễ đổi sau). |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Mã tài liệu**       | SRS-LMS-MATH-2026, bản 2.0. Thay thế bản 1.0 cùng mã.                                                                                               |
-| **Ngày lập**           | 09/12/2026                                                                                                                                               |
+| **Ngày lập**           | 09/12/2026 (cập nhật quyết định PO ngày 16/12/2026)                                                                                                      |
 | **Người nhận**        | Người thiết kế giao diện và người lập trình website.                                                                                           |
-| **Tài liệu gồm**      | Thiết kế 14 màn hình kèm 28 hình minh hoạ, quy tắc nghiệp vụ, thông số thiết kế, ghi chú kỹ thuật và 16 việc chờ chủ dự án chốt. |
+| **Tài liệu gồm**      | Thiết kế 14 màn hình kèm 28 hình minh hoạ, quy tắc nghiệp vụ, thông số thiết kế, ghi chú kỹ thuật và 16 quyết định của chủ dự án (đã chốt ngày 2026-12-16; xem mục 9 và `current-vs-v2-gap-analysis.md`). |
 | **Mô hình kinh doanh** | Một tài khoản 4.000.000đ, đóng hai đợt, mở khoá bài giảng theo tiến độ đóng.                                                            |
 
 <table>
@@ -25,7 +25,7 @@ Bản 2.0, gửi người thiết kế và lập trình website
 <th><p><strong>Cách đọc ba loại nhãn trong tài liệu</strong></p>
 <p><strong>[Yêu cầu gốc]</strong> Do chủ dự án nêu. Bắt buộc giữ.</p>
 <p><strong>[Đề xuất bổ sung]</strong> Do người soạn bản thảo thêm để hệ thống chạy được ngoài thực tế. Có thể bớt để giảm chi phí, trừ các mục ghi rõ bắt buộc.</p>
-<p><strong>[Cần chốt]</strong> Việc chủ dự án phải quyết. Bản thảo đã chọn sẵn một phương án mặc định để không ai phải chờ; toàn bộ danh sách nằm ở mục 9.</p></th>
+<p><strong>[Đã chốt]</strong> Các quyết định chủ dự án đã xác nhận ngày 2026-12-16 (chi tiết tại mục 9 và <code>docs/specs/current-vs-v2-gap-analysis.md</code>).</p></th>
 </tr>
 </thead>
 <tbody>
@@ -235,8 +235,8 @@ Bản 2.0, gửi người thiết kế và lập trình website
 | Nửa đầu video dài và video ngắn                   | Không                            | Xem                                     | Xem                                    | Xem                              | Xem                              | Toàn quyền         |
 | Nửa sau video dài và video ngắn                     | Không                            | Khoá                                   | Khoá                                  | Xem                              | Xem                              | Toàn quyền         |
 | Hỏi đáp dưới video dài                            | Không                            | Hỏi, xem                               | Hỏi, xem                              | Hỏi, xem                        | Trả lời, ẩn tin rác          | Toàn quyền         |
-| Kho đề thi đặc sắc                                 | Xem đề **\[Cần chốt\]** | Xem, tải, lời giải                   | Xem, tải, lời giải                  | Xem, tải, lời giải            | Xem                              | Đăng, sửa         |
-| Thi thử                                                | Không                            | Thi **\[Cần chốt\]**            | Khoá **\[Cần chốt\]**         | Thi                              | Xem bài nộp                    | Toàn quyền         |
+| Kho đề thi đặc sắc                                 | Xem đề **\[Đã chốt\]** (tài khoản miễn phí chưa đóng học phí cũng chỉ xem đề) | Xem, tải, lời giải                   | Xem đề (tải & lời giải chỉ mở khi trong hạn/đủ 2 đợt) | Xem, tải, lời giải            | Xem                              | Đăng, sửa         |
+| Thi thử                                                | Không                            | Thi **\[Đã chốt\]**            | Khoá **\[Đã chốt\]**         | Thi                              | Xem bài nộp                    | Toàn quyền         |
 | Kết quả, file chấm, phúc khảo                      | Không                            | Của mình                              | Của mình                             | Của mình                       | Chấm, sửa, trả điểm         | Toàn quyền         |
 | Học phí                                               | Không                            | Xem, đóng                             | Xem, đóng                            | Xem biên nhận                  | Không                           | Duyệt, đối soát  |
 | Hệ số, mốc điểm, ngưỡng màu                     | Không                            | Không                                  | Không                                 | Không                           | Không                           | Sửa                 |
@@ -270,7 +270,7 @@ Mỗi mục dưới đây là một màn hình, kèm hình minh hoạ vẽ ở b
 - **Ô 3 và ô 4** **\[Đề xuất bổ sung\]** là lối tắt: "Thi thử định kỳ, mô phỏng thực chiến" và "Các đề thi đặc sắc trên cả nước". Nền trắng, mang trạng thái sống: đợt nào đang mở, có bao nhiêu đề mới.
 - **Vì sao xếp như vậy:** giữ đúng con số 4 ô chủ dự án hình dung, trong khi hai nội dung ôn thi vẫn là hai ô nổi nhất. Trên điện thoại cột trái biến mất, hai ô lối tắt trở thành đường vào chính của thi thử và kho đề.
 - **Hành vi:** bấm ô 1 hoặc ô 2 sang trang chọn trường của nội dung đó. Cả ô là một vùng bấm. Di chuột ô nhấc lên 2px, bấm thì lún xuống.
-- **\[Cần chốt\]** Nếu chủ dự án muốn 4 ô là 4 nội dung khác, chỉ cần đổi chữ ở ô 3 và ô 4, bố cục giữ nguyên.
+- **\[Đã chốt\]** Giữ bố cục 4 ô mặc định: 2 ô nội dung (Chuyên Toán, Toán điều kiện/Toán thường) và 2 ô lối tắt (Thi thử, Kho đề đặc sắc). Ngoài ra, giao diện toàn trang bổ sung nút nổi "Hỗ trợ" góc dưới phải (popup Chat Zalo + Facebook trang chủ, ẩn khi vào phòng thi) thay cho form tư vấn Google Sheets.
 
 ## 4.3. Chọn trường
 
@@ -316,7 +316,7 @@ Xem nửa dưới của hình khoá học ở mục 4.4.
 
 - **Ô nhập câu hỏi** và nút "Đính kèm ảnh, tệp" **\[Yêu cầu gốc\]**. Nhận JPG, PNG, WebP, PDF; tối đa 3 tệp, mỗi tệp 5 MB. Trên điện thoại nút này mở thẳng máy ảnh hoặc thư viện ảnh.
 - **Ô tích "Gắn mốc 12:43 của video"** **\[Đề xuất bổ sung\]** bật sẵn, để trợ giảng biết học sinh hỏi về đoạn nào.
-- **Sau khi gửi:** câu hỏi hiện ngay đầu danh sách với nhãn "Chờ giải đáp cuối tuần" **\[Yêu cầu gốc\]**.
+- **Sau khi gửi:** câu hỏi hiện ngay đầu danh sách với nhãn **"Chờ trả lời"** (giảng viên trả lời bất cứ lúc nào rảnh; ghi chú nhẹ *"Giảng viên sẽ giải đáp sớm nhất có thể."*, không ràng buộc mốc cuối tuần).
 - **Khi trợ giảng trả lời:** nhãn đổi thành "Đã trả lời", câu trả lời nền xanh nhạt nằm ngay bên dưới, học sinh nhận thông báo ở chuông.
 - **Hiển thị công khai** cho học viên cùng bài, như mục bình luận **\[Yêu cầu gốc\]**. Học sinh xoá được câu của mình, trợ giảng ẩn được tin rác.
 - **Thông báo lỗi nói rõ cách sửa:** "Tệp lớn hơn 5 MB. Chụp lại ở độ phân giải thấp hơn hoặc chọn tệp khác."
@@ -328,11 +328,11 @@ Xem nửa dưới của hình khoá học ở mục 4.4.
 
 *Hình 8. Sảnh thi thử: ba đợt, quy định phòng thi, cách tính tỉ lệ đỗ*
 
-- **Ba thẻ, mỗi thẻ một đợt** **\[Yêu cầu gốc\]**: cuối tháng 2, 3, 4; ngày thi; hệ số 0,8; 0,9; 1,0.
+- **Các thẻ đợt thi (linh hoạt theo quản trị)** **\[Đã chốt\]**: không cố định cứng 3 đợt hay 150 phút — admin/giảng viên chủ động tạo đợt thi khi sắp thi và cấu hình tên đợt, nội dung (`Chuyên Toán` / `Toán điều kiện`), khung giờ mở–đóng, thời gian làm bài (phút), số câu (mặc định 5), hệ số `k` và ngày hẹn trả điểm. Sảnh thi hiển thị động các đợt đã tạo kèm 2 tab *Chuyên Toán* / *Toán điều kiện*.
 - **Năm trạng thái của một thẻ:** Sắp mở (nút "Nhắc tôi khi mở"); Đang mở (nút "Bắt đầu làm bài", thẻ có viền mực và bóng cứng); Đang làm bài (thời gian còn lại, nút "Quay lại phòng thi"); Đã nộp, chờ chấm (giờ nộp, hạn trả điểm); Đã có điểm (điểm, tỉ lệ, nút "Xem thông báo kết quả").
-- **Tài khoản quá hạn đợt 2:** nút đổi thành "Đóng đợt 2 để vào thi" **\[Cần chốt\]**.
+- **Tài khoản quá hạn đợt 2:** nút đổi thành "Đóng đợt 2 để vào thi" **\[Đã chốt\]**.
 - **Hai thẻ giải thích:** quy định trong phòng thi; tỉ lệ đỗ được tính thế nào, kèm bốn nhãn màu.
-- **Trước khi vào phòng:** hộp thoại nhắc bốn điều: 150 phút tính từ lúc bấm, chỉ làm một lần, hết giờ có 10 phút tải bài, hệ số của đợt.
+- **Trước khi vào phòng:** hộp thoại nhắc bốn điều: thời gian làm bài theo cấu hình đợt tính từ lúc bấm, chỉ làm một lần, hết giờ có 10 phút tải bài, hệ số của đợt.
 
 ## 4.7. Phòng thi
 
@@ -422,7 +422,7 @@ Hình 17. Từ 80%: nền xanh lá, mèo đội vương miện
 - **Thanh lọc:** ô tìm không dấu, tỉnh thành, loại đề. Đề mới nhất ở trên.
 - **Mỗi đề** **\[Yêu cầu gốc\]**: nhãn "Mới" trong 7 ngày đầu, tên đề, trường, tỉnh, ngày thêm, loại đề. Ba nút: Xem nhanh, Tải PDF, Lưu.
 - **Xem nhanh** mở đề ngay trên trang, trình bày như đề giấy.
-- **\[Cần chốt\]** Đề xuất: ai cũng xem được đề, còn lời giải chi tiết và tải PDF dành cho học viên. Cách này vừa kéo người mới vừa giữ giá trị cho người đã đóng tiền.
+- **\[Đã chốt\]** Ai cũng xem được đề (khách và tài khoản miễn phí); còn lời giải chi tiết và tải PDF chỉ dành cho học viên đã đóng học phí (đợt 1 trong hạn hoặc đủ 2 đợt), bảo vệ bằng RLS/Storage. Cách này vừa kéo người mới vừa giữ giá trị cho người đã đóng tiền.
 - **Phía quản trị:** đăng một đề mới trong dưới một phút gồm tiêu đề, trường, năm, tệp đề, tệp lời giải.
 
 ## 4.12. Thanh toán hai đợt
@@ -435,7 +435,7 @@ Hình 17. Từ 80%: nền xanh lá, mèo đội vương miện
 - **Thanh 20 ô đếm ngày:** "Ngày 12 trên 20, còn 8 ngày". Quá hạn thì cả thanh đỏ và có băng cảnh báo trên đầu trang.
 - **"Bài giảng đang mở":** 6 trên 12 video dài, 8 trên 16 video ngắn. Đóng đợt 2 xong lên 12 trên 12 và 16 trên 16 ngay, không cần đăng nhập lại.
 - **Khối chuyển khoản:** mã QR, số tiền, ngân hàng, số tài khoản, chủ tài khoản, nội dung chuyển khoản theo mã học sinh và đợt, nút sao chép.
-- **Nhận tiền tự động** theo nội dung chuyển khoản, mở khoá trong vòng một phút **\[Đề xuất bổ sung\]**. Quản trị có đường duyệt tay dự phòng.
+- **Nhận tiền tự động qua SePay webhook** theo nội dung chuyển khoản, mở khoá trong vòng một phút qua Supabase Edge Function **\[Đã chốt\]** (VietQR điền sẵn 1 chạm; quản trị có nút duyệt tay dự phòng cho ca sai nội dung/thiếu tiền và quyền gia hạn tay ngày hết hạn đợt 2; giá từng đợt & hạn 20 ngày cấu hình ở quản trị; rà chốt chi tiết flow & design trước Phase 31).
 - **Nhắc hạn** vào ngày 15, 18 và 20 qua thông báo trong trang và Zalo.
 - ![1797387382001](image/system_version2/1797387382001.png)
   Hình 22. Quá hạn: băng đỏ, thanh ngày đỏ
@@ -553,9 +553,11 @@ Suy thẳng từ công thức, làm tròn lên bước 0,25. Bảng này hiện 
 | **Trạng thái** | **Điều kiện**                   | **Bài giảng**            | **Thi thử**                   | **Dấu hiệu trên giao diện**                       |
 | ---------------------- | ---------------------------------------- | -------------------------------- | ------------------------------------ | ----------------------------------------------------------- |
 | Chưa đóng           | Chưa có giao dịch                     | Chỉ bài học thử              | Không                               | Trang giới thiệu, nút đăng ký                         |
-| Đợt 1, trong hạn    | Đã đóng đợt 1, chưa quá 20 ngày | Nửa đầu của mỗi loại video | Được thi **\[Cần chốt\]** | Nhãn cam "Đợt 2: còn N ngày". Ổ khoá cam ở nửa sau |
-| Đợt 1, quá hạn     | Quá 20 ngày chưa đóng đợt 2       | Giữ nửa đầu                  | Tạm khoá **\[Cần chốt\]**  | Băng đỏ "Đợt 2 đã quá hạn N ngày"                 |
+| Đợt 1, trong hạn    | Đã đóng đợt 1, chưa quá 20 ngày | Nửa đầu của mỗi loại video | Được thi **\[Đã chốt\]** | Nhãn cam "Đợt 2: còn N ngày". Ổ khoá cam ở nửa sau |
+| Đợt 1, quá hạn     | Quá 20 ngày chưa đóng đợt 2       | Giữ nửa đầu                  | Tạm khoá **\[Đã chốt\]**  | Băng đỏ "Đợt 2 đã quá hạn N ngày"                 |
 | Đủ 2 đợt           | Đã đóng đợt 2                      | Toàn bộ                        | Được thi                          | Nhãn xanh "Đã đóng đủ học phí"                     |
+
+- **\[Đã chốt\]** Một tài khoản đã đóng học phí mở cả 2 nội dung (*Chuyên Toán* và *Toán điều kiện*), mọi trường/tỉnh và đổi trường mục tiêu tự do. Giá từng đợt (mặc định 2.000.000đ/đợt, tổng 4.000.000đ, cho phép đóng đủ 1 lần) và số ngày hạn (mặc định 20 ngày) lưu trong cấu hình quản trị; quản trị có quyền gia hạn tay ngày hết hạn đợt 2 cho từng học sinh.
 
 - **\[Yêu cầu gốc\]** Đóng đợt 1: mở một nửa video dài và một nửa video ngắn. Đóng đợt 2 sau 20 ngày: mở toàn bộ.
 - **\[Đề xuất bổ sung\]** "Một nửa" là nửa đầu theo thứ tự bài, tính riêng cho từng loại video. Số bài lẻ thì làm tròn lên: 13 bài mở 7. Quản trị gắn tay được từng bài vào đợt 1 hoặc đợt 2. Bài thêm sau mặc định thuộc đợt 2.
@@ -565,8 +567,8 @@ Suy thẳng từ công thức, làm tròn lên bước 0,25. Bảng này hiện 
 
 ## 5.5. Thi thử
 
-- **\[Yêu cầu gốc\]** Ba đợt vào cuối tháng 2, 3 và 4. Ngày dùng trong các hình: Chủ nhật 28/02/2027, 28/03/2027 và 25/04/2027.
-- **\[Cần chốt\]** Mỗi đợt mở từ 08:00 thứ Bảy đến 22:00 Chủ nhật. Mỗi học sinh làm một lần, 150 phút tính từ lúc bấm bắt đầu. Vào muộn thì giờ kết thúc không vượt quá giờ đóng đợt, có cảnh báo trước khi vào.
+- **\[Đã chốt\]** Không cố định 3 đợt hay 150 phút: admin/giảng viên chủ động tạo đợt thi khi sắp thi và cấu hình khung giờ mở–đóng, thời gian làm bài (phút), số câu tự luận (mặc định 5), hệ số `k`, nội dung (`Chuyên Toán` / `Toán điều kiện`) và ngày trả điểm (hình minh hoạ ví dụ 3 đợt cuối tháng 2, 3, 4; 28/02, 28/03, 25/04/2027 với hệ số 0,8; 0,9; 1,0).
+- **\[Đã chốt\]** Mỗi học sinh làm một lần theo thời gian làm bài đã cấu hình tính từ lúc bấm bắt đầu. Vào muộn thì giờ kết thúc không vượt quá giờ đóng đợt, có cảnh báo trước khi vào.
 - **\[Đề xuất bổ sung\]** Đồng hồ theo giờ máy chủ. Tải lại trang, đổi máy, mất mạng không làm đồng hồ dừng hay chạy lại.
 - **\[Đề xuất bổ sung\]** Tự lưu nháp mỗi khi có thay đổi và ít nhất 30 giây một lần.
 - **\[Yêu cầu gốc + Đề xuất bổ sung\]** Hết giờ có nút "Nộp bài". Thêm 10 phút chỉ để tải ảnh và nộp, hết 10 phút hệ thống tự thu.
@@ -586,8 +588,8 @@ Suy thẳng từ công thức, làm tròn lên bước 0,25. Bảng này hiện 
 
 ## 5.7. Hỏi đáp
 
-- **\[Yêu cầu gốc\]** Chỉ có dưới video dài. Cho tải ảnh và tệp. Công ty trả lời vào cuối tuần. Hiển thị như mục bình luận.
-- **\[Cần chốt\]** Cam kết đề xuất: câu gửi trước 12:00 thứ Sáu được trả lời trước 22:00 Chủ nhật cùng tuần.
+- **\[Yêu cầu gốc\]** Chỉ có dưới video dài. Cho tải ảnh và tệp. Hiển thị công khai theo bài như mục bình luận.
+- **\[Đã chốt\]** Không ràng buộc mốc cuối tuần: giảng viên trả lời bất cứ lúc nào rảnh; nhãn trạng thái dùng "Chờ trả lời" / "Đã trả lời", ghi chú nhẹ "Giảng viên sẽ giải đáp sớm nhất có thể." Nâng cấp trực tiếp từ bảng `lesson_chat_messages`.
 - **\[Đề xuất bổ sung\]** Mỗi câu hỏi tối đa 3 tệp, mỗi tệp 5 MB. Mỗi tài khoản tối đa 5 câu trong 10 phút. Loại tệp được kiểm tra ở cả trình duyệt và máy chủ.
 
 # 6. Danh mục chức năng
@@ -743,7 +745,7 @@ Người thiết kế lấy 1440px và 390px làm hai khung chuẩn để vẽ.
 - **\[Yêu cầu gốc\]** Giao diện có mèo Abu, giống bản gốc.
 - **Năm biểu cảm tối thiểu:** chào mừng; cố lên, dùng khi dưới 50%; tập trung, từ 50%; hào hứng, từ 65%; ăn mừng, từ 80%.
 - **Nơi dùng:** logo (chỉ đầu mèo), dải chào trang chủ, phiếu báo điểm, trạng thái rỗng, hộp thoại nhắc việc.
-- **\[Cần chốt\]** Mèo trong các hình là bản vẽ thay thế do người soạn bản thảo tự vẽ để giữ chỗ: mèo cam trắng, nét viền nâu đậm. Chủ dự án gửi tệp gốc của Abu, ưu tiên SVG hoặc PNG nền trong, để người làm vẽ theo. Nếu Abu thuộc bên thứ ba thì cần giấy phép dùng cho mục đích kinh doanh, hoặc vẽ nhân vật mới.
+- **\[Đã chốt\]** Giữ phong cách mèo Abu bản 2; tự vẽ hoàn chỉnh 5 biểu cảm bằng SVG và xuất sang WebP tối ưu thay bộ giữ chỗ trong Phase 32 (sạch bản quyền 100%).
 - **Định dạng cần có:** SVG cho ảnh tĩnh; Lottie hoặc WebP động nếu muốn sticker cử động. Cỡ dùng: 44px ở logo, 104 đến 138px ở hộp thoại và phiếu điểm.
 - Sticker đặt trên nền màu có viền trắng 3px bao quanh hình.
 
@@ -829,26 +831,26 @@ Tên đường dẫn chỉ là gợi ý.
 
 # 9. Việc cần chủ dự án chốt
 
-Bản thảo đã chọn sẵn phương án ở cột giữa. Chủ dự án ghi quyết định vào cột cuối, để trống nghĩa là đồng ý với phương án mặc định.
+Toàn bộ 16 mục dưới đây đã được chủ dự án chốt ngày 2026-12-16 (đồng bộ với `docs/specs/current-vs-v2-gap-analysis.md` và `.planning/REQUIREMENTS.md`).
 
 | **\#** | **Câu hỏi**                                                                   | **Phương án mặc định trong bản thảo**                          | **Quyết định của chủ dự án** |
 | ------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------- |
-| 1            | Nội dung 4 ô trang chủ                                                             | Hai ô nội dung và hai ô lối tắt (thi thử, kho đề)                   |                                           |
-| 2            | Học phí từng đợt. Có cho đóng đủ một lần không                           | 2.000.000đ mỗi đợt. Có cho đóng đủ một lần                        |                                           |
-| 3            | Một tài khoản dùng trong phạm vi nào                                            | Cả hai nội dung, mọi trường, đổi trường mục tiêu tự do           |                                           |
-| 4            | Quá hạn 20 ngày chưa đóng đợt 2                                               | Giữ nửa đã mở. Tạm khoá nửa sau và thi thử                         |                                           |
-| 5            | Tài khoản mới đóng đợt 1 có được thi thử không                           | Có, nếu còn trong hạn 20 ngày                                           |                                           |
-| 6            | Hình thức thi thử                                                                  | Tự luận, 150 phút, 5 câu, chụp bài để nộp                           |                                           |
-| 7            | Có tách đề thi thử theo hai nội dung không. Thời gian bài Toán điều kiện | Có tách. Hình minh hoạ mới vẽ đề Chuyên Toán                       |                                           |
-| 8            | Khung giờ mở mỗi đợt                                                             | 08:00 thứ Bảy đến 22:00 Chủ nhật. Mỗi người một lần               |                                           |
-| 9            | Mốc 7 điểm dùng chung hay theo trường                                           | Dùng chung 7,0. Cho phép đặt riêng từng trường                       |                                           |
-| 10           | Toán thường chọn theo tỉnh, thành thay vì theo trường                        | Có                                                                          |                                           |
-| 11           | Kho đề: ai được xem                                                              | Ai cũng xem đề. Lời giải và tải PDF dành cho học viên              |                                           |
-| 12           | Mèo Abu: tệp gốc và quyền sử dụng                                              | Dùng bản vẽ thay thế cho tới khi có tệp gốc                          |                                           |
-| 13           | Tên thương hiệu, logo, thông tin ngân hàng, kênh Zalo hỗ trợ                | "Toán Abu" là tên tạm. Các ô ngân hàng đang để trống             |                                           |
-| 14           | Cách nhận học phí                                                                 | Chuyển khoản qua mã QR, tự đối soát. Quản trị duyệt tay khi cần   |                                           |
-| 15           | Quy mô: số giờ video, số học sinh thi cùng lúc                                 | Thiết kế cho 500 đến 1.000 học sinh thi cùng lúc                      |                                           |
-| 16           | Cam kết trả lời hỏi đáp                                                         | Câu gửi trước 12:00 thứ Sáu được trả lời trước 22:00 Chủ nhật |                                           |
+| 1            | Nội dung 4 ô trang chủ                                                             | Hai ô nội dung và hai ô lối tắt (thi thử, kho đề)                   | **Đồng ý mặc định** (2 ô nội dung vào 10 + 2 ô lối tắt; thêm nút nổi Hỗ trợ Zalo/FB) |
+| 2            | Học phí từng đợt. Có cho đóng đủ một lần không                           | 2.000.000đ mỗi đợt. Có cho đóng đủ một lần                        | **Đồng ý mặc định** (lưu giá đợt & hạn 20 ngày trong cấu hình admin) |
+| 3            | Một tài khoản dùng trong phạm vi nào                                            | Cả hai nội dung, mọi trường, đổi trường mục tiêu tự do           | **Đồng ý mặc định** (cả 2 nội dung, mọi trường/tỉnh, đổi trường tự do) |
+| 4            | Quá hạn 20 ngày chưa đóng đợt 2                                               | Giữ nửa đã mở. Tạm khoá nửa sau và thi thử                         | **Đồng ý mặc định** (+ admin gia hạn tay ngày hết hạn cho từng học sinh) |
+| 5            | Tài khoản mới đóng đợt 1 có được thi thử không                           | Có, nếu còn trong hạn 20 ngày                                           | **Đồng ý mặc định** (đơn giản theo bản 2) |
+| 6            | Hình thức thi thử                                                                  | Tự luận, 150 phút, 5 câu, chụp bài để nộp                           | **Giữ tự luận + nộp ảnh/QR + 10p**, nhưng **không cố định 150 phút** (admin/GV cấu hình số phút, số câu) |
+| 7            | Có tách đề thi thử theo hai nội dung không. Thời gian bài Toán điều kiện | Có tách. Hình minh hoạ mới vẽ đề Chuyên Toán                       | **Có tách** (*Chuyên Toán* / *Toán điều kiện*); thời gian từng đợt do admin/GV tự cấu hình |
+| 8            | Khung giờ mở mỗi đợt                                                             | 08:00 thứ Bảy đến 22:00 Chủ nhật. Mỗi người một lần               | **Không cố định 3 đợt/khung giờ cứng**: admin/GV chủ động tạo đợt & cấu hình giờ mở–đóng; mỗi người 1 lượt |
+| 9            | Mốc 7 điểm dùng chung hay theo trường                                           | Dùng chung 7,0. Cho phép đặt riêng từng trường                       | **Đồng ý mặc định** (dùng chung 7,0; có ô tuỳ chọn đặt riêng trên từng trường) |
+| 10           | Toán thường chọn theo tỉnh, thành thay vì theo trường                        | Có                                                                          | **Đồng ý mặc định** (kèm địa giới hành chính hiện hành) |
+| 11           | Kho đề: ai được xem                                                              | Ai cũng xem đề. Lời giải và tải PDF dành cho học viên              | **Đồng ý mặc định** (học viên đã đóng học phí mới tải PDF & xem lời giải) |
+| 12           | Mèo Abu: tệp gốc và quyền sử dụng                                              | Dùng bản vẽ thay thế cho tới khi có tệp gốc                          | **Tự vẽ SVG hoàn chỉnh 5 biểu cảm theo phong cách bản 2 và xuất WebP** (Phase 32) |
+| 13           | Tên thương hiệu, logo, thông tin ngân hàng, kênh Zalo hỗ trợ                | "Toán Abu" là tên tạm. Các ô ngân hàng đang để trống             | **Chốt tạm tên "Toán Abu"** (config tập trung); Zalo/Facebook/ngân hàng cấu hình trong admin trước go-live |
+| 14           | Cách nhận học phí                                                                 | Chuyển khoản qua mã QR, tự đối soát. Quản trị duyệt tay khi cần   | **VietQR + webhook SePay** (Supabase Edge Function) + duyệt tay dự phòng *(chốt flow & design chi tiết trước Phase 31)* |
+| 15           | Quy mô: số giờ video, số học sinh thi cùng lúc                                 | Thiết kế cho 500 đến 1.000 học sinh thi cùng lúc                      | **Giữ mục tiêu 500–1.000 HS thi cùng lúc** (tối ưu vận hành ở v5.0) |
+| 16           | Cam kết trả lời hỏi đáp                                                         | Câu gửi trước 12:00 thứ Sáu được trả lời trước 22:00 Chủ nhật | **Không ràng buộc mốc cuối tuần**: giảng viên trả lời lúc nào rảnh; nhãn `Chờ trả lời` / `Đã trả lời` |
 
 # 10. Xác nhận
 
@@ -895,17 +897,17 @@ Phần này dành cho chủ dự án và những ai đã đọc bản 1.0 cùng 
 | 3            | "Một phiên đăng nhập" mâu thuẫn với việc học sinh dùng máy tính để thi và điện thoại để chụp bài.                                                 | Đăng nhập điện thoại để chụp bài thì máy tính bị đá khỏi phòng thi giữa giờ.                                      | Một luồng video cùng lúc, tối đa hai thiết bị. Thêm quét QR chụp bài, không cần đăng nhập lại. Mục 5.6.             | **Đã xử lý**                                                 |
 | 4            | Màu \#EA580C vừa là màu nút bấm vừa là màu ngưỡng 50--65%. "Vàng" \#D97706 thực chất là cam nâu.                                                         | Lẫn nghĩa. Đỏ, cam, cam nâu đứng cạnh nhau rất khó phân biệt, nhất là với người mù màu.                            | Bảng màu mới. Mỗi ngưỡng có nhãn chữ, biểu cảm mèo và vị trí trên thanh đo. Mục 5.2 và mục 7.1.                    | **Đã xử lý**                                                 |
 | 5            | Cam kết đạt chuẩn tương phản AA nhưng chữ trắng trên \#EA580C chỉ đạt 3,56:1, trên \#D97706 đạt 3,19:1, trên \#16A34A đạt 3,30:1. Chuẩn cần 4,5:1. | Chữ trên nút và trên thông báo khó đọc, không qua được kiểm tra tiếp cận.                                            | Nền cam và vàng dùng chữ mực nâu. Đỏ và xanh đổi sắc độ để chữ trắng đạt 4,8:1 và 5,0:1. Mục 7.1.               | **Đã xử lý**                                                 |
-| 6            | Trang chủ còn để trống ô 3 và ô 4, ghi "chốt ở Phần 7".                                                                                                       | Nhà thiết kế không vẽ được trang quan trọng nhất.                                                                           | Hai ô cam cho hai nội dung, hai ô trắng là lối tắt thi thử và kho đề. Mục 4.2.                                             | **Đã xử lý, chờ xác nhận**                                |
-| 7            | Chưa có số tiền từng đợt và phương án đóng đủ một lần.                                                                                                  | Không làm được trang thanh toán và đối soát.                                                                                | Mặc định 2.000.000đ mỗi đợt. Đề xuất thêm lựa chọn đóng đủ một lần.                                                 | **Cần chốt**                                                   |
-| 8            | Quá hạn 20 ngày và quyền thi thử của tài khoản mới đóng đợt 1 còn bỏ ngỏ ngay trong bảng phân quyền.                                                 | Không viết được quy tắc khoá. Dễ tranh cãi với phụ huynh.                                                                  | Trong hạn được thi. Quá hạn giữ nửa đã mở, tạm khoá thi thử và nửa còn lại. Mục 5.4.                                | **Cần chốt**                                                   |
-| 9            | Ý "cài đặt mục tiêu cho học sinh" ở yêu cầu số 5 chưa thành tính năng.                                                                                    | Bỏ sót một yêu cầu gốc.                                                                                                         | Màn "Mục tiêu và kết quả": trường mục tiêu, biểu đồ ba đợt, điểm cần đạt ở đợt tới. Mục 4.10.                 | **Đã xử lý**                                                 |
+| 6            | Trang chủ còn để trống ô 3 và ô 4, ghi "chốt ở Phần 7".                                                                                                       | Nhà thiết kế không vẽ được trang quan trọng nhất.                                                                           | Hai ô cam cho hai nội dung, hai ô trắng là lối tắt thi thử và kho đề. Mục 4.2.                                             | **Đã chốt (2026-12-16)**                                    |
+| 7            | Chưa có số tiền từng đợt và phương án đóng đủ một lần.                                                                                                  | Không làm được trang thanh toán và đối soát.                                                                                | Mặc định 2.000.000đ mỗi đợt (cho phép đóng đủ 1 lần), cấu hình trong admin; thu qua VietQR + SePay webhook. Mục 4.12 & 5.4. | **Đã chốt (2026-12-16)**                                    |
+| 8            | Quá hạn 20 ngày và quyền thi thử của tài khoản mới đóng đợt 1 còn bỏ ngỏ ngay trong bảng phân quyền.                                                 | Không viết được quy tắc khoá. Dễ tranh cãi với phụ huynh.                                                                  | Trong hạn được thi. Quá hạn giữ nửa đã mở, tạm khoá thi thử và nửa còn lại (+ admin gia hạn tay). Mục 5.4.          | **Đã chốt (2026-12-16)**                                    |
+| 9            | Ý "cài đặt mục tiêu cho học sinh" ở yêu cầu số 5 chưa thành tính năng.                                                                                    | Bỏ sót một yêu cầu gốc.                                                                                                         | Màn "Mục tiêu và kết quả": trường mục tiêu, biểu đồ động qua các đợt, điểm cần đạt ở đợt tới. Mục 4.10.          | **Đã xử lý**                                                 |
 | 10           | Mô hình dữ liệu gắn mỗi bài giảng vào khoá của một trường.                                                                                                 | Một video dùng cho 20 trường phải nhân bản 20 lần, sửa một bài phải sửa 20 nơi.                                         | Một bài giảng thuộc được nhiều khoá qua bảng nối. Mục 8.2.                                                                 | **Đã xử lý**                                                 |
-| 11           | Chưa nói một tài khoản 4 triệu dùng cho một trường, một nội dung hay toàn bộ.                                                                              | Không thiết kế được quyền truy cập. Rủi ro khiếu nại.                                                                      | Mặc định: một tài khoản mở cả hai nội dung, đổi trường mục tiêu tự do.                                                 | **Cần chốt**                                                   |
-| 12           | Thi thử chưa chốt hình thức nên phòng thi mô tả nước đôi "tải ảnh hoặc chọn đáp án". Thiếu số lượt, khung giờ, hạn trả điểm, phúc khảo.   | Phòng thi không vẽ được dứt khoát. Ngày thi dễ phát sinh tình huống chưa có quy tắc.                                  | Mặc định tự luận 150 phút, 5 câu, một lượt, mở cuối tuần, trả điểm trong 7 ngày, phúc khảo trong 3 ngày. Mục 5.5. | **Cần chốt hình thức**                                       |
-| 13           | Nội dung Toán thường dùng chung khái niệm "danh sách trường".                                                                                                  | Trường không chuyên có hàng nghìn, không liệt kê nổi. Đề vào lớp 10 không chuyên lại do Sở ra chung cho cả tỉnh. | Nội dung thứ hai có hai cách chọn: trường chuyên (Toán điều kiện) hoặc tỉnh, thành (Toán thường). Mục 4.3.          | **Đã xử lý, chờ xác nhận**                                |
+| 11           | Chưa nói một tài khoản 4 triệu dùng cho một trường, một nội dung hay toàn bộ.                                                                              | Không thiết kế được quyền truy cập. Rủi ro khiếu nại.                                                                      | Một tài khoản đã đóng học phí mở cả hai nội dung, mọi trường/tỉnh, đổi trường mục tiêu tự do.                       | **Đã chốt (2026-12-16)**                                    |
+| 12           | Thi thử chưa chốt hình thức nên phòng thi mô tả nước đôi "tải ảnh hoặc chọn đáp án". Thiếu số lượt, khung giờ, hạn trả điểm, phúc khảo.   | Phòng thi không vẽ được dứt khoát. Ngày thi dễ phát sinh tình huống chưa có quy tắc.                                  | Tự luận + nộp ảnh/QR, một lượt, +10p, trả điểm trong 7 ngày; số đợt, khung giờ & số phút do admin/GV cấu hình động. Mục 5.5. | **Đã chốt (2026-12-16)**                                    |
+| 13           | Nội dung Toán thường dùng chung khái niệm "danh sách trường".                                                                                                  | Trường không chuyên có hàng nghìn, không liệt kê nổi. Đề vào lớp 10 không chuyên lại do Sở ra chung cho cả tỉnh. | Nội dung thứ hai có hai cách chọn: trường chuyên (Toán điều kiện) hoặc tỉnh, thành (Toán thường). Mục 4.3.          | **Đã chốt (2026-12-16)**                                    |
 | 14           | Câu "đỗ chuyên" dùng cho mọi học sinh. Tỉ lệ 100% dễ bị hiểu là cam kết.                                                                                   | Sai nghĩa với học sinh Toán thường. Rủi ro khiếu nại kiểu "báo 100% mà vẫn trượt".                                     | Mẫu câu theo nội dung ôn. Dòng chú thích "chỉ số ước tính" cố định dưới mỗi thông báo.                             | **Đã xử lý**                                                 |
-| 15           | Hệ số làm tỉ lệ tự tăng: giữ nguyên 6 điểm, tỉ lệ đi từ 68,5% lên 77,1% rồi 85,7%. Mốc 7 điểm dùng chung cho mọi trường.                         | Học sinh tưởng mình tiến bộ dù điểm không đổi. Mốc 7 quá dễ với trường tốp đầu, quá khó với trường khác.   | Giữ nguyên công thức gốc. Hiện rõ phép tính và hệ số trên thông báo. Mốc 7 đặt lại được theo từng trường.     | **Đã xử lý phần hiển thị. Cần chốt mốc theo trường** |
-| 16           | Yêu cầu gốc là "mèo Abu giống bản gốc", bản 1.0 lại ghi "thiết kế mascot độc quyền".                                                                      | Nếu Abu thuộc bên khác, dùng để kinh doanh là rủi ro pháp lý. Nếu là của chủ dự án, người làm cần tệp gốc.     | Các hình trong bản thảo dùng bản vẽ thay thế 5 biểu cảm. Chủ dự án gửi tệp gốc hoặc đồng ý cho vẽ mới. Mục 7.6. | **Cần chốt**                                                   |
+| 15           | Hệ số làm tỉ lệ tự tăng: giữ nguyên 6 điểm, tỉ lệ đi từ 68,5% lên 77,1% rồi 85,7%. Mốc 7 điểm dùng chung cho mọi trường.                         | Học sinh tưởng mình tiến bộ dù điểm không đổi. Mốc 7 quá dễ với trường tốp đầu, quá khó với trường khác.   | Giữ nguyên công thức gốc. Hiện rõ phép tính và hệ số trên thông báo. Mặc định mốc 7,0, đặt lại được theo từng trường. | **Đã chốt (2026-12-16)**                                    |
+| 16           | Yêu cầu gốc là "mèo Abu giống bản gốc", bản 1.0 lại ghi "thiết kế mascot độc quyền".                                                                      | Nếu Abu thuộc bên khác, dùng để kinh doanh là rủi ro pháp lý. Nếu là của chủ dự án, người làm cần tệp gốc.     | Giữ phong cách bản 2; tự vẽ hoàn chỉnh 5 biểu cảm bằng SVG và xuất sang WebP tối ưu trong Phase 32. Mục 7.6.    | **Đã chốt (2026-12-16)**                                    |
 
 ## A.3. Những bổ sung nhỏ
 

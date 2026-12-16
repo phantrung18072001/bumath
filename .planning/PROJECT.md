@@ -1,16 +1,17 @@
 # BuMath LMS
 
-## Current Milestone: v4.0 BuMath bản 2
+## Current Milestone: v4.0 Toán Abu — BuMath bản 2
 
-**Goal:** Đưa BuMath lên bản thiết kế 2.0 (SRS-LMS-MATH-2026 v2.0 — `system_version2.md` + `image/system_version2/`): toàn bộ giao diện theo theme bản 2 (cam Abu, chỉ chế độ sáng) và 21 màn hình làm được ngay; 8 màn chờ PO chốt làm ở phase sau.
+**Goal:** Chuyển sản phẩm sang bản thiết kế 2.0 dưới tên thương hiệu tạm **"Toán Abu"** (`docs/specs/v2/INDEX.md` + `docs/specs/image/system_version2/` + 17 quyết định PO đã chốt ngày 2026-12-16; bản gốc lưu tại `docs/specs/archive/system_version2-full.md`): chỉ ôn thi vào lớp 10 (Chuyên Toán & Toán điều kiện), toàn bộ giao diện theo theme bản 2 (cam Abu, chỉ chế độ sáng), bỏ bước admin duyệt tài khoản, nút nổi Hỗ trợ Zalo/Facebook, thi thử tự luận linh hoạt, thanh toán 2 đợt qua SePay webhook, bộ mèo Abu SVG→WebP, trang `/huong-dan` mới và clear toàn bộ dữ liệu test trước go-live.
 
 **Target features:**
-- Theme bản 2 (§7): token màu, font Baloo 2 / Be Vietnam Pro / Patrick Hand / Times New Roman, 17 component, mèo Abu 5 biểu cảm, khung chung sidebar 264px + bottom bar
-- Công khai: landing mới, giới thiệu, học thử, đăng nhập, quên mật khẩu, đăng ký
-- Học sinh: trang chủ 4 ô, chọn trường, khoá học của tôi, học bài (video + hỏi đáp), câu hỏi của tôi, mục tiêu và kết quả, kho đề đặc sắc, hồ sơ
-- Tổ chấm / quản trị: hỏi đáp chờ trả lời, trường và khoá học, bài giảng trong khoá, kho đề, ngưỡng màu và mẫu câu
+- Theme bản 2 (§7): token màu, font Baloo 2 / Be Vietnam Pro / Patrick Hand / Times New Roman, 17 component, mèo Abu 5 biểu cảm (hoàn thiện SVG → WebP ở Phase 32), khung chung sidebar 264px + bottom bar + nút nổi Hỗ trợ (Zalo + Facebook)
+- Công khai: landing mới thuần ôn thi vào 10 (bỏ lớp 7–8, bảng giá 6 gói, form Google Sheets), giới thiệu, học thử, đăng nhập, quên mật khẩu, đăng ký vào ngay (bỏ bước duyệt)
+- Học sinh: trang chủ 4 ô, chọn trường (kèm điểm mốc `m` tuỳ chọn) & Toán thường theo tỉnh, khoá học của tôi, học bài (video dài/ngắn AI + hỏi đáp không ràng buộc cuối tuần), câu hỏi của tôi, mục tiêu và kết quả, kho đề đặc sắc (khách xem đề, học viên tải PDF & lời giải), hồ sơ
+- Thi thử & Thanh toán: thi thử tự luận linh hoạt (admin tạo đợt & cấu hình phút/hệ số/nội dung, QR nộp ảnh, chấm 0–10 bước 0,25, phiếu báo điểm), thanh toán 2 đợt qua VietQR + webhook SePay + duyệt tay dự phòng
+- Tổ chấm / quản trị: hỏi đáp chờ trả lời, chấm thi thử, đợt thi & hệ số, trường và khoá học, bài giảng trong khoá, kho đề, ngưỡng màu và mẫu câu, học viên & học phí
+- Hoàn thiện ra mắt (Phase 32): `/huong-dan` thiết kế lại sau cùng, mèo Abu SVG→WebP, gỡ bỏ route cũ, clear toàn bộ data test sẵn sàng go-live
 - Phần vận hành còn lại của Phase 22 (Sentry, backup R2, build:seo, security headers, LHCI, UAT) chuyển sang milestone v5.0
-- Chờ PO (câu 2, 3, 9): sảnh thi, phòng thi + QR, phiếu báo điểm, thanh toán hai đợt, chấm thi thử, đợt thi + hệ số, chi tiết đợt thi, học viên và học phí
 
 Tài liệu so sánh gửi PO: https://claude.ai/artifact/AG8daHfpTnx5EESSAdgwbn
 
@@ -63,12 +64,14 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 - ✓ STUDY MATERIALS — Tài liệu thi giữa kỳ/cuối kỳ 7,8,9; vào 10; HSG; đội tuyển; trường chuyên
 - ✓ PRICING + ACCESS CONTROL — Bảng giá theo gói (1.5tr–4tr), cấp quyền xem bài học theo gói mua
 
-### Active (v4.0 — BuMath bản 2)
+### Active (v4.0 — Toán Abu / BuMath bản 2)
 
-- [ ] THEME — Theme bản 2 (§7), chỉ chế độ sáng, mèo Abu
-- [ ] 21 màn hình làm được ngay (xem REQUIREMENTS.md)
-- [ ] OPS — Kích hoạt production phần còn lại của Phase 22 (dự kiến milestone v5.0)
-- [ ] 8 màn chờ PO — làm sau khi PO trả lời câu 2, 3, 9
+- [ ] THEME — Theme bản 2 (§7), chỉ chế độ sáng, thương hiệu **"Toán Abu"**, mèo Abu SVG→WebP
+- [ ] LAYOUT & PUB — Khung chung, nút nổi Hỗ trợ (Zalo + Facebook), Landing/Giới thiệu/Học thử/Auth (bỏ duyệt tài khoản)
+- [ ] SCHOOL & LEARN — Trang chủ 4 ô, Chọn trường/tỉnh, Kho đề đặc sắc, Học bài (Video dài/ngắn AI + Hỏi đáp nâng cấp), Mục tiêu & kết quả
+- [ ] EXAM & PAY — Thi thử tự luận linh hoạt (admin tạo đợt, QR nộp ảnh, chấm tay, phiếu báo điểm) & Thanh toán 2 đợt (SePay webhook + VietQR + duyệt tay; chốt flow & design trước Phase 31)
+- [ ] LAUNCH — `/huong-dan` thiết kế mới sau cùng + gỡ bỏ tàn dư v1 + clear toàn bộ data test trước go-live
+- [ ] OPS — Kích hoạt production phần còn lại của Phase 22 (milestone v5.0)
 
 ### Validated (v2.0 — UI Refactor)
 
@@ -79,15 +82,16 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 
 ### Out of Scope
 
-- Trắc nghiệm tự chấm — deferred, planned after mock exam system works
+- Khối lớp 7, lớp 8 & 6 gói học theo lớp — chuyển hẳn sang Toán Abu bản 2 (chỉ ôn thi vào lớp 10, 1 tài khoản 2 đợt)
+- Bước admin duyệt tài khoản mới — thay bằng phân quyền theo trạng thái học phí
+- Bài tập về nhà theo bài học (`/quan-tri/bai-nop*`), đề trắc nghiệm tự chấm, tài liệu lớp 7–8 (`/tai-lieu` cũ) — thay bằng Thi thử tự luận linh hoạt & Kho đề thi đặc sắc vào 10
+- Form tư vấn Google Sheets trên Landing — thay bằng nút nổi "Hỗ trợ" (Zalo + Facebook)
 - Self-hosted video storage — YouTube embed + private strategy đủ dùng
-- Payment gateway tự động — giá hiển thị + liên hệ admin (enrollment thủ công); bản 2 vẫn ghi nhận thanh toán thủ công
 - Mobile app (iOS/Android) — web-first, mobile later
 - Thống kê/analytics nâng cao — v4+
 - Email notification khi bài được chấm — bell notification đủ dùng cho v3
 - Đổi công nghệ (v4.0) — giữ Vite + React + Supabase, xem lại sau
 - Dark mode (v4.0) — theme bản 2 chỉ có chế độ sáng
-- 8 màn chờ PO (v4.0) — chưa lên kế hoạch chi tiết đến khi PO trả lời câu 2, 3, 9
 
 ## Context
 
@@ -134,8 +138,12 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 | GRADE-04 email → bell notification | Email phức tạp hơn dự kiến; in-app bell đủ dùng cho MVP | ✓ Good — accepted scope adjustment |
 | ProtectedRoute `allowedRoles` array API | Backward-compatible extension; teacher+admin share routes cleanly | ✓ Good — clean DX, 0 regressions |
 | Phase 22 ops leftovers → milestone v5.0 | v4.0 giữ cho giao diện bản 2 và các màn chờ PO | — Pending |
-| v4.0: chat trong bài = hỏi đáp bản 2 | Cùng chức năng; mở rộng bảng hiện có thay vì làm mới | — Pending |
-| v4.0: theme bản 2 thay toàn bộ theme cũ | Spec §7, chỉ chế độ sáng | — Pending |
+| v4.0: chat trong bài = hỏi đáp bản 2 | Cùng chức năng; mở rộng bảng `lesson_chat_messages`, không ràng buộc cuối tuần | ✓ Confirmed (2026-12-16) |
+| v4.0: theme bản 2 thay toàn bộ theme cũ | Spec §7, chỉ chế độ sáng, thương hiệu tạm "Toán Abu", 5 biểu cảm Abu SVG→WebP | ✓ Confirmed (2026-12-16) |
+| v4.0: chuyển hẳn bản 2 (chỉ vào 10), bỏ duyệt tài khoản | Bỏ lớp 7–8, gói học, bài tập, trắc nghiệm cũ, form Google Sheets; thêm nút nổi Hỗ trợ (Zalo+FB) | ✓ Confirmed (2026-12-16) |
+| v4.0: thi thử tự luận linh hoạt | Giữ luồng tự luận + QR + chấm tay, admin tự tạo đợt & cấu hình thời gian/hệ số/`m` tuỳ chọn | ✓ Confirmed (2026-12-16) |
+| v4.0: thanh toán 2 đợt qua SePay webhook | VietQR 1 chạm + SePay Edge Function + duyệt tay/gia hạn tay (chốt flow & design trước Phase 31) | ✓ Confirmed (2026-12-16) |
+| v4.0: go-live cleanup & `/huong-dan` | Chưa lên production: thiết kế `/huong-dan` cuối cùng (Phase 32) và clear toàn bộ data test trước nạp trường thật | ✓ Confirmed (2026-12-16) |
 
 ## Evolution
 
@@ -157,4 +165,4 @@ Last updated: Phase 20 complete — UI/UX redesign rollout finalized with P05 wh
 4. Update Context with current state
 
 ---
-*Last updated: 2026-12-16 — start milestone v4.0 BuMath bản 2*
+*Last updated: 2026-12-16 — PO confirmed all 17 gap-analysis decisions for v4.0 Toán Abu (Phases 23–32)*
