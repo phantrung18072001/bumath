@@ -2,88 +2,197 @@
 @tailwind components;
 @tailwind utilities;
 
-/* === BuMath Claymorphism Card === */
-.bm-clay-card {
-  background: var(--bm-card);
-  border: 3px solid var(--bm-border);
-  border-radius: 14px;
-  box-shadow:
-    0 8px 0 var(--bm-border),
-    0 12px 24px rgba(64, 47, 249, 0.10);
-  padding: 32px;
-  transition: box-shadow 200ms ease, transform 200ms ease;
+@layer base {
+  :root {
+    --background: 32 100% 97%;
+    --foreground: 26 50% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 26 50% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 26 50% 11%;
+
+    --primary: 25 100% 55%;
+    --primary-foreground: 26 50% 11%;
+
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 26 50% 11%;
+
+    --muted: 33 31% 93%;
+    --muted-foreground: 27 16% 36%;
+
+    --accent: 30 100% 95%;
+    --accent-foreground: 17 88% 40%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 31 35% 87%;
+    --input: 31 35% 87%;
+    --ring: 26 50% 11%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 26 50% 11%;
+    --sidebar-primary: 25 100% 55%;
+    --sidebar-primary-foreground: 26 50% 11%;
+    --sidebar-accent: 30 100% 95%;
+    --sidebar-accent-foreground: 17 88% 40%;
+    --sidebar-border: 31 35% 87%;
+    --sidebar-ring: 26 50% 11%;
+
+    /* === BuMath Design System v2 (hex tokens; mirror of src/lib/theme/tokens.ts) === */
+    --bm-cam: #FF7A1A;
+    --bm-cam-dam: #C2410C;
+    --bm-cam-nhat: #FFF1E3;
+    --bm-nen: #FFF7EE;
+    --bm-trang: #FFFFFF;
+    --bm-muc: #2A1A0E;
+    --bm-muc-nhat: #6B5B4E;
+    --bm-vien: #EADFD3;
+    --bm-xam: #F3EEE8;
+    --bm-xanh-bang: #1F5A44;
+    --bm-phan: #F6F3E7;
+    --bm-do: #DC2626;
+    --bm-do-nhat: #FEECEC;
+    --bm-do-dam: #B42318;
+    --bm-vang: #FACC15;
+    --bm-vang-nhat: #FEF9DC;
+    --bm-vang-dam: #8A6100;
+    --bm-la: #15803D;
+    --bm-la-nhat: #E7F6EC;
+    --bm-la-dam: #166534;
+    --bm-muc-do: #D11A1A;
+
+    --bm-r-tile: 22px;
+    --bm-r-card: 18px;
+    --bm-r-ctl: var(--radius);
+    --bm-gap-block: 22px;
+    --bm-border-soft: 1px solid #EADFD3;
+    --bm-border-strong: 2px solid #2A1A0E;
+    /* Hard shadows are clipped by overflow-hidden parents: leave 6px room. */
+    --bm-shadow-s: 0 3px 0 #2A1A0E;
+    --bm-shadow-m: 0 4px 0 #2A1A0E;
+    --bm-shadow-l: 0 6px 0 #2A1A0E;
+    --bm-focus: #2A1A0E;
+    --bm-dur: 180ms;
+
+    /* Legacy aliases */
+    --bm-primary: var(--bm-cam);
+    --bm-secondary: var(--bm-cam);
+    --bm-cta: var(--bm-cam);
+    --bm-bg: var(--bm-nen);
+    --bm-text: var(--bm-muc);
+    --bm-card: var(--bm-trang);
+    --bm-border: var(--bm-muc);
+    --bm-muted: var(--bm-cam-nhat);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Baloo 2", "Be Vietnam Pro", sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--bm-muc);
+    outline-offset: 2px;
+  }
+  .bm-on-dark :focus-visible {
+    outline-color: #fff;
+  }
 }
 
-/* === BuMath Student Card (Orange accent) === */
+/* === v2 utilities === */
+.bm-press {
+  box-shadow: var(--bm-shadow-s);
+  transition: transform var(--bm-dur) ease-out, box-shadow var(--bm-dur) ease-out;
+}
+.bm-press:is(:hover, .is-hover, [data-force="hover"]):not(:disabled) {
+  transform: translateY(-1px);
+}
+.bm-press:is(:active, .is-active, [data-force="active"]):not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--bm-muc);
+}
+
+.bm-grid-paper,
+.bg-grid-paper {
+  background-image:
+    linear-gradient(#0000000f 1px, transparent 1px),
+    linear-gradient(90deg, #0000000f 1px, transparent 1px),
+    linear-gradient(#00000014 1px, transparent 1px),
+    linear-gradient(90deg, #00000014 1px, transparent 1px);
+  background-size: 8px 8px, 8px 8px, 40px 40px, 40px 40px;
+}
+
+.bm-abu-sticker {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);
+}
+.bm-tabular { font-variant-numeric: tabular-nums; }
+.bm-prose { max-width: 75ch; }
+.bm-on-dark { color: var(--bm-phan); }
+.bm-touch-sm { height: 38px; }
+@media (pointer: coarse) {
+  .bm-touch-sm { height: 44px; }
+}
+.bm-display {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 2.4vw + 14px, 34px);
+  line-height: 1.25;
+}
+
+/* === Legacy classes (re-pointed to v2) === */
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
+.bm-clay-card {
+  background: var(--bm-trang);
+  border: 2px solid var(--bm-muc);
+  border-radius: var(--bm-r-card);
+  box-shadow: var(--bm-shadow-m);
+  padding: 24px;
+}
+
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-clay-card-student {
-  background: #FFFFFF;
-  border: 1px solid rgba(64, 47, 249, 0.25);
-  border-radius: 10px;
-  box-shadow:
-    0 2px 8px rgba(64, 47, 249, 0.08),
-    0 1px 3px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 200ms ease, transform 200ms ease;
+  background: var(--bm-trang);
+  border: 1px solid var(--bm-vien);
+  border-radius: var(--bm-r-card);
+  box-shadow: none;
+  backdrop-filter: none;
   cursor: pointer;
 }
 
-.bm-clay-card-student:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 6px 16px rgba(64, 47, 249, 0.15),
-    0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-/* === BuMath Glassmorphism Card (Phase 20) === */
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-glass-card {
-  background: rgba(255, 255, 255, 0.80);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  border-radius: 14px;
-  box-shadow:
-    0 10px 15px rgba(0, 0, 0, 0.08),
-    0 4px 6px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 200ms ease, transform 200ms ease;
-}
-.bm-glass-card:hover {
-  box-shadow:
-    0 20px 25px rgba(0, 0, 0, 0.12),
-    0 8px 10px rgba(0, 0, 0, 0.06);
-  transform: translateY(-4px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .bm-glass-card,
-  .bm-glass-card:hover {
-    transition: none;
-    transform: none;
-  }
+  background: var(--bm-trang);
+  border: 1px solid var(--bm-vien);
+  border-radius: var(--bm-r-card);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bm-clay-card-student {
-    transition: none;
-  }
-  .bm-clay-card-student:hover {
-    transform: none;
-  }
-}
-
-/* === BuMath Orange Progress Bar Override === */
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-progress-teal [data-slot="progress-indicator"],
 .bm-progress-teal > div {
-  background-color: #402FF9 !important;
+  background-color: var(--bm-cam) !important;
 }
 
-/* === BuMath Float Animation (math symbols) === */
 @keyframes bm-float {
   0%   { transform: translateY(0px); }
   50%  { transform: translateY(-12px); }
   100% { transform: translateY(0px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bm-float-symbol { animation: none !important; }
-  .bm-float-symbol-light { animation: none !important; }
 }
 
 .bm-float-symbol {
@@ -96,11 +205,11 @@
   animation: bm-float ease-in-out infinite;
 }
 
-/* === Math symbols for white/light backgrounds === */
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-float-symbol-light {
   position: absolute;
   font-weight: 700;
-  color: #402FF9;
+  color: var(--bm-cam);
   opacity: 0.20;
   pointer-events: none;
   user-select: none;
@@ -152,20 +261,22 @@
 .bm-float-symbol-light:nth-child(29) { animation-duration: 4.1s; }
 .bm-float-symbol-light:nth-child(30) { animation-duration: 6.4s; }
 
-/* === BuMath Chalkboard Background === */
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-chalk-bg {
-  background-color: #1e3a5f;
+  background-color: var(--bm-xanh-bang);
+  color: var(--bm-phan);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
 }
 
-/* === BuMath CTA Button === */
+/* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-btn-cta {
-  background: var(--bm-cta) !important;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
+  background: var(--bm-cam) !important;
+  color: var(--bm-muc);
+  border: 2px solid var(--bm-muc);
+  box-shadow: var(--bm-shadow-s);
+  border-radius: var(--bm-r-ctl);
   font-weight: 700;
   min-height: 48px;
   cursor: pointer;
@@ -181,137 +292,29 @@
   transform: none;
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 20 30% 12%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 20 30% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 20 30% 12%;
-
-    --primary: 245 94.4% 58%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 200 80% 50%;
-    --secondary-foreground: 20 30% 12%;
-
-    --muted: 30 20% 94%;
-    --muted-foreground: 20 10% 40%;
-
-    --accent: 38 100% 55%;
-    --accent-foreground: 20 25% 15%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 30 15% 88%;
-    --input: 30 15% 88%;
-    --ring: 245 94.4% 58%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 245 94.4% 58%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 30 30% 95%;
-    --sidebar-accent-foreground: 20 30% 12%;
-    --sidebar-border: 30 15% 90%;
-    --sidebar-ring: 245 94.4% 58%;
-
-    /* === BuMath Design System v2 === */
-    --bm-primary: #402FF9;
-    --bm-secondary: #402FF9;
-    --bm-cta: #402FF9;
-    --bm-bg: #1e3a5f;
-    --bm-text: #1e3a5f;
-    --bm-card: #FFFFFF;
-    --bm-border: #402FF9;
-    --bm-muted: #E4E0FF;
-  }
-
-  .dark {
-    --background: 20 20% 8%;
-    --foreground: 30 20% 95%;
-
-    --card: 20 20% 12%;
-    --card-foreground: 30 20% 95%;
-
-    --popover: 20 20% 12%;
-    --popover-foreground: 30 20% 95%;
-
-    --primary: 245 94.4% 58%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 200 80% 45%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 20 15% 18%;
-    --muted-foreground: 30 10% 60%;
-
-    --accent: 38 95% 62%;
-    --accent-foreground: 20 25% 10%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 20 15% 20%;
-    --input: 20 15% 20%;
-    --ring: 245 94.4% 58%;
-
-    --sidebar-background: 20 20% 10%;
-    --sidebar-foreground: 30 20% 90%;
-    --sidebar-primary: 245 94.4% 58%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 20 15% 15%;
-    --sidebar-accent-foreground: 30 20% 90%;
-    --sidebar-border: 20 15% 18%;
-    --sidebar-ring: 245 94.4% 58%;
-  }
-}
-
-/* === Unified primary color across app shells === */
-.app-student,
-.app-admin {
-  --primary: 245 94.4% 58%;         /* #402FF9 */
-  --primary-foreground: 0 0% 100%;
-  --ring: 245 94.4% 58%;
-  --sidebar-primary: 245 94.4% 58%;
-  --sidebar-ring: 245 94.4% 58%;
-  --bm-primary: #402FF9;
-  --bm-secondary: #402FF9;
-  --bm-cta: #402FF9;
-  --bm-border: #402FF9;
-}
-
-/* Override bm-btn-cta to use unified primary inside authenticated app */
-.app-student .bm-btn-cta,
-.app-admin .bm-btn-cta {
-  background: #402FF9 !important;
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-family: 'Be Vietnam Pro', sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
-    letter-spacing: -0.01em;
-  }
-}
-
 /* Accessibility: Disable dnd-kit drag animations for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  [aria-roledescription="sortable"] {
-    transition: none !important;
+  [aria-roledescription="sortable"] { transition: none !important; }
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
+  .bm-press,
+  .bm-press:hover,
+  .bm-press:active,
+  .bm-press.is-hover,
+  .bm-press.is-active {
+    transform: none !important;
+  }
+  .bm-float-symbol,
+  .bm-float-symbol-light {
+    animation: none !important;
+  }
+  .bm-btn-cta:hover:not(:disabled) { transform: none; }
 }

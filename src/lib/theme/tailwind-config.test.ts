@@ -1,8 +1,9 @@
 import config from "../../../tailwind.config";
 import { BM_TOKENS } from "./tokens";
 
-const theme: any = config.theme;
-const ext: any = theme.extend;
+type Obj = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+const theme = config.theme as Obj;
+const ext = theme.extend as Obj;
 
 describe("tailwind config v2", () => {
   it("uses a never-matching dark selector", () => {
