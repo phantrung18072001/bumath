@@ -1,128 +1,110 @@
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, Star } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { Abu } from "@/components/shared/Abu";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { getPostAuthRoute } from "@/lib/api/auth";
+import { useFreePreviewLink } from "@/hooks/useFreePreviewLink";
 
-const HeroSection = () => {
-  const { user, loading } = useAuth();
+export default function HeroSection() {
+  const { user, profile, loading } = useAuth();
+  const { href: trialHref } = useFreePreviewLink();
   const isAuthenticated = !loading && !!user;
+  const dashboardRoute = getPostAuthRoute(profile?.role);
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-16 md:py-24">
-      {/* Decorative shapes */}
-      <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-secondary/10 blur-3xl" />
+    <section className="bm-grid-paper bg-bm-surface border-b-2 border-bm-ink py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1120px] px-4">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="text-center lg:text-left space-y-6">
+            <Badge variant="orange" className="px-3 py-1 text-sm font-bold">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              BuMath-X — Luyện thi Toán vào lớp 10
+            </Badge>
 
-      <div className="container relative">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-card px-4 py-1.5 text-sm font-medium shadow-sm">
-              <Star className="h-4 w-4 fill-accent text-accent" />
-              <span>Nền tảng học Toán cho học sinh lớp 7–9 & ôn thi chuyên</span>
-            </div>
-          </motion.div>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.18] tracking-tight text-bm-ink">
+              Ôn thi vào lớp 10{" "}
+              <span className="inline-block rounded-ctl bg-bm-orange px-2.5 py-0.5 border-2 border-bm-ink shadow-hard-s">
+                vững bản chất
+              </span>{" "}
+              cùng mèo Abu
+            </h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-6 text-4xl font-black leading-tight tracking-tight md:text-6xl"
-          >
-            Chinh phục{" "}
-            <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Toán học
-            </span>{" "}
-            cùng BuMath-X
-          </motion.h1>
+            <p className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg text-bm-ink-muted leading-relaxed">
+              Hai lộ trình rõ ràng cho mục tiêu vào <strong>Chuyên Toán</strong> và{" "}
+              <strong>Toán điều kiện, Toán thường</strong>. Xem video bài giảng, hỏi đáp trực tiếp
+              dưới bài học và thi thử tự luận có phiếu báo điểm tỉ lệ đỗ.
+            </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mx-auto mb-8 max-w-xl text-lg text-muted-foreground"
-          >
-            Hệ thống bài giảng video, bài tập, kiểm tra hàng tuần và trợ giảng
-            hỗ trợ 1-1 giúp bạn tự tin đỗ trường chuyên.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-          >
-            <Link to={isAuthenticated ? "/khoa-hoc" : "/danh-muc"}>
-              <Button size="lg" className="gap-2 text-base font-semibold shadow-lg shadow-primary/25">
-                Bắt đầu học ngay <ArrowRight className="h-5 w-5" />
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+              <Button asChild size="lg" className="min-h-12 font-bold text-base">
+                <Link to={trialHref}>
+                  <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                  Học thử miễn phí
+                </Link>
               </Button>
-            </Link>
-            <Button variant="outline" size="lg" className="gap-2 text-base">
-              <Play className="h-4 w-4" /> Xem giới thiệu
-            </Button>
-          </motion.div>
+              {isAuthenticated ? (
+                <Button asChild size="lg" variant="outline" className="min-h-12 font-bold text-base">
+                  <Link to={dashboardRoute}>
+                    Vào khu học tập
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  </Link>
+                </Button>
+              ) : (
+                <Button asChild size="lg" variant="outline" className="min-h-12 font-bold text-base">
+                  <Link to="/dang-ky">
+                    Đăng ký tài khoản miễn phí
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  </Link>
+                </Button>
+              )}
+            </div>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mx-auto mt-12 grid max-w-lg grid-cols-3 gap-6 lg:mx-0"
-          >
-            {[
-              { value: "500+", label: "Bài giảng" },
-              { value: "1000+", label: "Học sinh" },
-              { value: "95%", label: "Đỗ chuyên" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-2xl font-black text-primary md:text-3xl">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </motion.div>
+            <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0">
+              {[
+                { value: "2 lộ trình", label: "Chuyên & Điều kiện" },
+                { value: "4.000.000đ", label: "Chia 2 đợt · 20 ngày" },
+                { value: "Tự luận", label: "Chấm tay & tỉ lệ đỗ" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-card border-2 border-bm-ink bg-bm-white px-3 py-3 text-center shadow-hard-s"
+                >
+                  <div className="font-display text-base sm:text-lg font-extrabold text-bm-ink bm-tabular">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-bm-ink-muted">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="hidden lg:grid grid-cols-2 gap-4"
-          >
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <img
-                src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=900"
-                alt="Học sinh đang học toán"
-                className="h-full w-full object-cover"
-                fetchPriority="high"
-              />
+          {/* Right Abu welcome highlight card */}
+          <div className="rounded-tile border-2 border-bm-ink bg-bm-white p-6 sm:p-8 shadow-hard-l flex flex-col items-center text-center gap-4">
+            <Abu expression="welcome" size={140} />
+            <div className="space-y-1.5">
+              <p className="font-display text-xl sm:text-2xl font-extrabold text-bm-ink">
+                Chọn trường mục tiêu, học đúng trọng tâm
+              </p>
+              <p className="text-sm text-bm-ink-muted leading-relaxed">
+                Đăng ký miễn phí vào học ngay — không cần chờ duyệt. Trải nghiệm bài học thử và
+                kho đề thi đặc sắc trên cả nước trước khi đóng học phí.
+              </p>
             </div>
-            <div className="space-y-4">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <img
-                  src="https://images.pexels.com/photos/8471835/pexels-photo-8471835.jpeg?auto=compress&cs=tinysrgb&w=900"
-                  alt="Học sinh trao đổi bài tập"
-                  className="h-40 w-full object-cover"
-                  loading="lazy"
-                />
+            <div className="w-full grid grid-cols-2 gap-2.5 pt-1 text-left">
+              <div className="rounded-ctl border border-bm-line bg-bm-orange-light px-3 py-2.5">
+                <div className="text-xs font-bold text-bm-orange-dark">Học thử ngay</div>
+                <div className="text-xs text-bm-ink mt-0.5">Không cần tài khoản</div>
               </div>
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <img
-                  src="https://images.pexels.com/photos/8926555/pexels-photo-8926555.jpeg?auto=compress&cs=tinysrgb&w=900"
-                  alt="Luyện đề và ghi chú"
-                  className="h-40 w-full object-cover"
-                  loading="lazy"
-                />
+              <div className="rounded-ctl border border-bm-line bg-bm-surface px-3 py-2.5">
+                <div className="text-xs font-bold text-bm-ink">Đổi trường tự do</div>
+                <div className="text-xs text-bm-ink-muted mt-0.5">1 tài khoản mọi trường</div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

@@ -1,68 +1,89 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
+import { Abu } from "@/components/shared/Abu";
+import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useFreePreviewLink } from "@/hooks/useFreePreviewLink";
 
-const Footer = () => {
+export default function Footer() {
+  const { href: trialHref } = useFreePreviewLink();
+
   return (
-    <footer className="border-t bg-card">
-      <div className="container py-12">
+    <footer className="border-t-2 border-bm-ink bg-bm-white text-bm-ink">
+      <div className="mx-auto max-w-[1120px] px-4 py-10 sm:py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <Link to="/" className="mb-3 flex items-center gap-2">
-              <img src={`${import.meta.env.BASE_URL}bumathx.webp`} alt="" className="h-9 w-9 rounded-lg object-cover" />
-              <span className="text-lg font-extrabold">
-                Bu<span className="text-primary">Math</span>-X
+          <div className="space-y-3">
+            <Link to="/" className="inline-flex items-center gap-2 min-h-11">
+              <Abu expression="welcome" size={40} headOnly />
+              <span className="font-display text-xl font-extrabold text-bm-ink">
+                {BRAND_CONFIG.name}
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground">
-              Nền tảng học Toán online hàng đầu cho học sinh lớp 7–9.
+            <p className="text-sm text-bm-ink-muted leading-relaxed">
+              Nền tảng ôn thi Toán vào lớp 10 (Chuyên Toán & Toán điều kiện) cùng hệ thống thi thử
+              tự luận và hỏi đáp chi tiết.
             </p>
           </div>
 
-          {/* Links */}
           <div>
-            <h3 className="mb-3 font-bold">Khóa học</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              {([['grade_7', 7], ['grade_8', 8], ['grade_9', 9]] as const).map(([grade, l]) => (
-                <li key={grade}>
-                  <Link to={`/danh-muc?lop=${grade}`} className="transition-colors hover:text-primary">
-                    Toán lớp {l}
-                  </Link>
-                </li>
-              ))}
+            <h3 className="font-display text-base font-bold mb-3 text-bm-ink">Ôn thi vào 10</h3>
+            <ul className="space-y-1 text-sm text-bm-ink-muted">
+              <li>
+                <Link to={trialHref} className="inline-flex items-center min-h-11 hover:text-bm-orange-dark">
+                  Học thử miễn phí
+                </Link>
+              </li>
+              <li>
+                <Link to="/kho-de" className="inline-flex items-center min-h-11 hover:text-bm-orange-dark">
+                  Kho đề thi đặc sắc
+                </Link>
+              </li>
+              <li>
+                <Link to="/#hoc-phi" className="inline-flex items-center min-h-11 hover:text-bm-orange-dark">
+                  Học phí 2 đợt
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Programs */}
           <div>
-            <h3 className="mb-3 font-bold">Chương trình</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/danh-muc?lop=advanced" className="transition-colors hover:text-primary">Ôn thi chuyên</Link></li>
-              <li><Link to="/danh-muc" className="transition-colors hover:text-primary">Học cơ bản</Link></li>
-              <li><Link to="/danh-muc?lop=advanced" className="transition-colors hover:text-primary">Học nâng cao</Link></li>
+            <h3 className="font-display text-base font-bold mb-3 text-bm-ink">Tài khoản</h3>
+            <ul className="space-y-1 text-sm text-bm-ink-muted">
+              <li>
+                <Link to="/gioi-thieu" className="inline-flex items-center min-h-11 hover:text-bm-orange-dark">
+                  Giới thiệu giảng viên
+                </Link>
+              </li>
+              <li>
+                <Link to="/dang-ky" className="inline-flex items-center min-h-11 hover:text-bm-orange-dark">
+                  Đăng ký miễn phí
+                </Link>
+              </li>
+              <li>
+                <Link to="/huong-dan" className="inline-flex items-center min-h-11 hover:text-bm-orange-dark">
+                  Hướng dẫn sử dụng
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h3 className="mb-3 font-bold">Liên hệ</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <h3 className="font-display text-base font-bold mb-3 text-bm-ink">Hỗ trợ</h3>
+            <ul className="space-y-2.5 text-sm text-bm-ink-muted">
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-primary" /> 0379 172 879
+                <Phone className="h-4 w-4 text-bm-orange-dark shrink-0" aria-hidden="true" />
+                <span>{BRAND_CONFIG.support.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-primary" /> contact@bumath-x.vn
+                <MapPin className="h-4 w-4 text-bm-orange-dark shrink-0" aria-hidden="true" />
+                <span>Hà Nội, Việt Nam</span>
               </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-primary" /> Hà Nội, Việt Nam
+              <li className="text-xs leading-relaxed">
+                Cần tư vấn nhanh? Bấm nút <strong>Hỗ trợ</strong> góc dưới phải để chat Zalo hoặc Facebook.
               </li>
             </ul>
           </div>
         </div>
-
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

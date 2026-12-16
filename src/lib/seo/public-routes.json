@@ -1,16 +1,16 @@
 [
   {
     "path": "/",
-    "title": "BuMath — Luyện Toán Trực Tuyến Lớp 7, 8, 9 & Ôn Thi Chuyên",
-    "description": "Nền tảng học Toán trực tuyến cho học sinh THCS. Khóa học lớp 7, 8, 9 và ôn thi chuyên Toán với video bài giảng, bài tập và chấm điểm tự động.",
+    "title": "BuMath-X — Ôn Thi Toán Vào Lớp 10 (Chuyên Toán & Toán Điều Kiện)",
+    "description": "Nền tảng ôn thi Toán vào lớp 10 cùng mèo Abu: lộ trình Chuyên Toán và Toán điều kiện, video bài giảng, hỏi đáp theo mốc video và thi thử tự luận có phiếu báo điểm.",
     "image": "/bumathx.png",
     "changefreq": "weekly",
     "priority": "1.0"
   },
   {
     "path": "/gioi-thieu",
-    "title": "Giới Thiệu BuMath — Đội Ngũ Giáo Viên & Phương Pháp Học",
-    "description": "Tìm hiểu về BuMath: đội ngũ giáo viên Toán THCS giàu kinh nghiệm, phương pháp học tập hiệu quả và cam kết chất lượng giảng dạy.",
+    "title": "Giới Thiệu BuMath-X — Giảng Viên & Phương Pháp Ôn Thi Vào 10",
+    "description": "Tìm hiểu về BuMath-X và thầy Lê Hoàng Anh: phương pháp học Toán bản chất, lộ trình Chuyên Toán và Toán điều kiện vào lớp 10.",
     "image": "/bumathx.png",
     "changefreq": "monthly",
     "priority": "0.8"
