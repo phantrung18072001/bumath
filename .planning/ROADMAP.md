@@ -86,7 +86,19 @@ Full details: [.planning/milestones/v3.0-ROADMAP.md](.planning/milestones/v3.0-R
   3. Một trang mẫu component (chỉ dev/admin) hiển thị đủ 17 component §7.5 ở mọi trạng thái (thường, di chuột, bấm, focus, vô hiệu, lỗi), nút cao ≥44px, viền mực 2px + bóng cứng ở phần tử nhấn, chữ trên nền cam luôn màu mực
   4. Component Abu hiển thị được 5 biểu cảm bằng ảnh giữ chỗ và thay ảnh thật chỉ bằng đổi tệp tài nguyên
   5. Kiểm tra tương phản ≥4,5:1 cho mọi cặp chữ/nền, focus hiện rõ khi dùng bàn phím, bật "giảm chuyển động" thì hiệu ứng nhấc/lún tắt
-**Plans**: TBD
+**Plans**: 11 plans
+Plans:
+- [ ] 23-01-PLAN.md — Token hex mirror, WCAG contrast helper + test, useHandwritingFont hook
+- [ ] 23-02-PLAN.md — Abu mascot: 5 SVG expressions, ABU_ART swap map, abuForRatio
+- [ ] 23-03-PLAN.md — Tailwind config, Google Fonts URL, index.css v2 tokens/focus/motion + drift tests
+- [ ] 23-04-PLAN.md — Light-only: Sonner v2, remove next-themes, strip dark: classes
+- [ ] 23-05-PLAN.md — Button, Badge, Card, Input v2 variants
+- [ ] 23-06-PLAN.md — Progress/RatioBar, Dialog, AlertDialog (locked) v2, formatPercent
+- [ ] 23-07-PLAN.md — BmTile, BmSearchInput, BmLessonRow, BmVideoFrame, BmQaItem, BmEmptyState
+- [ ] 23-08-PLAN.md — BmExamRoundCard, BmExamClock, BmQuestionCell, BmScoreSlip, BmDayBar
+- [ ] 23-09-PLAN.md — /__ui showcase page (foundations + 17 sections)
+- [ ] 23-10-PLAN.md — DEV-gated /__ui route + prod-leak audit
+- [ ] 23-11-PLAN.md — Phase gate (ci:local, audits) + owner /__ui walkthrough
 **UI hint**: yes
 
 ### Phase 24: Khung chung
