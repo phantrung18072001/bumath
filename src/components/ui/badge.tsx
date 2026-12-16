@@ -3,15 +3,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+/** Always render text (+ optional 14px Lucide icon); never convey state by color alone. */
 const badgeVariants = cva(
-  "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[13px] font-semibold leading-[1.4] transition-colors focus:outline-none focus:ring-[3px] focus:ring-ring focus:ring-offset-2 [&_svg]:size-3.5",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
-        secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-        outline: "text-foreground",
+        default: "border-bm-muc bg-bm-cam text-bm-muc",
+        secondary: "border-transparent bg-bm-xam text-bm-muc",
+        destructive: "border-bm-do-dam bg-bm-do-nhat text-bm-do-dam",
+        outline: "border-bm-vien text-bm-muc",
+        cam: "border-bm-cam-dam bg-bm-cam-nhat text-bm-cam-dam",
+        xanh: "border-bm-la-dam bg-bm-la-nhat text-bm-la-dam",
+        do: "border-bm-do-dam bg-bm-do-nhat text-bm-do-dam",
+        vang: "border-bm-vang-dam bg-bm-vang-nhat text-bm-vang-dam",
+        xam: "border-bm-vien bg-bm-xam text-bm-muc",
+        muc: "border-bm-muc bg-bm-muc text-bm-trang",
       },
     },
     defaultVariants: {
