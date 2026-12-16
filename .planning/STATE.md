@@ -1,15 +1,15 @@
 ---
 gsd_state_version: 1.0
 milestone: v4.0
-milestone_name: BuMath bản 2
-status: executing
-stopped_at: Completed 23-04-PLAN.md
-last_updated: "2026-12-16T03:34:49.210Z"
+milestone_name: Toán Abu (BuMath bản 2)
+status: ready_for_next_phase
+stopped_at: Completed Phase 23 (23-11-PLAN.md)
+last_updated: "2026-12-16T22:22:00.000Z"
 progress:
-  total_phases: 8
-  completed_phases: 0
+  total_phases: 10
+  completed_phases: 1
   total_plans: 11
-  completed_plans: 3
+  completed_plans: 11
 ---
 
 # Project State
@@ -23,8 +23,8 @@ See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 ## Current Position
 
-Phase: 23 (Theme bản 2 và mèo Abu) — EXECUTING
-Plan: 9 of 11 (xong: 23-01..23-08)
+Phase: 23 (Theme bản 2 và mèo Abu) — COMPLETE (11/11); next: Phase 24 (Khung chung và nút hỗ trợ nổi)
+Plan: 11 of 11 (xong: 23-01..23-11)
 
 ## Performance Metrics
 
@@ -94,6 +94,15 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [v4.0]: Phase 22 ops leftovers (ops activation + UAT) go to milestone v5.0
 - [v4.0]: Theme bản 2 (§7) replaces glass/indigo theme; light mode only
 - [v4.0]: lesson_chat_messages extended into v2 Q&A (attachments, timestamp, status) — not a new feature
+- [v4.0 PO Confirmed 2026-12-16]: All 17 questions in `docs/specs/current-vs-v2-gap-analysis.md` and 16 items in `docs/specs/v2/INDEX.md` (`docs/specs/archive/system_version2-full.md`) locked in:
+  - Brand name set temporarily to **"Toán Abu"** (centralized config); 5 Abu expressions to be custom SVG → WebP in Phase 32 (`LAUNCH-01`).
+  - Product scope switched completely to grade 10 entrance exam prep (drop grades 7–8, old 6 class packages, homework `/quan-tri/bai-nop*`, MCQ exams, `/tai-lieu` 7–8, Google Sheets consultation form).
+  - Replace consultation form with floating **"Hỗ trợ"** widget (Chat Zalo + Facebook trang chủ, hidden inside focused exam room).
+  - Remove admin account approval gate (`AUTH-03`); access governed by tuition status.
+  - Mock exams: keep v2 essay + QR + server clock + 10-min upload grace + 2 tracks + optional per-school benchmark `m` (default `7,0`), but rounds & durations are dynamically configured by admin/teachers (not hardcoded 3 rounds / 150 min).
+  - Q&A: extend `lesson_chat_messages`, labels `Chờ trả lời` / `Đã trả lời`, no weekend SLA lock.
+  - Tuition & payment: configurable 2 installments (default `2.000.000đ`/installment, `20 days`), allow 1-shot full payment, keep Phase 31 SePay webhook + VietQR + manual approval fallback + manual due-date extension.
+  - Pre-launch Phase 32: redesign `/huong-dan` last, remove legacy code/routes, wipe all test data cleanly before importing official school list.
 
 ### Pending Todos
 
@@ -101,7 +110,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 
 ### Blockers/Concerns
 
-- 8 screens (exam, payment, students & tuition) blocked on PO answers to Q2, Q3, Q9 (comparison doc https://claude.ai/artifact/AG8daHfpTnx5EESSAdgwbn)
+- Before Phase 31 (Payment): remind PO to review and lock down detailed SePay webhook + VietQR flow & design (`PAY-01..03`).
 - Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
 
 ## Session Continuity

@@ -1,7 +1,7 @@
 ---
 phase: 23
 slug: theme-ban-2-va-meo-abu
-status: draft
+status: complete
 nyquist_compliant: true
 wave_0_complete: true
 created: 2026-12-16
@@ -90,4 +90,4 @@ created: 2026-12-16
 - [x] Feedback latency < 60s
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** automated gate green 2026-12-16 (LHCI ran and passed; manual walkthrough pending)
+**Approval:** automated gate green + owner visual walkthrough approved 2026-12-16 (after fixing #5 BmSearchInput/Input, #9 BmExamRoundCard badge, #11 BmQuestionCell flag, #12 BmScoreSlip circle, and /__ui double scrollbar)
