@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath-X (Bản 2)
-status: ready_for_next_phase
-stopped_at: Completed Phase 24 (10/10 UAT passed)
-last_updated: "2026-12-16T23:46:30.000Z"
+status: awaiting_human_uat
+stopped_at: Phase 25 code & automated verification complete (awaiting human UAT)
+last_updated: "2026-12-17T00:25:00.000Z"
 progress:
   total_phases: 10
   completed_phases: 2
-  total_plans: 15
-  completed_plans: 15
+  total_plans: 19
+  completed_plans: 19
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Phase 24 — Khung chung và nút hỗ trợ nổi (Complete; next: Phase 25)
+**Current focus:** Phase 25 — Công khai và tài khoản (automated passed; awaiting human UAT)
 
 ## Current Position
 
-Phase: 24 (Khung chung và nút hỗ trợ nổi) — COMPLETE (4/4 plans; 10/10 UAT passed); next: Phase 25 (Công khai và tài khoản)
-Plan: 4 of 4 (xong: 24-01..24-04)
+Phase: 25 (Công khai và tài khoản) — AWAITING HUMAN UAT (4/4 plans done; 60/60 test files green)
+Plan: 4 of 4 (xong: 25-01..25-04)
 
 ## Performance Metrics
 
