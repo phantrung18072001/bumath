@@ -2,9 +2,10 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath bản 2
-status: Ready to plan
-stopped_at: Roadmap v4.0 created — ready to plan Phase 23
-last_updated: "2026-06-16T14:49:58+07:00"
+status: planning
+stopped_at: Phase 23 UI-SPEC approved
+last_updated: "2026-12-16T03:16:40.520Z"
+last_activity: 2026-12-16 — Roadmap v4.0 created (phases 23–30)
 progress:
   total_phases: 8
   completed_phases: 0
@@ -107,8 +108,9 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 
 ## Session Continuity
 
-Last session: 2026-12-16
-Stopped at: Roadmap v4.0 created — ready to plan Phase 23. Phase 22 leftovers moved to v5.0:
+Last session: 2026-12-16T03:16:40.518Z
+Stopped at: Phase 23 UI-SPEC approved
+
   - Sentry: no account yet → VITE_SENTRY_DSN not set, smoke test not run (22-03)
   - Backup: R2 bucket + GitHub secrets missing → workflow never ran for real; restore drill not done (22-02)
   - SEO: verify Vercel build command runs `yarn build:seo` (vite build alone skips prerender/sitemap); submit sitemap to Search Console (22-04)
@@ -116,4 +118,5 @@ Stopped at: Roadmap v4.0 created — ready to plan Phase 23. Phase 22 leftovers 
   - LHCI not wired into ci.yml (22-06)
   - 22-UAT.md: 10 items pending
   - 19 pre-existing failing tests
-Resume file: None
+
+Resume file: .planning/phases/23-theme-ban-2-va-meo-abu/23-UI-SPEC.md
