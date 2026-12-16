@@ -297,15 +297,22 @@ export default function LessonSidebar({
               <AccordionContent className="pb-0">
                 {(lessonsByChapter.get(chapter.id) ?? []).map((lesson) => {
                   const isTrialLesson = Boolean(lesson.is_free_preview)
+                  const isLockedPreview = previewMode && !isTrialLesson
                   return (
                     <Tooltip key={lesson.id}>
                       <TooltipTrigger asChild>
                         <button
                           type="button"
-                          onClick={() => onSelectLesson(lesson)}
+                          disabled={isLockedPreview}
+                          onClick={() => {
+                            if (!isLockedPreview) onSelectLesson(lesson)
+                          }}
                           className={cn(
-                            'flex items-center gap-2 w-full px-4 py-3 min-h-[48px] text-left text-sm hover:bg-sidebar-accent transition-colors cursor-pointer',
-                            activeLessonId === lesson.id && 'bg-sidebar-accent border-l-2 border-primary',
+                            'flex items-center gap-2 w-full px-4 py-3 min-h-[48px] text-left text-sm transition-colors',
+                            isLockedPreview
+                              ? 'opacity-60 cursor-not-allowed hover:bg-transparent'
+                              : 'hover:bg-sidebar-accent cursor-pointer',
+                            activeLessonId === lesson.id && !isLockedPreview && 'bg-sidebar-accent border-l-2 border-primary',
                           )}
                           aria-current={activeLessonId === lesson.id ? 'true' : undefined}
                         >
@@ -331,7 +338,9 @@ export default function LessonSidebar({
                         </button>
                       </TooltipTrigger>
                       <TooltipContent side="right" className="max-w-[220px]">
-                        {lesson.title}
+                        {isLockedPreview
+                          ? `${lesson.title} — Cần tài khoản đã đóng học phí`
+                          : lesson.title}
                       </TooltipContent>
                     </Tooltip>
                   )

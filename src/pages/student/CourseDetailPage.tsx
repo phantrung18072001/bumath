@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   DndContext,
   closestCorners,
@@ -137,22 +137,32 @@ export default function CourseDetailPage({ isAdmin = false }: { isAdmin?: boolea
     enabled: !!chapters && chapters.length > 0,
   })
 
-  const allLessons: Lesson[] = lessonsByChapter
-    ? Array.from(lessonsByChapter.values()).flat()
-    : []
-  const allLessonIds = allLessons.map(l => l.id)
-  const freePreviewLessons = allLessons.filter(l => Boolean(l.is_free_preview && l.video_url))
+  const initializedPreviewKeyRef = useRef<string | null>(null)
+
+  const allLessons: Lesson[] = useMemo(
+    () => (lessonsByChapter ? Array.from(lessonsByChapter.values()).flat() : []),
+    [lessonsByChapter],
+  )
+  const allLessonIds = useMemo(() => allLessons.map((l) => l.id), [allLessons])
+  const freePreviewLessons = useMemo(
+    () => allLessons.filter((l) => Boolean(l.is_free_preview && l.video_url)),
+    [allLessons],
+  )
 
   useEffect(() => {
     if (isEnrolled || allLessons.length === 0) return
+    const key = `${courseId ?? ''}:${lessonIdFromQuery ?? ''}`
+    if (initializedPreviewKeyRef.current === key) return
+    initializedPreviewKeyRef.current = key
+
     if (lessonIdFromQuery && allLessons.some((l) => l.id === lessonIdFromQuery)) {
       setSelectedPreviewLessonId(lessonIdFromQuery)
       return
     }
-    if (!selectedPreviewLessonId && freePreviewLessons.length > 0) {
+    if (freePreviewLessons.length > 0) {
       setSelectedPreviewLessonId(freePreviewLessons[0].id)
     }
-  }, [isEnrolled, allLessons, lessonIdFromQuery, selectedPreviewLessonId, freePreviewLessons])
+  }, [isEnrolled, courseId, allLessons, lessonIdFromQuery, freePreviewLessons])
 
   const selectedPreviewLesson = allLessons.find((l) => l.id === selectedPreviewLessonId) ?? null
   const isPlayingFreePreview = Boolean(selectedPreviewLesson?.is_free_preview && selectedPreviewLesson?.video_url)
