@@ -25,7 +25,11 @@ import {
 } from "@/components/ui/form";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { isValidEmail, isValidVnPhone } from "@/lib/validators";
-import { getPostAuthRoute, signUpStudent } from "@/lib/api/auth";
+import {
+  getPostAuthRoute,
+  PHONE_ALREADY_REGISTERED_CODE,
+  signUpStudent,
+} from "@/lib/api/auth";
 import { useAuth } from "@/contexts/AuthContext";
 
 const registerSchema = z
@@ -99,14 +103,32 @@ export default function Register() {
     });
 
     if (error) {
+      if (error.message === PHONE_ALREADY_REGISTERED_CODE) {
+        form.setError("phone", {
+          message: "Số điện thoại này đã được đăng ký. Bạn hãy đăng nhập hoặc dùng số khác.",
+        });
+        toast.error("Số điện thoại này đã được đăng ký.");
+        return;
+      }
       const msg = error.message.toLowerCase();
       if (msg.includes("network") || msg.includes("fetch")) {
         toast.error("Lỗi kết nối mạng. Bạn kiểm tra mạng rồi thử lại nhé.");
       } else if (msg.includes("already registered") || msg.includes("already exists")) {
+        form.setError("email", {
+          message: "Email này đã có tài khoản. Bạn thử đăng nhập hoặc bấm Quên mật khẩu nhé.",
+        });
         toast.error("Email này đã có tài khoản. Bạn thử đăng nhập hoặc bấm Quên mật khẩu nhé.");
       } else {
         toast.error(error.message);
       }
+      return;
+    }
+
+    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      form.setError("email", {
+        message: "Email này đã có tài khoản. Bạn thử đăng nhập hoặc bấm Quên mật khẩu nhé.",
+      });
+      toast.error("Email này đã có tài khoản. Bạn thử đăng nhập hoặc bấm Quên mật khẩu nhé.");
       return;
     }
 

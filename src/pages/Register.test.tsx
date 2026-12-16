@@ -99,4 +99,35 @@ describe("Register", () => {
 
     expect(await screen.findByText(/kiểm tra hộp thư của bạn/i)).toBeInTheDocument();
   });
+
+  it("shows inline phone error when phone is already registered", async () => {
+    const { default: Register } = await import("./Register");
+    const { PHONE_ALREADY_REGISTERED_CODE } = await import("@/lib/api/auth");
+    mockSignUpStudent.mockResolvedValue({
+      data: { user: null, session: null },
+      error: { message: PHONE_ALREADY_REGISTERED_CODE },
+    });
+    const user = userEvent.setup();
+
+    render(
+      <BrowserRouter>
+        <Register />
+      </BrowserRouter>,
+    );
+
+    await user.type(screen.getByLabelText(/^email$/i), "new@gmail.com");
+    await user.type(screen.getByLabelText(/số điện thoại/i), "0912345678");
+    await user.type(screen.getByLabelText(/họ tên học sinh/i), "Nguyễn An");
+    await user.click(screen.getByRole("combobox"));
+    await user.click(await screen.findByRole("option", { name: "2012" }));
+    await user.type(screen.getByLabelText(/tỉnh \/ thành phố/i), "Hà Nội");
+    await user.type(screen.getByLabelText(/^mật khẩu$/i), "password123");
+    await user.type(screen.getByLabelText(/xác nhận mật khẩu/i), "password123");
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: /tạo tài khoản/i }));
+
+    expect(
+      await screen.findByText(/số điện thoại này đã được đăng ký\. bạn hãy đăng nhập hoặc dùng số khác\./i),
+    ).toBeInTheDocument();
+  });
 });

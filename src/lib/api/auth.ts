@@ -2,6 +2,8 @@ import { supabase } from "@/lib/supabase";
 import { isEmailIdentifier, phoneToEmail, toE164 } from "@/lib/validators";
 import type { Profile } from "@/types/auth";
 
+export const PHONE_ALREADY_REGISTERED_CODE = "PHONE_ALREADY_REGISTERED";
+
 export interface StudentSignUpPayload {
   email: string;
   phone: string;
@@ -52,12 +54,25 @@ export async function signInWithIdentifier(identifier: string, password: string)
  * Register a new student account with real email, shared phone, and free-tier immediate entry.
  */
 export async function signUpStudent(payload: StudentSignUpPayload) {
+  const normalizedPhone = toE164(payload.phone);
+  const { data: phoneExists, error: rpcError } = await supabase.rpc(
+    "is_phone_registered",
+    { p_phone: normalizedPhone },
+  );
+
+  if (!rpcError && phoneExists === true) {
+    return {
+      data: { user: null, session: null },
+      error: { message: PHONE_ALREADY_REGISTERED_CODE },
+    };
+  }
+
   return supabase.auth.signUp({
     email: payload.email.trim().toLowerCase(),
     password: payload.password,
     options: {
       data: {
-        phone: toE164(payload.phone),
+        phone: normalizedPhone,
         full_name: payload.fullName.trim(),
         year_of_birth: payload.yearOfBirth,
         address: payload.address.trim(),

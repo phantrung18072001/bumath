@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   getPostAuthRoute,
+  PHONE_ALREADY_REGISTERED_CODE,
   signInWithIdentifier,
   signUpStudent,
   requestPasswordReset,
@@ -70,6 +71,7 @@ describe("auth api", () => {
   });
 
   it("signs up student with real email and normalized E.164 phone metadata", async () => {
+    mockRpc.mockResolvedValue({ data: false, error: null });
     await signUpStudent({
       email: "Test@Gmail.com",
       phone: "0912 345 678",
@@ -79,6 +81,7 @@ describe("auth api", () => {
       password: "password123",
     });
 
+    expect(mockRpc).toHaveBeenCalledWith("is_phone_registered", { p_phone: "+84912345678" });
     expect(mockSignUp).toHaveBeenCalledWith({
       email: "test@gmail.com",
       password: "password123",
@@ -91,6 +94,21 @@ describe("auth api", () => {
         },
       },
     });
+  });
+
+  it("blocks signUpStudent without calling supabase.auth.signUp when phone is already registered", async () => {
+    mockRpc.mockResolvedValue({ data: true, error: null });
+    const res = await signUpStudent({
+      email: "Test@Gmail.com",
+      phone: "0912 345 678",
+      fullName: "Nguyen An",
+      yearOfBirth: 2012,
+      address: "Ha Noi",
+      password: "password123",
+    });
+
+    expect(res.error?.message).toBe(PHONE_ALREADY_REGISTERED_CODE);
+    expect(mockSignUp).not.toHaveBeenCalled();
   });
 
   it("requests password reset pointing to /dat-lai-mat-khau and updates password", async () => {
