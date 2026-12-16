@@ -90,7 +90,7 @@ jobs:
       # GitHub artifact retention is temporary (3 days). Not the primary backup destination.
       - name: Upload debug artifact (fallback on failure)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: supabase-backup-debug-${{ github.run_id }}
           path: backup/supabase-backup.tar.gz
