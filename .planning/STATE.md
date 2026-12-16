@@ -1,30 +1,32 @@
 ---
 gsd_state_version: 1.0
-milestone: v3.0
-milestone_name: Platform Expansion
-status: Phase 22 in progress — code done, ops activation + UAT pending
-stopped_at: Phase 22 reopened 2026-12-15 — external config (Sentry, R2 backup secrets, Vercel build:seo, Search Console) + 10 UAT items pending
+milestone: v4.0
+milestone_name: BuMath bản 2
+status: Defining requirements
+stopped_at: Milestone v4.0 started — defining requirements
 last_updated: "2026-06-16T14:49:58+07:00"
 progress:
-  total_phases: 9
-  completed_phases: 8
-  total_plans: 35
-  completed_plans: 35
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-05-26 — after Phase 20 transition)
+See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Close Phase 22 — activate monitoring/backup/SEO in production, finish UAT
+**Current focus:** v4.0 BuMath bản 2 — theme bản 2 + 21 màn làm được ngay; Phase 22 leftovers carried over
 
 ## Current Position
 
-Phase: 22 (reopened)
-Plan: Code 6/6 done; ops activation + UAT pending
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-12-16 — Milestone v4.0 started
 
 ## Performance Metrics
 
@@ -90,18 +92,23 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [Phase 21 P04]: Nav item 'Tài liệu' added to AdminLayout without adminOnly — teachers see it per D-05, D-10
 - [Deployment]: Current hosting is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS. Do not add self-host config or Vite precompressed asset generation unless the user starts a self-host deployment task. If moving away from Vercel, remind user to revisit SPA fallback routing, gzip/Brotli or build-time `.br`/`.gz` precompression, `Content-Encoding`/`Content-Type`/`Vary` headers, hashed asset cache headers, and `index.html` no-cache behavior.
 
+- [v4.0]: Phase 22 leftovers carried into v4.0 as one phase (ops activation + UAT)
+- [v4.0]: Theme bản 2 (§7) replaces glass/indigo theme; light mode only
+- [v4.0]: lesson_chat_messages extended into v2 Q&A (attachments, timestamp, status) — not a new feature
+
 ### Pending Todos
 
 - Install all shadcn/radix components (`.planning/todos/pending/2026-04-27-install-all-shadcn-radix-components.md`)
 
 ### Blockers/Concerns
 
-None. Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
+- 8 screens (exam, payment, students & tuition) blocked on PO answers to Q2, Q3, Q9 (comparison doc https://claude.ai/artifact/AG8daHfpTnx5EESSAdgwbn)
+- Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
 
 ## Session Continuity
 
-Last session: 2026-06-16T14:49:58+07:00
-Stopped at: Phase 22 reopened (2026-12-15). Code complete but not active in production. Remaining:
+Last session: 2026-12-16
+Stopped at: Milestone v4.0 started. Phase 22 leftovers carried over:
   - Sentry: no account yet → VITE_SENTRY_DSN not set, smoke test not run (22-03)
   - Backup: R2 bucket + GitHub secrets missing → workflow never ran for real; restore drill not done (22-02)
   - SEO: verify Vercel build command runs `yarn build:seo` (vite build alone skips prerender/sitemap); submit sitemap to Search Console (22-04)

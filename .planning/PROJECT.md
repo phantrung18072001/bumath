@@ -1,19 +1,18 @@
 # BuMath LMS
 
-## Current Milestone: v3.0 Platform Expansion
+## Current Milestone: v4.0 BuMath bản 2
 
-**Goal:** Mở rộng BuMath từ LMS cơ bản sang hệ sinh thái học toán đầy đủ — pricing/access control theo gói, chat bài học, thi thử, tài liệu học, và landing page nâng cấp với school navigator.
+**Goal:** Đưa BuMath lên bản thiết kế 2.0 (SRS-LMS-MATH-2026 v2.0 — `system_version2.md` + `image/system_version2/`): toàn bộ giao diện theo theme bản 2 (cam Abu, chỉ chế độ sáng) và 21 màn hình làm được ngay; 8 màn chờ PO chốt làm ở phase sau.
 
 **Target features:**
-- Audit + fix các button/link chưa có URL
-- Admin UX: form thêm chuyên đề/bài giảng tách trang riêng (reuse student UI)
-- YouTube video privacy strategy
-- Landing page: nội dung giới thiệu mới (Toán 7/8 cơ bản-nâng cao, ôn chuyên Tứ trụ)
-- Lesson tabs: Chat, Chấm bài, Tài liệu+Kiểm tra
-- School navigator: chọn trường chuyên → dẫn đến khóa học phù hợp
-- Mock exams: thi thử hàng tháng/quý với chấm điểm tự động
-- Study materials: tài liệu thi cho grades 7/8/9
-- Pricing + access control theo gói mua
+- Theme bản 2 (§7): token màu, font Baloo 2 / Be Vietnam Pro / Patrick Hand / Times New Roman, 17 component, mèo Abu 5 biểu cảm, khung chung sidebar 264px + bottom bar
+- Công khai: landing mới, giới thiệu, học thử, đăng nhập, quên mật khẩu, đăng ký
+- Học sinh: trang chủ 4 ô, chọn trường, khoá học của tôi, học bài (video + hỏi đáp), câu hỏi của tôi, mục tiêu và kết quả, kho đề đặc sắc, hồ sơ
+- Tổ chấm / quản trị: hỏi đáp chờ trả lời, trường và khoá học, bài giảng trong khoá, kho đề, ngưỡng màu và mẫu câu
+- Mang sang từ v3.0: kích hoạt Phase 22 (Sentry, backup R2, build:seo, security headers, LHCI, UAT)
+- Chờ PO (câu 2, 3, 9): sảnh thi, phòng thi + QR, phiếu báo điểm, thanh toán hai đợt, chấm thi thử, đợt thi + hệ số, chi tiết đợt thi, học viên và học phí
+
+Tài liệu so sánh gửi PO: https://claude.ai/artifact/AG8daHfpTnx5EESSAdgwbn
 
 ## What This Is
 
@@ -52,17 +51,24 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 - ✓ CourseDetailPage preview mode cho học sinh chưa đăng ký — v1.0
 - ✓ Responsive 375px, tap targets 48px, giao diện tiếng Việt — v1.0
 
-### Active (v3.0 — Platform Expansion)
+### Validated (v3.0 — Platform Expansion)
 
-- [ ] AUDIT — Thống kê và fix các button/link chưa có URL tương ứng
-- [ ] ADMIN UX — Tách form "Thêm chuyên đề" + "Thêm bài giảng" ra trang riêng, reuse student-side UI
-- [ ] YOUTUBE PRIVACY — Implement cơ chế video YouTube private/unlisted an toàn
-- [ ] LANDING PAGE — Nâng cấp nội dung giới thiệu (Toán 7/8 cơ bản-nâng cao; ôn chuyên 9→10: A→Z, cấp tốc, Tứ trụ PTNK/CNN/CSP/KHTN)
-- [ ] LESSON TABS — 3 tabs ở mỗi bài học: Chat với giảng viên, Chấm bài, Tài liệu+Kiểm tra
-- [ ] SCHOOL NAVIGATOR — "Ôn thi chuyên toán" → scroll → chọn trường → Tìm → dẫn đến khóa học phù hợp
-- [ ] MOCK EXAMS — Thi thử hàng tháng/quý; học sinh làm bài → xem điểm
-- [ ] STUDY MATERIALS — Tài liệu thi giữa kỳ/cuối kỳ 7,8,9; vào 10; HSG; đội tuyển; trường chuyên
-- [ ] PRICING + ACCESS CONTROL — Bảng giá theo gói (1.5tr–4tr), cấp quyền xem bài học theo gói mua
+- ✓ AUDIT — Thống kê và fix các button/link chưa có URL tương ứng
+- ✓ ADMIN UX — Tách form "Thêm chuyên đề" + "Thêm bài giảng" ra trang riêng, reuse student-side UI
+- ✓ YOUTUBE PRIVACY — Implement cơ chế video YouTube private/unlisted an toàn
+- ✓ LANDING PAGE — Nâng cấp nội dung giới thiệu (Toán 7/8 cơ bản-nâng cao; ôn chuyên 9→10: A→Z, cấp tốc, Tứ trụ PTNK/CNN/CSP/KHTN)
+- ✓ LESSON TABS — 3 tabs ở mỗi bài học: Chat với giảng viên, Chấm bài, Tài liệu+Kiểm tra
+- ✓ SCHOOL NAVIGATOR — "Ôn thi chuyên toán" → scroll → chọn trường → Tìm → dẫn đến khóa học phù hợp
+- ✓ MOCK EXAMS — Thi thử hàng tháng/quý; học sinh làm bài → xem điểm
+- ✓ STUDY MATERIALS — Tài liệu thi giữa kỳ/cuối kỳ 7,8,9; vào 10; HSG; đội tuyển; trường chuyên
+- ✓ PRICING + ACCESS CONTROL — Bảng giá theo gói (1.5tr–4tr), cấp quyền xem bài học theo gói mua
+
+### Active (v4.0 — BuMath bản 2)
+
+- [ ] THEME — Theme bản 2 (§7), chỉ chế độ sáng, mèo Abu
+- [ ] 21 màn hình làm được ngay (xem REQUIREMENTS.md)
+- [ ] OPS — Kích hoạt production phần còn lại của Phase 22
+- [ ] 8 màn chờ PO — làm sau khi PO trả lời câu 2, 3, 9
 
 ### Validated (v2.0 — UI Refactor)
 
@@ -75,10 +81,13 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 
 - Trắc nghiệm tự chấm — deferred, planned after mock exam system works
 - Self-hosted video storage — YouTube embed + private strategy đủ dùng
-- Payment gateway tự động — giá hiển thị + liên hệ admin (enrollment thủ công)
+- Payment gateway tự động — giá hiển thị + liên hệ admin (enrollment thủ công); bản 2 vẫn ghi nhận thanh toán thủ công
 - Mobile app (iOS/Android) — web-first, mobile later
 - Thống kê/analytics nâng cao — v4+
 - Email notification khi bài được chấm — bell notification đủ dùng cho v3
+- Đổi công nghệ (v4.0) — giữ Vite + React + Supabase, xem lại sau
+- Dark mode (v4.0) — theme bản 2 chỉ có chế độ sáng
+- 8 màn chờ PO (v4.0) — chưa lên kế hoạch chi tiết đến khi PO trả lời câu 2, 3, 9
 
 ## Context
 
@@ -124,6 +133,9 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 | Admin duyệt tài khoản học sinh | Kiểm soát chất lượng học sinh, tránh truy cập không mong muốn | ✓ Good — approval flow works, simplified in Phase 7 |
 | GRADE-04 email → bell notification | Email phức tạp hơn dự kiến; in-app bell đủ dùng cho MVP | ✓ Good — accepted scope adjustment |
 | ProtectedRoute `allowedRoles` array API | Backward-compatible extension; teacher+admin share routes cleanly | ✓ Good — clean DX, 0 regressions |
+| v4.0: mang Phase 22 sang thành một phase | Code xong, chỉ còn việc kích hoạt production + UAT | — Pending |
+| v4.0: chat trong bài = hỏi đáp bản 2 | Cùng chức năng; mở rộng bảng hiện có thay vì làm mới | — Pending |
+| v4.0: theme bản 2 thay toàn bộ theme cũ | Spec §7, chỉ chế độ sáng | — Pending |
 
 ## Evolution
 
@@ -145,4 +157,4 @@ Last updated: Phase 20 complete — UI/UX redesign rollout finalized with P05 wh
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-26 — after Phase 20 transition*
+*Last updated: 2026-12-16 — start milestone v4.0 BuMath bản 2*
