@@ -46,8 +46,10 @@ export default function HeroSection() {
 
             <h1 className="font-display text-4xl sm:text-[46px] lg:text-[50px] font-extrabold leading-[1.18] tracking-tight text-bm-ink">
               Ôn thi Toán vào lớp 10{" "}
-              <span className="text-bm-orange-dark">vững bản chất</span> cùng{" "}
-              <span className="whitespace-nowrap">mèo Abu</span>
+              <span className="inline-block rounded-ctl bg-bm-orange px-2.5 py-0.5 border-2 border-bm-ink shadow-hard-s">
+                vững bản chất
+              </span>{" "}
+              cùng <span className="whitespace-nowrap">mèo Abu</span>
             </h1>
 
             <p className="mx-auto lg:mx-0 max-w-[520px] text-base sm:text-lg text-bm-ink-muted leading-relaxed">
