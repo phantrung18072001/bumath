@@ -4,7 +4,7 @@
 **Core Value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
 **Nguồn:** `system_version2.md` (SRS-LMS-MATH-2026 v2.0) + `image/system_version2/`; so sánh với bản hiện tại: https://claude.ai/artifact/AG8daHfpTnx5EESSAdgwbn
 
-Phạm vi đợt này: theme bản 2 + 21 màn hình làm được ngay + phần còn lại của Phase 22. 8 màn chờ PO (câu 2, 3, 9) nằm ở mục "Chờ PO chốt" và chưa map phase chi tiết. Công nghệ giữ nguyên (Vite + React + Supabase).
+Phạm vi đợt này: theme bản 2 + 21 màn hình làm được ngay (phần vận hành Phase 22 chuyển sang v5.0). 8 màn chờ PO (câu 2, 3, 9) nằm ở mục "Chờ PO chốt" và chưa map phase chi tiết. Công nghệ giữ nguyên (Vite + React + Supabase).
 
 ## v4.0 Requirements
 
@@ -81,18 +81,9 @@ Phạm vi đợt này: theme bản 2 + 21 màn hình làm được ngay + phần
 - [ ] **ADM-02**: Bài giảng trong khoá: thêm loại video (dài / ngắn AI) và đánh dấu nửa đầu / nửa sau (chưa khoá theo học phí)
 - [ ] **ADM-03**: Ngưỡng màu và mẫu câu: sửa 4 mức (<50, 50–65, 65–80, ≥80), màu, nhãn, sticker, mẫu câu thông báo
 
-### Vận hành (mang sang từ Phase 22)
-
-- [ ] **OPS-01**: Sentry: tạo DSN, đặt `VITE_SENTRY_DSN` trên Vercel, chạy smoke test
-- [ ] **OPS-02**: Backup: tạo bucket R2 + GitHub secrets, chạy backup thật đầu tiên, diễn tập restore
-- [ ] **OPS-03**: SEO: Vercel chạy `yarn build:seo`, gửi sitemap lên Search Console; cập nhật `public-routes.json` cho route công khai mới
-- [ ] **OPS-04**: Security headers (CSP, HSTS, nosniff, Referrer-Policy), rà allowlist audit, chạy lại Supabase Advisor
-- [ ] **OPS-05**: LHCI chạy trong `ci.yml`
-- [ ] **OPS-06**: Hoàn tất 10 mục trong 22-UAT.md
-
 ## Chờ PO chốt (chưa map phase)
 
-Mở khoá khi PO trả lời câu 2, 3, 9 (và 5, 6, 7, 8, 10, 11, 13). Sẽ thêm phase bằng `/gsd:add-phase` khi có câu trả lời.
+Mở khoá khi PO trả lời câu 2, 3, 9 (và 5, 6, 7, 8, 10, 11, 13). Sẽ thêm phase (31+ của v4.0) bằng `/gsd:add-phase` khi có câu trả lời.
 
 ### Thi thử (FR-04, FR-05, FR-13)
 
@@ -108,6 +99,17 @@ Mở khoá khi PO trả lời câu 2, 3, 9 (và 5, 6, 7, 8, 10, 11, 13). Sẽ th
 - **PAY-01**: Thanh toán hai đợt 4.000.000đ, đợt 2 trong 20 ngày — câu 2, 6, 7, 13
 - **PAY-02**: Khoá nửa sau bài giảng theo đợt học phí, vạch khoá và hộp thoại bài khoá — câu 2, 7
 - **PAY-03**: Quản trị học viên và học phí, duyệt và đối soát — câu 2, 5
+
+## v5.0 Requirements (planned, chưa map phase)
+
+Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
+
+- **OPS-01**: Sentry: tạo DSN, đặt `VITE_SENTRY_DSN` trên Vercel, chạy smoke test
+- **OPS-02**: Backup: tạo bucket R2 + GitHub secrets, chạy backup thật đầu tiên, diễn tập restore
+- **OPS-03**: SEO: Vercel chạy `yarn build:seo`, gửi sitemap lên Search Console; cập nhật `public-routes.json` cho route công khai mới
+- **OPS-04**: Security headers (CSP, HSTS, nosniff, Referrer-Policy), rà allowlist audit, chạy lại Supabase Advisor
+- **OPS-05**: LHCI chạy trong `ci.yml`
+- **OPS-06**: Hoàn tất 10 mục trong 22-UAT.md
 
 ## Future Requirements
 
@@ -133,12 +135,59 @@ Mở khoá khi PO trả lời câu 2, 3, 9 (và 5, 6, 7, 8, 10, 11, 13). Sẽ th
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| THEME-01 | Phase 23 | Pending |
+| THEME-02 | Phase 23 | Pending |
+| THEME-03 | Phase 23 | Pending |
+| THEME-04 | Phase 23 | Pending |
+| THEME-05 | Phase 23 | Pending |
+| THEME-06 | Phase 23 | Pending |
+| THEME-07 | Phase 30 | Pending |
+| LAYOUT-01 | Phase 24 | Pending |
+| LAYOUT-02 | Phase 24 | Pending |
+| LAYOUT-03 | Phase 24 | Pending |
+| LAYOUT-04 | Phase 24 | Pending |
+| AUTH-01 | Phase 25 | Pending |
+| AUTH-02 | Phase 25 | Pending |
+| AUTH-03 | Phase 25 | Pending |
+| PUB-01 | Phase 25 | Pending |
+| PUB-02 | Phase 25 | Pending |
+| PUB-03 | Phase 25 | Pending |
+| HOME-01 | Phase 27 | Pending |
+| HOME-02 | Phase 27 | Pending |
+| SCHOOL-01 | Phase 27 | Pending |
+| SCHOOL-02 | Phase 27 | Pending |
+| SCHOOL-03 | Phase 27 | Pending |
+| SCHOOL-04 | Phase 27 | Pending |
+| SCHOOL-05 | Phase 27 | Pending |
+| LEARN-01 | Phase 28 | Pending |
+| LEARN-02 | Phase 28 | Pending |
+| LEARN-03 | Phase 28 | Pending |
+| LEARN-04 | Phase 28 | Pending |
+| LEARN-05 | Phase 28 | Pending |
+| PROF-01 | Phase 28 | Pending |
+| QA-01 | Phase 29 | Pending |
+| QA-02 | Phase 29 | Pending |
+| QA-03 | Phase 29 | Pending |
+| QA-04 | Phase 29 | Pending |
+| QA-05 | Phase 29 | Pending |
+| QA-06 | Phase 29 | Pending |
+| QA-07 | Phase 29 | Pending |
+| GOAL-01 | Phase 28 | Pending |
+| GOAL-02 | Phase 28 | Pending |
+| BANK-01 | Phase 26 | Pending |
+| BANK-02 | Phase 26 | Pending |
+| BANK-03 | Phase 26 | Pending |
+| BANK-04 | Phase 26 | Pending |
+| ADM-01 | Phase 27 | Pending |
+| ADM-02 | Phase 28 | Pending |
+| ADM-03 | Phase 26 | Pending |
 
 **Coverage:**
-- v4.0 requirements: 52 total
-- Mapped to phases: 0
-- Unmapped: 52
+- v4.0 requirements: 46 total
+- Mapped to phases: 46 ✓
+- Unmapped: 0
+- Chờ PO chốt (EXAM-01..05, PAY-01..03, GOAL-03): not mapped — future phases 31+ of v4.0
 
 ---
 *Requirements defined: 2026-12-16*
-*Last updated: 2026-12-16 after initial definition*
+*Last updated: 2026-12-16 after v4.0 roadmap creation (Phases 23–30)*

@@ -9,7 +9,7 @@
 - Công khai: landing mới, giới thiệu, học thử, đăng nhập, quên mật khẩu, đăng ký
 - Học sinh: trang chủ 4 ô, chọn trường, khoá học của tôi, học bài (video + hỏi đáp), câu hỏi của tôi, mục tiêu và kết quả, kho đề đặc sắc, hồ sơ
 - Tổ chấm / quản trị: hỏi đáp chờ trả lời, trường và khoá học, bài giảng trong khoá, kho đề, ngưỡng màu và mẫu câu
-- Mang sang từ v3.0: kích hoạt Phase 22 (Sentry, backup R2, build:seo, security headers, LHCI, UAT)
+- Phần vận hành còn lại của Phase 22 (Sentry, backup R2, build:seo, security headers, LHCI, UAT) chuyển sang milestone v5.0
 - Chờ PO (câu 2, 3, 9): sảnh thi, phòng thi + QR, phiếu báo điểm, thanh toán hai đợt, chấm thi thử, đợt thi + hệ số, chi tiết đợt thi, học viên và học phí
 
 Tài liệu so sánh gửi PO: https://claude.ai/artifact/AG8daHfpTnx5EESSAdgwbn
@@ -67,7 +67,7 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 
 - [ ] THEME — Theme bản 2 (§7), chỉ chế độ sáng, mèo Abu
 - [ ] 21 màn hình làm được ngay (xem REQUIREMENTS.md)
-- [ ] OPS — Kích hoạt production phần còn lại của Phase 22
+- [ ] OPS — Kích hoạt production phần còn lại của Phase 22 (dự kiến milestone v5.0)
 - [ ] 8 màn chờ PO — làm sau khi PO trả lời câu 2, 3, 9
 
 ### Validated (v2.0 — UI Refactor)
@@ -133,7 +133,7 @@ Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ t
 | Admin duyệt tài khoản học sinh | Kiểm soát chất lượng học sinh, tránh truy cập không mong muốn | ✓ Good — approval flow works, simplified in Phase 7 |
 | GRADE-04 email → bell notification | Email phức tạp hơn dự kiến; in-app bell đủ dùng cho MVP | ✓ Good — accepted scope adjustment |
 | ProtectedRoute `allowedRoles` array API | Backward-compatible extension; teacher+admin share routes cleanly | ✓ Good — clean DX, 0 regressions |
-| v4.0: mang Phase 22 sang thành một phase | Code xong, chỉ còn việc kích hoạt production + UAT | — Pending |
+| Phase 22 ops leftovers → milestone v5.0 | v4.0 giữ cho giao diện bản 2 và các màn chờ PO | — Pending |
 | v4.0: chat trong bài = hỏi đáp bản 2 | Cùng chức năng; mở rộng bảng hiện có thay vì làm mới | — Pending |
 | v4.0: theme bản 2 thay toàn bộ theme cũ | Spec §7, chỉ chế độ sáng | — Pending |
 

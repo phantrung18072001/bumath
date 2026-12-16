@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath bản 2
-status: Defining requirements
-stopped_at: Milestone v4.0 started — defining requirements
+status: Ready to plan
+stopped_at: Roadmap v4.0 created — ready to plan Phase 23
 last_updated: "2026-06-16T14:49:58+07:00"
 progress:
-  total_phases: 0
+  total_phases: 8
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -19,14 +19,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** v4.0 BuMath bản 2 — theme bản 2 + 21 màn làm được ngay; Phase 22 leftovers carried over
+**Current focus:** Phase 23 — Theme bản 2 và mèo Abu
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 23 — Theme bản 2 và mèo Abu (not started)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-12-16 — Milestone v4.0 started
+Status: Ready to plan
+Last activity: 2026-12-16 — Roadmap v4.0 created (phases 23–30)
 
 ## Performance Metrics
 
@@ -92,7 +92,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [Phase 21 P04]: Nav item 'Tài liệu' added to AdminLayout without adminOnly — teachers see it per D-05, D-10
 - [Deployment]: Current hosting is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS. Do not add self-host config or Vite precompressed asset generation unless the user starts a self-host deployment task. If moving away from Vercel, remind user to revisit SPA fallback routing, gzip/Brotli or build-time `.br`/`.gz` precompression, `Content-Encoding`/`Content-Type`/`Vary` headers, hashed asset cache headers, and `index.html` no-cache behavior.
 
-- [v4.0]: Phase 22 leftovers carried into v4.0 as one phase (ops activation + UAT)
+- [v4.0]: Phase 22 ops leftovers (ops activation + UAT) go to milestone v5.0
 - [v4.0]: Theme bản 2 (§7) replaces glass/indigo theme; light mode only
 - [v4.0]: lesson_chat_messages extended into v2 Q&A (attachments, timestamp, status) — not a new feature
 
@@ -108,7 +108,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 ## Session Continuity
 
 Last session: 2026-12-16
-Stopped at: Milestone v4.0 started. Phase 22 leftovers carried over:
+Stopped at: Roadmap v4.0 created — ready to plan Phase 23. Phase 22 leftovers moved to v5.0:
   - Sentry: no account yet → VITE_SENTRY_DSN not set, smoke test not run (22-03)
   - Backup: R2 bucket + GitHub secrets missing → workflow never ran for real; restore drill not done (22-02)
   - SEO: verify Vercel build command runs `yarn build:seo` (vite build alone skips prerender/sitemap); submit sitemap to Search Console (22-04)
