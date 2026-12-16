@@ -94,7 +94,7 @@ export default function HeroSection() {
 
           {/* Right BuMath-X preview card */}
           <div className="rounded-tile border-2 border-bm-ink bg-bm-white shadow-hard-l overflow-hidden">
-            <div className="bg-bm-orange bm-grid-paper border-b-2 border-bm-ink px-6 py-5 flex items-center gap-4 text-bm-ink">
+            <div className="bg-bm-orange border-b-2 border-bm-ink px-6 py-5 flex items-center gap-4 text-bm-ink">
               <Abu expression="welcome" size={88} className="shrink-0" />
               <div className="space-y-1 text-left">
                 <p className="font-display text-xl font-extrabold leading-snug text-bm-ink">
