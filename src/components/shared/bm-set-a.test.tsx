@@ -35,6 +35,9 @@ describe("BmSearchInput", () => {
     const input = screen.getByRole("searchbox");
     expect(input.className).toContain("h-14");
     expect(input.className).toContain("[&::-webkit-search-cancel-button]:hidden");
+    expect(input).toHaveClass("border", "focus-visible:border-primary", "focus-visible:ring-1", "focus-visible:ring-primary");
+    expect(input).not.toHaveClass("focus-visible:border-bm-muc");
+    expect(input).not.toHaveClass("focus-visible:ring-ring");
     rerender(<BmSearchInput value="x" onChange={() => {}} noResults />);
     expect(screen.getByRole("searchbox").className).toContain("min-h-11");
     expect(screen.getByText("Không tìm thấy trường")).toBeInTheDocument();
