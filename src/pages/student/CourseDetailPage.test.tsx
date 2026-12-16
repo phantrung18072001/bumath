@@ -47,6 +47,16 @@ vi.mock('@/components/student/StudentLayout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <div data-testid="layout">{children}</div>,
 }))
 
+vi.mock('@/components/landing/Header', () => ({
+  default: () => <div data-testid="header-mock" />,
+}))
+
+vi.mock('@/components/student/VideoPlayer', () => ({
+  default: ({ url, title }: { url: string; title?: string }) => (
+    <div data-testid="video-player-mock" data-url={url}>{title}</div>
+  ),
+}))
+
 vi.mock('@/components/student/LessonSidebar', () => ({
   default: () => <div data-testid="sidebar-mock" />,
 }))
@@ -150,6 +160,81 @@ describe('CourseDetailPage — Preview Mode', () => {
     await waitFor(() => {
       expect(screen.queryByText('Bạn chưa được đăng ký khóa học này.')).not.toBeInTheDocument()
     })
+  })
+
+  it('plays free-preview lesson for unauthenticated guests with registration CTA', async () => {
+    const { useAuth } = await import('@/contexts/AuthContext')
+    const { fetchCourseBySlug } = await import('@/lib/api/courses')
+    const { fetchChapters } = await import('@/lib/api/chapters')
+    const { fetchLessonsForStudent } = await import('@/lib/api/lessons')
+
+    vi.mocked(useAuth).mockReturnValue({
+      user: null,
+      session: null,
+      profile: null,
+      loading: false,
+      signOut: vi.fn(),
+    })
+    ;(fetchCourseBySlug as ReturnType<typeof vi.fn>).mockResolvedValue(mockCourse)
+    ;(fetchChapters as ReturnType<typeof vi.fn>).mockResolvedValue(mockChapters)
+    ;(fetchLessonsForStudent as ReturnType<typeof vi.fn>).mockResolvedValue([
+      {
+        id: 'l-trial',
+        title: 'Bài học thử miễn phí 1',
+        chapter_id: 'ch1',
+        order_index: 0,
+        video_url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        is_free_preview: true,
+        description: 'Nội dung học thử',
+        assignment_path: null,
+      },
+    ])
+
+    await renderCourseDetailPage()
+
+    await waitFor(() => {
+      const players = screen.getAllByTestId('video-player-mock')
+      expect(players.length).toBeGreaterThan(0)
+      expect(players[0]).toHaveAttribute('data-url', 'https://www.youtube.com/embed/dQw4w9WgXcQ')
+    })
+
+    expect(screen.getAllByRole('link', { name: /đăng ký miễn phí/i }).length).toBeGreaterThan(0)
+  })
+
+  it('shows lock card without video player for guests when lesson is not free preview', async () => {
+    const { useAuth } = await import('@/contexts/AuthContext')
+    const { fetchCourseBySlug } = await import('@/lib/api/courses')
+    const { fetchChapters } = await import('@/lib/api/chapters')
+    const { fetchLessonsForStudent } = await import('@/lib/api/lessons')
+
+    vi.mocked(useAuth).mockReturnValue({
+      user: null,
+      session: null,
+      profile: null,
+      loading: false,
+      signOut: vi.fn(),
+    })
+    ;(fetchCourseBySlug as ReturnType<typeof vi.fn>).mockResolvedValue(mockCourse)
+    ;(fetchChapters as ReturnType<typeof vi.fn>).mockResolvedValue(mockChapters)
+    ;(fetchLessonsForStudent as ReturnType<typeof vi.fn>).mockResolvedValue([
+      {
+        id: 'l-paid',
+        title: 'Bài trả phí',
+        chapter_id: 'ch1',
+        order_index: 0,
+        video_url: null,
+        is_free_preview: false,
+        description: null,
+        assignment_path: null,
+      },
+    ])
+
+    await renderCourseDetailPage()
+
+    await waitFor(() => {
+      expect(screen.getAllByText(/đăng ký tài khoản miễn phí hoặc đăng nhập/i).length).toBeGreaterThan(0)
+    })
+    expect(screen.queryByTestId('video-player-mock')).not.toBeInTheDocument()
   })
 
   // Phase 13: Sheet drawer mobile (STUDENT-UI-02)

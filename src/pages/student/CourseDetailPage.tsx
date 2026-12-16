@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   DndContext,
   closestCorners,
@@ -10,14 +10,16 @@ import {
 } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates, arrayMove } from '@dnd-kit/sortable'
 import { useParams, Link, useSearchParams, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Lock, LogIn, Menu, Loader2, Pencil, Trash2 } from 'lucide-react'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { ArrowLeft, Lock, LogIn, Menu, Loader2, PlayCircle, Sparkles, UserPlus } from 'lucide-react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '@/contexts/AuthContext'
 import StudentLayout from '@/components/student/StudentLayout'
 import Header from '@/components/landing/Header'
 import LessonSidebar from '@/components/student/LessonSidebar'
 import LessonContent from '@/components/student/LessonContent'
+import VideoPlayer from '@/components/student/VideoPlayer'
+import { BmVideoFrame } from '@/components/shared/BmVideoFrame'
+import { Abu } from '@/components/shared/Abu'
 import ChapterInlineForm from '@/components/admin/ChapterInlineForm'
 import LessonInlineForm from '@/components/admin/LessonInlineForm'
 import CourseFormDialog from '@/components/admin/CourseFormDialog'
@@ -82,6 +84,7 @@ export default function CourseDetailPage({ isAdmin = false }: { isAdmin?: boolea
   const { user, profile, loading: authLoading } = useAuth()
   const isAuthenticated = !authLoading && !!user
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null)
+  const [selectedPreviewLessonId, setSelectedPreviewLessonId] = useState<string | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [searchParams] = useSearchParams()
   const lessonIdFromQuery = searchParams.get('lesson')
@@ -134,10 +137,35 @@ export default function CourseDetailPage({ isAdmin = false }: { isAdmin?: boolea
     enabled: !!chapters && chapters.length > 0,
   })
 
-  const allLessons: Lesson[] = lessonsByChapter
-    ? Array.from(lessonsByChapter.values()).flat()
-    : []
-  const allLessonIds = allLessons.map(l => l.id)
+  const initializedPreviewKeyRef = useRef<string | null>(null)
+
+  const allLessons: Lesson[] = useMemo(
+    () => (lessonsByChapter ? Array.from(lessonsByChapter.values()).flat() : []),
+    [lessonsByChapter],
+  )
+  const allLessonIds = useMemo(() => allLessons.map((l) => l.id), [allLessons])
+  const freePreviewLessons = useMemo(
+    () => allLessons.filter((l) => Boolean(l.is_free_preview && l.video_url)),
+    [allLessons],
+  )
+
+  useEffect(() => {
+    if (isEnrolled || allLessons.length === 0) return
+    const key = `${courseId ?? ''}:${lessonIdFromQuery ?? ''}`
+    if (initializedPreviewKeyRef.current === key) return
+    initializedPreviewKeyRef.current = key
+
+    if (lessonIdFromQuery && allLessons.some((l) => l.id === lessonIdFromQuery)) {
+      setSelectedPreviewLessonId(lessonIdFromQuery)
+      return
+    }
+    if (freePreviewLessons.length > 0) {
+      setSelectedPreviewLessonId(freePreviewLessons[0].id)
+    }
+  }, [isEnrolled, courseId, allLessons, lessonIdFromQuery, freePreviewLessons])
+
+  const selectedPreviewLesson = allLessons.find((l) => l.id === selectedPreviewLessonId) ?? null
+  const isPlayingFreePreview = Boolean(selectedPreviewLesson?.is_free_preview && selectedPreviewLesson?.video_url)
 
   const { data: progressData } = useQuery({
     queryKey: ['lesson-progress', courseId],
@@ -450,6 +478,139 @@ export default function CourseDetailPage({ isAdmin = false }: { isAdmin?: boolea
         isAdmin: false,
       }
 
+  const previewPanel = isPlayingFreePreview && selectedPreviewLesson?.video_url ? (
+    <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-8 space-y-6">
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="orange">
+            <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            Bài học thử miễn phí
+          </Badge>
+          {course && (
+            <Badge variant="gray">{course.title}</Badge>
+          )}
+        </div>
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-bm-ink">
+          {selectedPreviewLesson.title}
+        </h1>
+      </div>
+
+      <BmVideoFrame state="playing">
+        <VideoPlayer url={selectedPreviewLesson.video_url} title={selectedPreviewLesson.title} />
+      </BmVideoFrame>
+
+      {selectedPreviewLesson.description && (
+        <Card variant="normal" className="bg-bm-white">
+          <CardContent className="p-5">
+            <p className="text-sm sm:text-base text-bm-ink leading-relaxed whitespace-pre-line">
+              {selectedPreviewLesson.description}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
+      <Card variant="emphasis" className="bg-bm-orange-light">
+        <CardContent className="p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4">
+          <Abu expression="welcome" size={76} className="shrink-0" />
+          <div className="flex-1 text-center sm:text-left space-y-1">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-bm-ink">
+              Thấy bài giảng dễ hiểu chứ?
+            </h2>
+            <p className="text-sm text-bm-ink-muted">
+              {isAuthenticated
+                ? "Đóng học phí đợt 1 (2.000.000đ) để mở nửa đầu toàn bộ bài giảng và dự thi thử ngay."
+                : "Tạo tài khoản miễn phí để theo dõi tiến độ, xem kho đề đặc sắc và mở khoá toàn bộ lộ trình vào lớp 10."}
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 shrink-0">
+            {isAuthenticated ? (
+              <Button asChild className="min-h-11 font-bold">
+                <Link to="/thanh-toan">Xem thông tin học phí</Link>
+              </Button>
+            ) : (
+              <>
+                <Button asChild className="min-h-11 font-bold gap-1.5">
+                  <Link to="/dang-ky">
+                    <UserPlus className="h-4 w-4" aria-hidden="true" />
+                    Đăng ký miễn phí
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="min-h-11 gap-1.5">
+                  <Link to="/dang-nhap">
+                    <LogIn className="h-4 w-4" aria-hidden="true" />
+                    Đăng nhập
+                  </Link>
+                </Button>
+              </>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  ) : (
+    <div className="flex-1 flex items-start justify-center px-6 sm:px-8 pt-10 pb-8">
+      <Card variant="emphasis" className="w-full max-w-md bg-bm-white p-0">
+        <CardContent className="pt-8 pb-8 flex flex-col items-center text-center gap-4">
+          <div className="w-16 h-16 rounded-full bg-bm-orange-light border-2 border-bm-ink flex items-center justify-center">
+            <Lock className="h-7 w-7 text-bm-ink" aria-hidden="true" />
+          </div>
+          <div className="space-y-2">
+            <h2 className="font-display text-xl font-bold leading-snug text-bm-ink">{course?.title}</h2>
+            {course && (
+              <Badge className={GRADE_BADGE[course.target_grade].className}>
+                {GRADE_BADGE[course.target_grade].label}
+              </Badge>
+            )}
+          </div>
+          <Separator />
+          {isAuthenticated ? (
+            <div className="text-sm text-bm-ink-muted leading-relaxed space-y-1">
+              <p className="font-semibold text-bm-ink">Bạn chưa được đăng ký khóa học này.</p>
+              <p>Vui lòng liên hệ giảng viên để được đăng ký khóa học này.</p>
+            </div>
+          ) : (
+            <p className="text-sm text-bm-ink-muted leading-relaxed">
+              Đăng ký tài khoản miễn phí hoặc đăng nhập để mở khoá toàn bộ bài giảng và theo dõi tiến độ của bạn.
+            </p>
+          )}
+          <div className="w-full space-y-2">
+            {freePreviewLessons.length > 0 && (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full min-h-11 gap-1.5"
+                onClick={() => setSelectedPreviewLessonId(freePreviewLessons[0].id)}
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                Xem bài học thử miễn phí
+              </Button>
+            )}
+            {isAuthenticated ? (
+              <Button asChild className="w-full min-h-11 font-bold">
+                <Link to="/thanh-toan">Xem thông tin học phí</Link>
+              </Button>
+            ) : (
+              <>
+                <Button asChild className="w-full min-h-11 gap-1.5 font-bold">
+                  <Link to="/dang-ky">
+                    <UserPlus className="h-4 w-4" aria-hidden="true" />
+                    Đăng ký miễn phí
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="w-full min-h-11 gap-1.5">
+                  <Link to="/dang-nhap">
+                    <LogIn className="h-4 w-4" aria-hidden="true" />
+                    Đăng nhập để học
+                  </Link>
+                </Button>
+              </>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  )
+
   const pageContent = (
     <>
       {hasError && (
@@ -629,103 +790,52 @@ export default function CourseDetailPage({ isAdmin = false }: { isAdmin?: boolea
           </>
         ) : (
           <>
-            <div className="hidden lg:flex h-[calc(100vh-80px)] border-t border-border">
-              <div className="w-[340px] shrink-0 bg-white border-r border-slate-200">
+            <div className="hidden lg:flex h-[calc(100vh-80px)] border-t border-bm-line bg-bm-surface">
+              <div className="w-[340px] shrink-0 bg-bm-white border-r border-bm-line">
                 <LessonSidebar
                   chapters={chapters}
                   lessonsByChapter={lessonsByChapter}
                   completedLessonIds={new Set()}
-                  activeLessonId={null}
-                  onSelectLesson={() => {}}
+                  activeLessonId={selectedPreviewLessonId}
+                  onSelectLesson={(lesson) => setSelectedPreviewLessonId(lesson.id)}
                   progress={0}
+                  previewMode
                 />
               </div>
-              <div className="flex-1 overflow-y-auto bg-transparent flex flex-col">
-                <div className="flex-1 flex items-start justify-center px-8 pt-12 pb-8">
-                  <Card className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-0 shadow-none">
-                    <CardContent className="pt-8 pb-8 flex flex-col items-center text-center gap-4">
-                      <div className="w-16 h-16 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
-                        <Lock className="h-7 w-7 text-slate-600" aria-hidden="true" />
-                      </div>
-                      <div className="space-y-2">
-                        <h2 className="text-xl font-bold leading-snug text-foreground">{course?.title}</h2>
-                        {course && (
-                          <Badge className={GRADE_BADGE[course.target_grade].className}>
-                            {GRADE_BADGE[course.target_grade].label}
-                          </Badge>
-                        )}
-                      </div>
-                      <Separator />
-                      {isAuthenticated ? (
-                        <div className="text-sm text-muted-foreground leading-relaxed space-y-1">
-                          <p className="font-medium text-foreground">Bạn chưa được đăng ký khóa học này.</p>
-                          <p>Vui lòng liên hệ giảng viên để được đăng ký khóa học này.</p>
-                        </div>
-                      ) : (
-                        <p className="text-sm text-muted-foreground leading-relaxed">Đăng nhập để học và theo dõi tiến độ của bạn.</p>
-                      )}
-                      {!isAuthenticated && (
-                        <Link to="/dang-nhap" className="w-full">
-                          <Button className="bm-btn-cta w-full gap-1.5 min-h-[48px] cursor-pointer">
-                            <LogIn className="h-4 w-4" />
-                            Đăng nhập để học
-                          </Button>
-                        </Link>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
+              <div className="flex-1 overflow-y-auto bg-bm-surface flex flex-col">
+                {previewPanel}
               </div>
             </div>
 
-            <div className="block lg:hidden border-t border-border">
-              <Tabs defaultValue="outline">
-                <TabsList className="w-full h-12 rounded-none border-b bg-transparent p-0 gap-0">
+            <div className="block lg:hidden border-t border-bm-line bg-bm-surface">
+              <Tabs defaultValue={isPlayingFreePreview ? 'content' : 'outline'}>
+                <TabsList className="w-full h-12 rounded-none border-b border-bm-line bg-bm-white p-0 gap-0">
                   <TabsTrigger
                     value="content"
-                    className="flex-1 h-full rounded-none border-b-2 border-transparent data-[state=active]:border-slate-900 data-[state=active]:bg-transparent data-[state=active]:shadow-none text-muted-foreground data-[state=active]:text-foreground font-bold cursor-pointer"
+                    className="flex-1 h-full rounded-none border-b-2 border-transparent data-[state=active]:border-bm-ink data-[state=active]:bg-transparent data-[state=active]:shadow-none text-bm-ink-muted data-[state=active]:text-bm-ink font-bold cursor-pointer"
                   >
                     Nội dung
                   </TabsTrigger>
                   <TabsTrigger
                     value="outline"
-                    className="flex-1 h-full rounded-none border-b-2 border-transparent data-[state=active]:border-slate-900 data-[state=active]:bg-transparent data-[state=active]:shadow-none text-muted-foreground data-[state=active]:text-foreground font-bold cursor-pointer"
+                    className="flex-1 h-full rounded-none border-b-2 border-transparent data-[state=active]:border-bm-ink data-[state=active]:bg-transparent data-[state=active]:shadow-none text-bm-ink-muted data-[state=active]:text-bm-ink font-bold cursor-pointer"
                   >
                     Mục lục
                   </TabsTrigger>
                 </TabsList>
-                <TabsContent value="content" className="mt-0 bg-transparent">
-                  <div className="flex flex-col items-center text-center px-6 pt-12 pb-8 gap-4">
-                    <div className="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
-                      <Lock className="h-6 w-6 text-slate-600" aria-hidden="true" />
-                    </div>
-                    {isAuthenticated ? (
-                      <div className="text-sm text-muted-foreground leading-relaxed max-w-xs space-y-1">
-                        <p className="font-medium text-foreground">Bạn chưa được đăng ký khóa học này.</p>
-                        <p>Vui lòng liên hệ giảng viên để được đăng ký khóa học này.</p>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">Đăng nhập để học và theo dõi tiến độ của bạn.</p>
-                    )}
-                    {!isAuthenticated && (
-                      <Link to="/dang-nhap">
-                        <Button className="bm-btn-cta gap-1.5 min-h-[48px] cursor-pointer">
-                          <LogIn className="h-4 w-4" />
-                          Đăng nhập để học
-                        </Button>
-                      </Link>
-                    )}
-                  </div>
+                <TabsContent value="content" className="mt-0 bg-bm-surface">
+                  {previewPanel}
                 </TabsContent>
-                <TabsContent value="outline" className="mt-0">
+                <TabsContent value="outline" className="mt-0 bg-bm-white">
                   <LessonSidebar
                     chapters={chapters}
                     lessonsByChapter={lessonsByChapter}
                     completedLessonIds={new Set()}
-                    activeLessonId={null}
-                    onSelectLesson={() => {}}
+                    activeLessonId={selectedPreviewLessonId}
+                    onSelectLesson={(lesson) => setSelectedPreviewLessonId(lesson.id)}
                     progress={0}
                     scrollable={false}
+                    previewMode
                   />
                 </TabsContent>
               </Tabs>

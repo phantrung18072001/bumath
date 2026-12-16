@@ -3,7 +3,8 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 import { Progress } from '@/components/ui/progress'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
-import { Check, ChevronRight, Circle, GripVertical, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Check, ChevronRight, Circle, GripVertical, Lock, Pencil, PlayCircle, Plus, Trash2 } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { useDroppable } from '@dnd-kit/core'
 import {
   SortableContext,
@@ -23,6 +24,7 @@ export interface LessonSidebarProps {
   progress: number
   scrollable?: boolean
   isAdmin?: boolean
+  previewMode?: boolean
   onReorderChapters?: (reordered: Chapter[]) => void
   onReorderLessons?: (chapterId: string, reordered: Lesson[]) => void
   onAddChapter?: () => void
@@ -159,6 +161,11 @@ function AdminSortableChapterItem({
                         <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
                       )}
                       <span className="truncate">{lesson.title}</span>
+                      {lesson.is_free_preview && (
+                        <Badge variant="orange" className="ml-auto shrink-0 text-[11px] px-2 py-0">
+                          Học thử
+                        </Badge>
+                      )}
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="right" className="max-w-[220px]">{lesson.title}</TooltipContent>
@@ -240,6 +247,7 @@ export default function LessonSidebar({
   progress,
   scrollable = true,
   isAdmin = false,
+  previewMode = false,
   onReorderChapters,
   onReorderLessons,
   onAddChapter,
@@ -287,33 +295,56 @@ export default function LessonSidebar({
                 </AccordionTrigger>
               </TooltipTrigger>
               <AccordionContent className="pb-0">
-                {(lessonsByChapter.get(chapter.id) ?? []).map((lesson) => (
-                  <Tooltip key={lesson.id}>
-                    <TooltipTrigger asChild>
-                      <button
-                        type="button"
-                        onClick={() => onSelectLesson(lesson)}
-                        className={cn(
-                          'flex items-center gap-2 w-full px-4 py-3 min-h-[48px] text-left text-sm hover:bg-sidebar-accent transition-colors cursor-pointer',
-                          activeLessonId === lesson.id && 'bg-sidebar-accent border-l-2 border-primary',
-                        )}
-                        aria-current={activeLessonId === lesson.id ? 'true' : undefined}
-                      >
-                        {completedLessonIds.has(lesson.id) ? (
-                          <Check className="h-4 w-4 text-green-600 shrink-0" />
-                        ) : activeLessonId === lesson.id ? (
-                          <ChevronRight className="h-4 w-4 text-primary shrink-0" />
-                        ) : (
-                          <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
-                        )}
-                        <span className="truncate">{lesson.title}</span>
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent side="right" className="max-w-[220px]">
-                      {lesson.title}
-                    </TooltipContent>
-                  </Tooltip>
-                ))}
+                {(lessonsByChapter.get(chapter.id) ?? []).map((lesson) => {
+                  const isTrialLesson = Boolean(lesson.is_free_preview)
+                  const isLockedPreview = previewMode && !isTrialLesson
+                  return (
+                    <Tooltip key={lesson.id}>
+                      <TooltipTrigger asChild>
+                        <button
+                          type="button"
+                          disabled={isLockedPreview}
+                          onClick={() => {
+                            if (!isLockedPreview) onSelectLesson(lesson)
+                          }}
+                          className={cn(
+                            'flex items-center gap-2 w-full px-4 py-3 min-h-[48px] text-left text-sm transition-colors',
+                            isLockedPreview
+                              ? 'opacity-60 cursor-not-allowed hover:bg-transparent'
+                              : 'hover:bg-sidebar-accent cursor-pointer',
+                            activeLessonId === lesson.id && !isLockedPreview && 'bg-sidebar-accent border-l-2 border-primary',
+                          )}
+                          aria-current={activeLessonId === lesson.id ? 'true' : undefined}
+                        >
+                          {previewMode ? (
+                            isTrialLesson ? (
+                              <PlayCircle className="h-4 w-4 text-bm-orange-dark shrink-0" aria-hidden="true" />
+                            ) : (
+                              <Lock className="h-4 w-4 text-bm-ink-muted shrink-0" aria-hidden="true" />
+                            )
+                          ) : completedLessonIds.has(lesson.id) ? (
+                            <Check className="h-4 w-4 text-green-600 shrink-0" />
+                          ) : activeLessonId === lesson.id ? (
+                            <ChevronRight className="h-4 w-4 text-primary shrink-0" />
+                          ) : (
+                            <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
+                          )}
+                          <span className="truncate flex-1">{lesson.title}</span>
+                          {previewMode && isTrialLesson && (
+                            <Badge variant="orange" className="shrink-0 text-[11px] px-2 py-0">
+                              Học thử
+                            </Badge>
+                          )}
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent side="right" className="max-w-[220px]">
+                        {isLockedPreview
+                          ? `${lesson.title} — Cần tài khoản đã đóng học phí`
+                          : lesson.title}
+                      </TooltipContent>
+                    </Tooltip>
+                  )
+                })}
               </AccordionContent>
             </AccordionItem>
             <TooltipContent side="right" className="max-w-[220px]">

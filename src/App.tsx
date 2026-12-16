@@ -39,6 +39,8 @@ const ProfilePage = lazy(() => import("./pages/student/ProfilePage"));
 const MockExamsPage = lazy(() => import("./pages/student/MockExamsPage"));
 const MockExamAttemptPage = lazy(() => import("./pages/student/MockExamAttemptPage"));
 const GioiThieu = lazy(() => import("./pages/GioiThieu"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const ThanhToan = lazy(() => import("./pages/ThanhToan"));
 const HuongDan = lazy(() => import("./pages/HuongDan"));
 const TaiLieuPage = lazy(() => import("./pages/TaiLieuPage"));
@@ -76,6 +78,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/dang-nhap" element={<Login />} />
             <Route path="/dang-ky" element={<Register />} />
+            <Route path="/quen-mat-khau" element={<ForgotPassword />} />
+            <Route path="/dat-lai-mat-khau" element={<ResetPassword />} />
             <Route path="/gioi-thieu" element={<GioiThieu />} />
             <Route path="/thanh-toan" element={<ThanhToan />} />
             <Route path="/huong-dan" element={<HuongDan />} />

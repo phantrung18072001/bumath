@@ -17,6 +17,7 @@ import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { cn } from '@/lib/utils'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import {
   Lesson,
   LessonInsert,
@@ -40,6 +41,7 @@ const lessonSchema = z.object({
     .optional()
     .refine((val) => !val || !!extractYouTubeID(val), 'Đường dẫn YouTube không hợp lệ.'),
   description: z.string().optional(),
+  is_free_preview: z.boolean().default(false),
 })
 
 type LessonFormValues = z.infer<typeof lessonSchema>
@@ -83,7 +85,7 @@ export default function LessonInlineForm({
 
   const form = useForm<LessonFormValues>({
     resolver: zodResolver(lessonSchema),
-    defaultValues: { title: '', youtube_url: '', description: '' },
+    defaultValues: { title: '', youtube_url: '', description: '', is_free_preview: false },
   })
 
   const youtubeUrl = form.watch('youtube_url') ?? ''
@@ -95,10 +97,11 @@ export default function LessonInlineForm({
         title: lesson.title,
         youtube_url: lesson.video_url ?? '',
         description: lesson.description ?? '',
+        is_free_preview: Boolean(lesson.is_free_preview),
       })
       setKeptPaths(parseAssignmentPaths(lesson.assignment_path))
     } else {
-      form.reset({ title: '', youtube_url: '', description: '' })
+      form.reset({ title: '', youtube_url: '', description: '', is_free_preview: false })
       setKeptPaths([])
     }
     setSelectedFiles([])
@@ -160,6 +163,7 @@ export default function LessonInlineForm({
           video_url: videoUrl,
           description: values.description ?? null,
           assignment_path: assignmentPath,
+          is_free_preview: values.is_free_preview,
         })
       }
 
@@ -175,6 +179,7 @@ export default function LessonInlineForm({
         video_url: videoUrl,
         description: values.description ?? null,
         assignment_path: finalPaths.length > 0 ? JSON.stringify(finalPaths) : null,
+        is_free_preview: values.is_free_preview,
       }
       return insertLesson(insertPayload)
     },
@@ -327,6 +332,31 @@ export default function LessonInlineForm({
                 />
               </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {/* Free preview toggle */}
+        <FormField
+          control={form.control}
+          name="is_free_preview"
+          render={({ field }) => (
+            <FormItem className="flex items-center justify-between gap-4 rounded-2xl border border-bm-line bg-bm-surface px-4 py-3">
+              <div className="space-y-0.5">
+                <label htmlFor="lesson-free-preview" className="text-sm font-semibold text-bm-ink block cursor-pointer">
+                  Cho học thử miễn phí
+                </label>
+                <p className="text-xs text-bm-ink-muted">
+                  Khách chưa đăng nhập có thể xem video bài này ngay trong trang khoá học.
+                </p>
+              </div>
+              <FormControl>
+                <Switch
+                  id="lesson-free-preview"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
             </FormItem>
           )}
         />

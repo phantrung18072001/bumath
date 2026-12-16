@@ -33,7 +33,7 @@ Recent history uses Conventional Commit-style messages such as `feat(chat): impl
 
 ## Security & Configuration Tips
 
-Copy `.env.example` to a local env file and provide `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_APPS_SCRIPT_ENDPOINT` as needed. Do not commit real secrets or local credentials.
+Copy `.env.example` to a local env file and provide `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as needed. Do not commit real secrets or local credentials.
 
 ## Deployment & Compression Context
 
@@ -49,7 +49,7 @@ If the user later moves away from Vercel to self-hosting, remind them to revisit
 
 ## Spec Loading & Harness Rules
 
-- **Never guess — ask first (CRITICAL):** Whenever any requirement is unclear, information is missing (URLs, copy, data, env/config, edge cases), or a system/UI/logic design decision needs locking down, STOP and ask the user to clarify/confirm before planning or writing code. Never invent placeholders, silent defaults, or assumptions.
+- **Never guess — ask first (CRITICAL):** Whenever any requirement is unclear, information is missing (URLs, copy, data, env/config, edge cases), or a system/UI/logic design decision needs locking down, STOP and ask the user to clarify/confirm before planning or writing code. Never invent placeholders, silent defaults, or assumptions. Ask **one topic/decision at a time**, written clearly with full codebase context and concrete options; wait for the user to confirm before moving to the next item (never batch multiple questions in one turn).
 - **Mandatory GSD phase workflow:** For any roadmap phase ("triển khai phase X", "start phase X"), MUST follow the GSD skills in order — `gsd-discuss-phase` → `gsd-plan-phase` → `gsd-execute-phase` (atomic plan commits + `XX-NN-PLAN.md` / `XX-NN-SUMMARY.md`) → `gsd-verify-work` (`XX-VERIFICATION.md` + `XX-UAT.md`). Never freehand-implement a phase in one pass, and never mark a phase `Complete` in `STATE.md`/`ROADMAP.md`/`REQUIREMENTS.md` before human UAT passes.
 - **Progressive spec loading:** Start at `docs/specs/v2/INDEX.md` and read only the 1–2 files mapped to the active phase. Do not read `docs/specs/archive/` or `docs/archive/` unless explicitly requested.
 - **Fast local testing:** Use `yarn test:fast src/path/to/file.test.ts` (`--reporter=dot`) while iterating; run `yarn ci:local` once when closing a phase or before pushing.
