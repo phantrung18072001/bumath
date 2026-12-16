@@ -12,7 +12,7 @@ interface ProtectedRouteProps {
 
 function redirectFor(role: Role | undefined): string {
   // D-06: role-aware fallback when allowedRoles excludes the user
-  if (role === 'teacher') return '/quan-tri/bai-nop'
+  if (role === 'teacher') return '/quan-tri/de-thi'
   if (role === 'student') return '/khoa-hoc'
   return '/'
 }

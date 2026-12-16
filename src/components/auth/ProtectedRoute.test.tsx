@@ -188,7 +188,7 @@ describe('allowedRoles prop', () => {
     expect(screen.getByTestId('redirect-target').textContent).toBe('/khoa-hoc')
   })
 
-  it('redirects teacher to /admin/submissions when allowedRoles=[admin]', () => {
+  it('redirects teacher to /quan-tri/de-thi when allowedRoles=[admin]', () => {
     vi.mocked(useAuth).mockReturnValue({
       user: { id: 'user-123' } as never,
       session: {} as never,
@@ -198,7 +198,7 @@ describe('allowedRoles prop', () => {
     })
     renderProtectedCheckRedirect({ allowedRoles: ['admin'] })
     expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument()
-    expect(screen.getByTestId('redirect-target').textContent).toBe('/quan-tri/bai-nop')
+    expect(screen.getByTestId('redirect-target').textContent).toBe('/quan-tri/de-thi')
   })
 
   it('redirects student to /courses when allowedRoles=[admin]', () => {
