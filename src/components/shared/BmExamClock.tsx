@@ -11,9 +11,9 @@ export type BmExamClockProps = {
 type Phase = "normal" | "last5" | "upload";
 
 const PHASE_CLASS: Record<Phase, string> = {
-  normal: "bg-bm-trang text-bm-muc",
-  last5: "bg-bm-do-nhat text-bm-do-dam",
-  upload: "bg-bm-vang-nhat text-bm-vang-dam",
+  normal: "bg-bm-white text-bm-ink",
+  last5: "bg-bm-red-light text-bm-red-dark",
+  upload: "bg-bm-yellow-light text-bm-yellow-dark",
 };
 const PHASE_LABEL: Record<Phase, string> = { normal: "", last5: "5 phút cuối", upload: "Tải bài lên" };
 const ANNOUNCE: Record<Phase, string> = { normal: "", last5: "Còn 5 phút", upload: "Còn 10 phút để tải bài lên" };
@@ -34,7 +34,7 @@ export function BmExamClock({ remainingSeconds, uploadWindow = false, className 
   }, [phase]);
   const Icon = phase === "upload" ? Upload : phase === "last5" ? TriangleAlert : Clock;
   return (
-    <div className={cn("relative inline-flex items-center gap-2 rounded-lg border-2 border-bm-muc px-3 py-2 font-semibold", PHASE_CLASS[phase], className)} data-phase={phase}>
+    <div className={cn("relative inline-flex items-center gap-2 rounded-lg border-2 border-bm-ink px-3 py-2 font-semibold", PHASE_CLASS[phase], className)} data-phase={phase}>
       <Icon className="h-5 w-5" aria-hidden="true" />
       <span className="bm-tabular text-xl">{formatClock(remainingSeconds)}</span>
       {PHASE_LABEL[phase] && <span className="text-sm">{PHASE_LABEL[phase]}</span>}

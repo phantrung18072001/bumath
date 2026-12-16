@@ -78,12 +78,12 @@ describe("StudentLayout", () => {
     expect(main).toHaveClass("flex-1", "min-h-0", "overflow-y-auto");
   });
 
-  it("renders Toán Abu logo link pointing to /trang-chu", async () => {
+  it("renders BuMath-X logo link pointing to /trang-chu", async () => {
     await renderStudentLayout();
-    const logoLink = screen.getByRole("link", { name: "Trang chủ Toán Abu" });
+    const logoLink = screen.getByRole("link", { name: "Trang chủ BuMath-X" });
     expect(logoLink).toBeInTheDocument();
     expect(logoLink).toHaveAttribute("href", "/trang-chu");
-    expect(screen.getByText("Toán Abu")).toBeInTheDocument();
+    expect(screen.getByText("BuMath-X")).toBeInTheDocument();
   });
 
   it("renders featured exam bank pill with optional new exam count badge", async () => {

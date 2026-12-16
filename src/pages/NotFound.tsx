@@ -16,14 +16,14 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bm-nen px-4 py-10">
-      <div className="max-w-md w-full rounded-tile border-2 border-bm-muc bg-bm-trang shadow-hard-l p-8 text-center flex flex-col items-center gap-4">
+    <div className="min-h-screen flex items-center justify-center bg-bm-surface px-4 py-10">
+      <div className="max-w-md w-full rounded-tile border-2 border-bm-ink bg-bm-white shadow-hard-l p-8 text-center flex flex-col items-center gap-4">
         <Abu expression="encourage" size={138} title="Mèo Abu động viên" />
-        <p className="font-display text-5xl font-extrabold text-bm-cam-dam bm-tabular">404</p>
-        <h1 className="font-display text-[26px] font-extrabold text-bm-muc">
+        <p className="font-display text-5xl font-extrabold text-bm-orange-dark bm-tabular">404</p>
+        <h1 className="font-display text-[26px] font-extrabold text-bm-ink">
           Trang không tìm thấy
         </h1>
-        <p className="text-sm text-bm-muc-nhat bm-prose">
+        <p className="text-sm text-bm-ink-muted bm-prose">
           Đường dẫn bạn vừa mở không tồn tại hoặc đã được chuyển đi.
         </p>
         <Button asChild className="mt-1">

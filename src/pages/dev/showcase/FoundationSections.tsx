@@ -31,12 +31,12 @@ export function FoundationSections() {
             const light = contrastRatio(hex, "#FFFFFF");
             const ratio = Math.max(dark, light);
             return (
-              <div key={name} data-swatch={name} className="overflow-hidden rounded-lg border border-bm-vien bg-bm-trang">
+              <div key={name} data-swatch={name} className="overflow-hidden rounded-lg border border-bm-line bg-bm-white">
                 <div className="h-14" style={{ backgroundColor: hex }} />
                 <div className="p-2 text-[13px]">
                   <div className="font-semibold">{name}</div>
                   <div className="bm-tabular">{hex}</div>
-                  <div className="bm-tabular text-bm-muc-nhat">{fmt(ratio)}</div>
+                  <div className="bm-tabular text-bm-ink-muted">{fmt(ratio)}</div>
                 </div>
               </div>
             );
@@ -46,7 +46,7 @@ export function FoundationSections() {
           <caption className="sr-only">Cặp màu cho phép và độ tương phản</caption>
           <tbody>
             {CONTRAST_PAIRS.map(([label, fg, bg]) => (
-              <tr key={label} className="border-b border-bm-vien">
+              <tr key={label} className="border-b border-bm-line">
                 <td className="py-1">{label}</td>
                 <td className="py-1 bm-tabular">{fmt(contrastRatio(fg, bg))}</td>
               </tr>
@@ -58,8 +58,8 @@ export function FoundationSections() {
       <div className="space-y-4">
         <h2 className="font-display text-[22px] font-bold">Chữ</h2>
         {TYPE_ROWS.map(([label, cls, sample]) => (
-          <div key={label} className="flex flex-col gap-1 border-b border-bm-vien pb-2 tab:flex-row tab:items-baseline tab:gap-4">
-            <span className="w-32 shrink-0 text-[13px] text-bm-muc-nhat">{label}</span>
+          <div key={label} className="flex flex-col gap-1 border-b border-bm-line pb-2 tab:flex-row tab:items-baseline tab:gap-4">
+            <span className="w-32 shrink-0 text-[13px] text-bm-ink-muted">{label}</span>
             <span className={cls}>{sample}</span>
           </div>
         ))}
@@ -74,7 +74,7 @@ export function FoundationSections() {
             ["rounded-lg", "12"],
             ["rounded-full", "9999"],
           ].map(([cls, px]) => (
-            <div key={cls} className={`flex h-20 w-28 items-center justify-center border-2 border-bm-muc bg-bm-trang text-sm ${cls}`}>
+            <div key={cls} className={`flex h-20 w-28 items-center justify-center border-2 border-bm-ink bg-bm-white text-sm ${cls}`}>
               {px}
             </div>
           ))}
@@ -85,16 +85,16 @@ export function FoundationSections() {
             ["shadow-hard-m", "M"],
             ["shadow-hard-l", "L"],
           ].map(([cls, l]) => (
-            <div key={cls} className={`mb-2 mr-2 flex h-20 w-28 items-center justify-center border-2 border-bm-muc bg-bm-trang ${cls}`}>
+            <div key={cls} className={`mb-2 mr-2 flex h-20 w-28 items-center justify-center border-2 border-bm-ink bg-bm-white ${cls}`}>
               Bóng {l}
             </div>
           ))}
         </div>
-        <div className="bm-grid-paper h-[160px] rounded-card border-2 border-bm-muc bg-bm-cam" aria-label="Mẫu giấy ô li" />
+        <div className="bm-grid-paper h-[160px] rounded-card border-2 border-bm-ink bg-bm-orange" aria-label="Mẫu giấy ô li" />
         <div className="flex gap-block">
-          <div className="h-8 w-8 bg-bm-cam" />
-          <div className="h-8 w-8 bg-bm-cam" />
-          <span className="text-sm text-bm-muc-nhat">gap-block = 22px</span>
+          <div className="h-8 w-8 bg-bm-orange" />
+          <div className="h-8 w-8 bg-bm-orange" />
+          <span className="text-sm text-bm-ink-muted">gap-block = 22px</span>
         </div>
       </div>
 
@@ -103,14 +103,14 @@ export function FoundationSections() {
         <div data-abu-grid className="space-y-3">
           {EXPR.map((e) => (
             <div key={e} className="flex flex-wrap items-end gap-6">
-              <span className="w-24 text-[13px] text-bm-muc-nhat">{e}</span>
+              <span className="w-24 text-[13px] text-bm-ink-muted">{e}</span>
               <Abu expression={e} size={44} headOnly />
               <Abu expression={e} size={104} />
               <Abu expression={e} size={138} />
             </div>
           ))}
         </div>
-        <div className="inline-block bg-bm-cam p-4">
+        <div className="inline-block bg-bm-orange p-4">
           <Abu expression="celebrate" size={104} sticker />
         </div>
       </div>

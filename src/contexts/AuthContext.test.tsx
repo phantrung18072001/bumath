@@ -80,7 +80,7 @@ describe('AuthProvider', () => {
       </AuthProvider>
     )
 
-    expect(screen.getByRole('img', { name: 'Toán Abu' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'BuMath-X' })).toBeInTheDocument()
 
     await act(async () => {
       getCallback()('INITIAL_SESSION', null)
@@ -97,7 +97,7 @@ describe('AuthProvider', () => {
         <TestConsumer />
       </AuthProvider>
     )
-    expect(screen.getByRole('img', { name: 'Toán Abu' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'BuMath-X' })).toBeInTheDocument()
 
     await act(async () => {
       getCallback()('INITIAL_SESSION', null)
@@ -217,7 +217,7 @@ describe('AuthProvider', () => {
       </AuthProvider>
     )
 
-    expect(screen.getByRole('img', { name: 'Toán Abu' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'BuMath-X' })).toBeInTheDocument()
 
     await act(async () => {
       getCallback()('INITIAL_SESSION', mockSession)

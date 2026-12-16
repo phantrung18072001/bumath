@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 const cardVariants = cva("bg-card text-card-foreground", {
   variants: {
     variant: {
-      normal: "rounded-card border border-bm-vien shadow-none",
-      emphasis: "rounded-card border-2 border-bm-muc shadow-hard-m",
+      normal: "rounded-card border border-bm-line shadow-none",
+      emphasis: "rounded-card border-2 border-bm-ink shadow-hard-m",
     },
   },
   defaultVariants: { variant: "normal" },
@@ -43,7 +43,7 @@ CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn("text-sm text-bm-muc-nhat", className)} {...props} />
+    <p ref={ref} className={cn("text-sm text-bm-ink-muted", className)} {...props} />
   ),
 );
 CardDescription.displayName = "CardDescription";

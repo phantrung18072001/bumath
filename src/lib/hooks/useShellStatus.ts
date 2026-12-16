@@ -57,3 +57,4 @@ export function useShellStatus(options?: { enabled?: boolean; newExamCountOverri
     newExamCount: options?.newExamCountOverride ?? 0,
   };
 }
+

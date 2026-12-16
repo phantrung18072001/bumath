@@ -20,7 +20,7 @@ export function BmVideoFrame({ state, children, onPlay, onRetry, className }: Bm
   return (
     <div className={className}>
       <AspectRatio ratio={16 / 9}>
-        <div className="relative h-full w-full overflow-hidden rounded-card border-2 border-bm-muc bg-bm-xanh-bang bm-on-dark font-hand text-bm-phan">
+        <div className="relative h-full w-full overflow-hidden rounded-card border-2 border-bm-ink bg-bm-chalkboard bm-on-dark font-hand text-bm-chalk">
           {(state === "playing" || state === "paused") && <div className="h-full w-full">{children}</div>}
           {state !== "playing" && state !== "paused" && (
             <div className={cn("absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center")}>
@@ -29,7 +29,7 @@ export function BmVideoFrame({ state, children, onPlay, onRetry, className }: Bm
                   type="button"
                   aria-label="Phát video"
                   onClick={onPlay}
-                  className="inline-flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border-2 border-bm-phan transition-colors hover:bg-bm-phan/10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                  className="inline-flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border-2 border-bm-chalk transition-colors hover:bg-bm-chalk/10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
                 >
                   <Play className="h-7 w-7" aria-hidden />
                 </button>

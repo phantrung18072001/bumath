@@ -49,10 +49,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-bm-nen text-bm-muc">
+      <div className="h-screen flex flex-col items-center justify-center gap-3 bg-bm-surface text-bm-ink">
         <Abu expression="welcome" size={72} headOnly title={BRAND_CONFIG.name} />
-        <p className="font-display text-xl font-extrabold text-bm-muc">{BRAND_CONFIG.name}</p>
-        <Loader2 className="h-5 w-5 animate-spin text-bm-cam-dam" aria-hidden="true" />
+        <p className="font-display text-xl font-extrabold text-bm-ink">{BRAND_CONFIG.name}</p>
+        <Loader2 className="h-5 w-5 animate-spin text-bm-orange-dark" aria-hidden="true" />
       </div>
     )
   }

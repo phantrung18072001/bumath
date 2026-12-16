@@ -36,7 +36,7 @@ describe("BmSearchInput", () => {
     expect(input.className).toContain("h-14");
     expect(input.className).toContain("[&::-webkit-search-cancel-button]:hidden");
     expect(input).toHaveClass("border", "focus-visible:border-primary", "focus-visible:ring-1", "focus-visible:ring-primary");
-    expect(input).not.toHaveClass("focus-visible:border-bm-muc");
+    expect(input).not.toHaveClass("focus-visible:border-bm-ink");
     expect(input).not.toHaveClass("focus-visible:ring-ring");
     rerender(<BmSearchInput value="x" onChange={() => {}} noResults />);
     expect(screen.getByRole("searchbox").className).toContain("min-h-11");
@@ -46,15 +46,15 @@ describe("BmSearchInput", () => {
 
 describe("BmTile", () => {
   it("renders anchor with variant classes", () => {
-    render(<BmTile variant="cam" href="/x" title="Khoá học của tôi" />);
+    render(<BmTile variant="orange" href="/x" title="Khoá học của tôi" />);
     const a = screen.getByRole("link");
-    for (const c of ["border-2", "border-bm-muc", "shadow-hard-l", "rounded-tile", "bm-press", "bg-bm-cam", "bm-grid-paper", "min-h-11"]) expect(a.className).toContain(c);
+    for (const c of ["border-2", "border-bm-ink", "shadow-hard-l", "rounded-tile", "bm-press", "bg-bm-orange", "bm-grid-paper", "min-h-11"]) expect(a.className).toContain(c);
   });
-  it("trang + button", () => {
+  it("white + button", () => {
     render(<BmTile title="T" />);
     const b = screen.getByRole("button");
     expect(b).toHaveAttribute("type", "button");
-    expect(b.className).toContain("bg-bm-trang");
+    expect(b.className).toContain("bg-bm-white");
   });
 });
 
@@ -70,7 +70,7 @@ describe("BmLessonRow", () => {
     expect(screen.getByText("Video dài")).toBeInTheDocument();
     const row = screen.getByRole("button");
     expect(row.className).toContain("min-h-11");
-    if (state === "watching") expect(row.className).toContain("bg-bm-cam-nhat");
+    if (state === "watching") expect(row.className).toContain("bg-bm-orange-light");
     if (state === "locked") expect(row).toHaveAttribute("aria-disabled", "true");
   });
   it("locked ignores click, short badge", () => {
@@ -103,7 +103,7 @@ describe("BmVideoFrame", () => {
   it("playing renders children", () => {
     const { container } = render(<BmVideoFrame state="playing"><i>player</i></BmVideoFrame>);
     expect(screen.getByText("player")).toBeInTheDocument();
-    expect(container.innerHTML).toContain("bg-bm-xanh-bang");
+    expect(container.innerHTML).toContain("bg-bm-chalkboard");
     expect(container.innerHTML).toContain("bm-on-dark");
   });
 });
@@ -111,14 +111,14 @@ describe("BmVideoFrame", () => {
 describe("BmQaItem", () => {
   it("own pending with attachment", () => {
     const { container } = render(<BmQaItem author="Nguyễn An" own body="Câu 3?" status="pending" attachmentName="de-bai.pdf" />);
-    expect(container.innerHTML).toContain("bg-bm-cam-nhat");
+    expect(container.innerHTML).toContain("bg-bm-orange-light");
     expect(screen.getByText("Chờ giải đáp")).toBeInTheDocument();
     expect(screen.getByText("de-bai.pdf")).toBeInTheDocument();
     expect(screen.getByText("NA")).toBeInTheDocument();
   });
   it("other answered", () => {
     const { container } = render(<BmQaItem author="Bình" body="x" status="answered" />);
-    expect(container.innerHTML).toContain("bg-bm-trang");
+    expect(container.innerHTML).toContain("bg-bm-white");
     expect(screen.getByText("Đã giải đáp")).toBeInTheDocument();
   });
 });

@@ -21,7 +21,7 @@ Equivalent `npm run ...` commands generally work, but avoid mixing lockfile upda
 
 ## Coding Style & Naming Conventions
 
-Write React components in TypeScript with `.tsx` files and use the `@/` alias for imports from `src` when it improves readability. Follow existing formatting: two-space indentation, double quotes, semicolons, and functional React components. Keep component files in PascalCase (`AdminLayout.tsx`), hooks in camelCase starting with `use` (`use-mobile.tsx` exports `useMobile`), and library helpers in descriptive kebab or camel case (`slugify.ts`, `validators.ts`). Prefer Tailwind utility classes and existing shadcn/Radix primitives over custom widget implementations.
+Write React components in TypeScript with `.tsx` files and use the `@/` alias for imports from `src` when it improves readability. **English-only code identifiers:** only user-facing UI text (labels, copy, error messages, aria-labels) may be in Vietnamese; all code identifiers — variable/function/type/file names, CSS custom properties, Tailwind color tokens, component variant names, branch names, and commit messages — MUST be in English. Follow existing formatting: two-space indentation, double quotes, semicolons, and functional React components. Keep component files in PascalCase (`AdminLayout.tsx`), hooks in camelCase starting with `use` (`use-mobile.tsx` exports `useMobile`), and library helpers in descriptive kebab or camel case (`slugify.ts`, `validators.ts`). Prefer Tailwind utility classes and existing shadcn/Radix primitives over custom widget implementations.
 
 ## Testing Guidelines
 
@@ -29,7 +29,7 @@ Vitest runs in `jsdom` with Testing Library matchers from `src/test/setup.ts`. A
 
 ## Commit & Pull Request Guidelines
 
-Recent history uses Conventional Commit-style messages such as `feat(chat): implement reply threading in UI`, `fix: replace solid bg-white...`, and `docs(20): research phase...`. Use `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`, with an optional scope. PRs should include a short behavior summary, test results, linked issue or planning reference when applicable, and screenshots for visible UI changes.
+Recent history uses Conventional Commit-style messages such as `feat(chat): implement reply threading in UI`, `fix: replace solid bg-white...`, and `docs(20): research phase...`. Always work on a dedicated phase/feature branch (never commit phase work directly to `main`), and write all branch names and commit messages in English (`gsd/phase-XX-english-slug`). Use `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`, with an optional scope. PRs should include a short behavior summary, test results, linked issue or planning reference when applicable, and screenshots for visible UI changes.
 
 ## Security & Configuration Tips
 

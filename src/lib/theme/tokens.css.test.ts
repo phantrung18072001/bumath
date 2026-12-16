@@ -44,14 +44,14 @@ describe("index.css v2 tokens", () => {
       "--bm-r-card: 18px",
       "--bm-gap-block: 22px",
       "--bm-dur: 180ms",
-      "--bm-primary: var(--bm-cam)",
-      "--bm-bg: var(--bm-nen)",
-      "--bm-border: var(--bm-muc)",
+      "--bm-primary: var(--bm-orange)",
+      "--bm-bg: var(--bm-surface)",
+      "--bm-border: var(--bm-ink)",
     ]) expect(css).toContain(d);
   });
 
   it("has focus and reduced motion rules", () => {
-    expect(css).toMatch(/:focus-visible\s*\{[^}]*outline: 3px solid var\(--bm-muc\);[^}]*outline-offset: 2px/);
+    expect(css).toMatch(/:focus-visible\s*\{[^}]*outline: 3px solid var\(--bm-ink\);[^}]*outline-offset: 2px/);
     expect(css).toMatch(/\.bm-on-dark :focus-visible\s*\{[^}]*outline-color: #fff/);
     const rm = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     expect(rm).toMatch(/\.bm-press[^{]*\{[^}]*transform: none/);

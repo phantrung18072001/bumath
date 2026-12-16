@@ -50,10 +50,10 @@ describe("AdminLayout", () => {
     expect(main).toHaveClass("flex-1", "min-h-0", "overflow-y-auto");
   });
 
-  it("renders v2 Toán Abu top bar and both internal nav groups for admin", async () => {
+  it("renders v2 BuMath-X top bar and both internal nav groups for admin", async () => {
     await renderAdminLayout();
 
-    expect(screen.getByText("Toán Abu")).toBeInTheDocument();
+    expect(screen.getByText("BuMath-X")).toBeInTheDocument();
     const nav = screen.getByRole("navigation", { name: "Điều hướng nội bộ" });
     expect(within(nav).getByText("Cổng tổ chấm")).toBeInTheDocument();
     expect(within(nav).getByText("Trang quản trị")).toBeInTheDocument();

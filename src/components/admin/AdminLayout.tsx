@@ -52,7 +52,7 @@ export default function AdminLayout({
     <nav aria-label="Điều hướng nội bộ" className="space-y-5">
       {visibleGroups.map((group) => (
         <div key={group.title}>
-          <p className="px-3 mb-1.5 text-[12px] font-bold uppercase tracking-wider text-bm-muc-nhat">
+          <p className="px-3 mb-1.5 text-[12px] font-bold uppercase tracking-wider text-bm-ink-muted">
             {group.title}
           </p>
           <div className="space-y-1">
@@ -67,8 +67,8 @@ export default function AdminLayout({
                     cn(
                       "min-h-[44px] flex items-center gap-3 rounded-ctl px-3.5 py-2.5 text-[15px] transition-colors",
                       isActive
-                        ? "bg-bm-muc text-bm-trang font-bold"
-                        : "text-bm-muc hover:bg-bm-cam-nhat font-semibold",
+                        ? "bg-bm-ink text-bm-white font-bold"
+                        : "text-bm-ink hover:bg-bm-orange-light font-semibold",
                     )
                   }
                 >
@@ -84,7 +84,7 @@ export default function AdminLayout({
   );
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-bm-nen text-bm-muc app-admin">
+    <div className="h-screen overflow-hidden flex flex-col bg-bm-surface text-bm-ink app-admin">
       <AppTopBar
         mode="internal"
         internalMenuOpen={mobileNavOpen}
@@ -93,18 +93,18 @@ export default function AdminLayout({
 
       <div className="flex flex-1 min-h-0 min-w-0">
         {!fullBleed && (
-          <aside className="hidden lg:flex lg:flex-col w-[264px] shrink-0 overflow-y-auto bg-bm-trang border-r border-bm-vien p-3">
+          <aside className="hidden lg:flex lg:flex-col w-[264px] shrink-0 overflow-y-auto bg-bm-white border-r border-bm-line p-3">
             {renderGroups()}
           </aside>
         )}
 
         {!fullBleed && mobileNavOpen && (
           <div
-            className="lg:hidden fixed inset-x-0 top-[62px] bottom-0 z-20 bg-bm-muc/30"
+            className="lg:hidden fixed inset-x-0 top-[62px] bottom-0 z-20 bg-bm-ink/30"
             onClick={() => setMobileNavOpen(false)}
           >
             <aside
-              className="bg-bm-trang w-[264px] max-w-[85vw] h-full border-r-2 border-bm-muc p-3 overflow-y-auto"
+              className="bg-bm-white w-[264px] max-w-[85vw] h-full border-r-2 border-bm-ink p-3 overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {renderGroups(() => setMobileNavOpen(false))}

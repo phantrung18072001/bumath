@@ -11,7 +11,7 @@ const Progress = React.forwardRef<
   <ProgressPrimitive.Root
     ref={ref}
     value={value}
-    className={cn("relative h-4 w-full overflow-hidden rounded-full bg-bm-xam", className)}
+    className={cn("relative h-4 w-full overflow-hidden rounded-full bg-bm-gray", className)}
     {...props}
   >
     <ProgressPrimitive.Indicator
@@ -23,10 +23,10 @@ const Progress = React.forwardRef<
 Progress.displayName = ProgressPrimitive.Root.displayName;
 
 const SEGMENTS = [
-  { key: "do", width: "50%", color: "bg-bm-do" },
-  { key: "cam", width: "15%", color: "bg-bm-cam" },
-  { key: "vang", width: "15%", color: "bg-bm-vang" },
-  { key: "la", width: "20%", color: "bg-bm-la" },
+  { key: "red", width: "50%", color: "bg-bm-red" },
+  { key: "orange", width: "15%", color: "bg-bm-orange" },
+  { key: "yellow", width: "15%", color: "bg-bm-yellow" },
+  { key: "green", width: "20%", color: "bg-bm-green" },
 ];
 
 interface RatioBarProps {
@@ -48,7 +48,7 @@ const RatioBar = ({ value, className, id }: RatioBarProps) => {
       aria-describedby={descId}
       className={cn("relative w-full", className)}
     >
-      <div className="flex h-4 w-full overflow-hidden rounded-full border-2 border-bm-muc">
+      <div className="flex h-4 w-full overflow-hidden rounded-full border-2 border-bm-ink">
         {SEGMENTS.map((s) => (
           <div key={s.key} data-segment={s.key} className={s.color} style={{ width: s.width }} />
         ))}
@@ -56,10 +56,10 @@ const RatioBar = ({ value, className, id }: RatioBarProps) => {
       <span
         data-needle
         aria-hidden
-        className="absolute -top-1 h-6 w-1 -translate-x-1/2 rounded-full bg-bm-muc"
+        className="absolute -top-1 h-6 w-1 -translate-x-1/2 rounded-full bg-bm-ink"
         style={{ left: `${clamped}%` }}
       />
-      <p id={descId} className="mt-2 text-sm text-bm-muc bm-tabular">
+      <p id={descId} className="mt-2 text-sm text-bm-ink bm-tabular">
         {formatPercent(clamped)} · {ratioLabel(clamped)}
       </p>
     </div>

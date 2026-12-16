@@ -7,8 +7,8 @@ import {
 import { isFocusedExamRoute, isStudentShellRoute } from "./navigation";
 
 describe("BRAND_CONFIG & helpers", () => {
-  it("exposes Toán Abu brand name and locked Zalo/Facebook links", () => {
-    expect(BRAND_CONFIG.name).toBe("Toán Abu");
+  it("exposes BuMath-X brand name and locked Zalo/Facebook links", () => {
+    expect(BRAND_CONFIG.name).toBe("BuMath-X");
     expect(BRAND_CONFIG.support.zaloUrl).toBe("https://zalo.me/0379172879");
     expect(BRAND_CONFIG.support.facebookUrl).toBe(
       "https://www.facebook.com/profile.php?id=61580702137180",
@@ -33,19 +33,19 @@ describe("BRAND_CONFIG & helpers", () => {
   it("maps tuition status to badge label and variant", () => {
     expect(getTuitionBadgeMeta("paid_full")).toEqual({
       label: "Đã đóng đủ 2 đợt",
-      variant: "xanh",
+      variant: "green",
     });
     expect(getTuitionBadgeMeta("installment_1_active")).toEqual({
       label: "Đã đóng đợt 1",
-      variant: "cam",
+      variant: "orange",
     });
     expect(getTuitionBadgeMeta("installment_1_overdue")).toEqual({
       label: "Quá hạn đợt 2",
-      variant: "do",
+      variant: "red",
     });
     expect(getTuitionBadgeMeta(undefined)).toEqual({
       label: "Tài khoản miễn phí",
-      variant: "xam",
+      variant: "gray",
     });
   });
 

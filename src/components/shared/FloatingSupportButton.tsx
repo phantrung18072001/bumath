@@ -44,7 +44,7 @@ export function FloatingSupportButton() {
   }
 
   const positionClass = isStudentShellRoute(pathname)
-    ? "bottom-[76px] right-4 lg:bottom-6 lg:right-6"
+    ? "bottom-[84px] right-4 lg:bottom-6 lg:right-6"
     : "bottom-5 right-4 lg:bottom-6 lg:right-6";
 
   return (
@@ -53,12 +53,12 @@ export function FloatingSupportButton() {
         <div
           role="dialog"
           aria-label={`Hỗ trợ ${BRAND_CONFIG.name}`}
-          className="mb-3 w-[280px] max-w-[calc(100vw-32px)] rounded-tile border-2 border-bm-muc bg-bm-trang shadow-hard-m p-4 text-bm-muc"
+          className="mb-3 w-[280px] max-w-[calc(100vw-32px)] rounded-tile border-2 border-bm-ink bg-bm-white shadow-hard-m p-4 text-bm-ink"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Abu expression="welcome" size={44} headOnly />
-              <p className="font-display text-lg font-extrabold text-bm-muc truncate">
+              <p className="font-display text-lg font-extrabold text-bm-ink truncate">
                 Hỗ trợ {BRAND_CONFIG.name}
               </p>
             </div>
@@ -66,13 +66,13 @@ export function FloatingSupportButton() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Đóng hộp thoại hỗ trợ"
-              className="min-h-[44px] min-w-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center text-bm-muc hover:bg-bm-cam-nhat transition-colors shrink-0"
+              className="min-h-[44px] min-w-[44px] -mr-2 -mt-2 rounded-full flex items-center justify-center text-bm-ink hover:bg-bm-orange-light transition-colors shrink-0"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <p className="text-xs text-bm-muc-nhat mt-1">{BRAND_CONFIG.support.hoursNote}</p>
+          <p className="text-xs text-bm-ink-muted mt-1">{BRAND_CONFIG.support.hoursNote}</p>
 
           <div className="mt-3 space-y-2.5">
             {hasZalo && (
@@ -80,7 +80,7 @@ export function FloatingSupportButton() {
                 href={BRAND_CONFIG.support.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-bm-cam text-bm-muc border-2 border-bm-muc shadow-hard-s bm-press min-h-[44px] rounded-ctl px-3.5 py-2.5 flex items-center justify-between gap-2 font-bold text-sm"
+                className="bg-bm-orange text-bm-ink border-2 border-bm-ink shadow-hard-s bm-press min-h-[44px] rounded-ctl px-3.5 py-2.5 flex items-center justify-between gap-2 font-bold text-sm"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -100,13 +100,18 @@ export function FloatingSupportButton() {
                 href={BRAND_CONFIG.support.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-bm-trang text-bm-muc border-2 border-bm-muc shadow-hard-s bm-press min-h-[44px] rounded-ctl px-3.5 py-2.5 flex items-center justify-between gap-2 font-bold text-sm"
+                className="bg-bm-white text-bm-ink border-2 border-bm-ink shadow-hard-s bm-press min-h-[44px] rounded-ctl px-3.5 py-2.5 flex items-center justify-between gap-2 font-bold text-sm"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <MessageCircle className="h-4 w-4 text-bm-cam-dam shrink-0" aria-hidden="true" />
-                  <span className="truncate">Facebook trang chủ</span>
+                  <MessageCircle className="h-4 w-4 text-bm-orange-dark shrink-0" aria-hidden="true" />
+                  <span className="truncate">
+                    Facebook trang chủ
+                    <span className="block text-xs font-semibold text-bm-ink-muted">
+                      Fanpage {BRAND_CONFIG.name}
+                    </span>
+                  </span>
                 </span>
-                <ExternalLink className="h-4 w-4 text-bm-muc-nhat shrink-0" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 text-bm-ink-muted shrink-0" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -119,7 +124,7 @@ export function FloatingSupportButton() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((prev) => !prev)}
-        className="min-h-[44px] rounded-full bg-bm-cam text-bm-muc border-2 border-bm-muc shadow-hard-s bm-press px-4 font-display font-bold text-[15px] inline-flex items-center gap-2"
+        className="min-h-[44px] rounded-full bg-bm-orange text-bm-ink border-2 border-bm-ink shadow-hard-s bm-press px-4 font-display font-bold text-[15px] inline-flex items-center gap-2"
       >
         <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Hỗ trợ</span>

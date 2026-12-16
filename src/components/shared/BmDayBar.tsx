@@ -15,14 +15,14 @@ export function BmDayBar({ totalDays = 20, daysUsed, complete = false, className
   const value = complete ? 100 : pct;
   const Icon = state === "complete" ? CheckCircle2 : state === "overdue" ? TriangleAlert : CalendarClock;
   const text = state === "complete" ? "Đã đủ" : state === "overdue" ? `Quá hạn ${daysUsed - totalDays} ngày` : `Còn ${totalDays - daysUsed} ngày`;
-  const textColor = state === "complete" ? "text-bm-la-dam" : state === "overdue" ? "text-bm-do-dam" : "text-bm-muc";
+  const textColor = state === "complete" ? "text-bm-green-dark" : state === "overdue" ? "text-bm-red-dark" : "text-bm-ink";
   return (
     <div data-state={state} className={cn("w-full", className)}>
       <Progress
         value={value}
         role="progressbar"
         aria-label={`Tiến độ ${totalDays} ngày`}
-        className={cn("h-3 border border-bm-vien", state === "overdue" ? "[&>div]:bg-bm-do" : state === "complete" ? "[&>div]:bg-bm-la" : "[&>div]:bg-bm-cam")}
+        className={cn("h-3 border border-bm-line", state === "overdue" ? "[&>div]:bg-bm-red" : state === "complete" ? "[&>div]:bg-bm-green" : "[&>div]:bg-bm-orange")}
       />
       <p className={cn("mt-2 flex items-center gap-1.5 bm-tabular text-sm font-semibold", textColor)}>
         <Icon className="h-4 w-4" aria-hidden="true" />

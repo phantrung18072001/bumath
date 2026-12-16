@@ -1,7 +1,7 @@
 import type { Profile } from "@/types/auth";
 
 export const BRAND_CONFIG = {
-  name: "Toán Abu",
+  name: "BuMath-X",
   support: {
     phoneDisplay: "0379 172 879",
     zaloUrl: import.meta.env.VITE_SUPPORT_ZALO_URL ?? "https://zalo.me/0379172879",
@@ -31,16 +31,16 @@ export function getInitials(fullName?: string | null): string {
 
 export function getTuitionBadgeMeta(status?: Profile["tuition_status"]): {
   label: string;
-  variant: "xam" | "cam" | "do" | "xanh";
+  variant: "gray" | "orange" | "red" | "green";
 } {
   switch (status) {
     case "paid_full":
-      return { label: "Đã đóng đủ 2 đợt", variant: "xanh" };
+      return { label: "Đã đóng đủ 2 đợt", variant: "green" };
     case "installment_1_active":
-      return { label: "Đã đóng đợt 1", variant: "cam" };
+      return { label: "Đã đóng đợt 1", variant: "orange" };
     case "installment_1_overdue":
-      return { label: "Quá hạn đợt 2", variant: "do" };
+      return { label: "Quá hạn đợt 2", variant: "red" };
     default:
-      return { label: "Tài khoản miễn phí", variant: "xam" };
+      return { label: "Tài khoản miễn phí", variant: "gray" };
   }
 }
