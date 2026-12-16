@@ -5,6 +5,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   findForbiddenPreloads,
+  findShowcaseLeak,
   formatBytes,
   summarizeAssets,
 } from "./audit-public-bundle.mjs";
@@ -114,5 +115,36 @@ describe("public bundle audit", () => {
     } finally {
       rmSync(tempDir, { force: true, recursive: true });
     }
+  });
+});
+
+describe("showcase leak audit", () => {
+  const mk = (assets: Record<string, string>, html = "<html></html>") => {
+    const dir = mkdtempSync(path.join(tmpdir(), "showcase-"));
+    mkdirSync(path.join(dir, "assets"));
+    for (const [n, c] of Object.entries(assets)) writeFileSync(path.join(dir, "assets", n), c);
+    writeFileSync(path.join(dir, "index.html"), html);
+    return dir;
+  };
+  const noSeo = "/nonexistent/public-routes.json";
+
+  it("passes on a clean dist", () => {
+    const dir = mk({ "index-abc.js": "console.log(1)" });
+    expect(findShowcaseLeak(dir, noSeo)).toEqual([]);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("flags showcase chunk names, sentinel content and /__ui in html", () => {
+    const dir = mk({ "UiShowcasePage-x.js": "a", "index-abc.js": 'x="BM_UI_SHOWCASE_SENTINEL"' }, '<a href="/__ui">');
+    expect(findShowcaseLeak(dir, noSeo).length).toBe(3);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("flags /__ui in the seo routes json", () => {
+    const dir = mk({ "index-abc.js": "1" });
+    const seo = path.join(dir, "routes.json");
+    writeFileSync(seo, '[{"path":"/__ui"}]');
+    expect(findShowcaseLeak(dir, seo).length).toBe(1);
+    rmSync(dir, { recursive: true, force: true });
   });
 });

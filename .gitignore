@@ -33,3 +33,6 @@ dist-ssr
 
 # Lighthouse CI local reports
 .lighthouseci/
+
+# Yarn 4 local install state
+.yarn/install-state.gz

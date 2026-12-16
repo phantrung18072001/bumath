@@ -58,6 +58,27 @@ function collectAssetSizes(distDir) {
     });
 }
 
+export function findShowcaseLeak(distDir, seoRoutesPath = "src/lib/seo/public-routes.json") {
+  const leaks = [];
+  const assetsDir = path.join(distDir, "assets");
+  if (existsSync(assetsDir)) {
+    for (const name of readdirSync(assetsDir)) {
+      if (name.includes("UiShowcasePage")) leaks.push(`assets/${name} is a showcase chunk`);
+      if (name.endsWith(".js") && readFileSync(path.join(assetsDir, name), "utf8").includes("BM_UI_SHOWCASE_SENTINEL")) {
+        leaks.push(`assets/${name} contains BM_UI_SHOWCASE_SENTINEL`);
+      }
+    }
+  }
+  const indexPath = path.join(distDir, "index.html");
+  if (existsSync(indexPath) && readFileSync(indexPath, "utf8").includes("/__ui")) {
+    leaks.push("index.html contains /__ui");
+  }
+  if (seoRoutesPath && existsSync(seoRoutesPath) && readFileSync(seoRoutesPath, "utf8").includes('"/__ui"')) {
+    leaks.push(`${seoRoutesPath} contains "/__ui"`);
+  }
+  return leaks;
+}
+
 export function runAudit({ distDir = "dist" } = {}) {
   const indexPath = path.join(distDir, "index.html");
   if (!existsSync(indexPath)) {
@@ -68,7 +89,9 @@ export function runAudit({ distDir = "dist" } = {}) {
   const forbidden = findForbiddenPreloads(html);
   const largestAssets = summarizeAssets(collectAssetSizes(distDir)).slice(0, 12);
 
-  return { forbidden, largestAssets };
+  const showcaseLeaks = findShowcaseLeak(distDir);
+
+  return { forbidden, largestAssets, showcaseLeaks };
 }
 
 function main() {
@@ -81,6 +104,12 @@ function main() {
 
   if (result.forbidden.length > 0) {
     console.error(`Forbidden public initial preloads found: ${result.forbidden.join(", ")}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (result.showcaseLeaks.length > 0) {
+    console.error(`Showcase leak found: ${result.showcaseLeaks.join("; ")}`);
     process.exitCode = 1;
     return;
   }

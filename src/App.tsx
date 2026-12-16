@@ -40,6 +40,7 @@ const GioiThieu = lazy(() => import("./pages/GioiThieu"));
 const ThanhToan = lazy(() => import("./pages/ThanhToan"));
 const HuongDan = lazy(() => import("./pages/HuongDan"));
 const TaiLieuPage = lazy(() => import("./pages/TaiLieuPage"));
+const UiShowcasePage = import.meta.env.DEV ? lazy(() => import("./pages/dev/UiShowcasePage")) : null;
 
 function RouteSeo() {
   const location = useLocation();
@@ -77,6 +78,7 @@ const App = () => (
             <Route path="/thanh-toan" element={<ThanhToan />} />
             <Route path="/huong-dan" element={<HuongDan />} />
             <Route path="/tai-lieu" element={<TaiLieuPage />} />
+            {UiShowcasePage && <Route path="/__ui" element={<UiShowcasePage />} />}
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="/quan-tri/nguoi-dung" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><UsersPage /></AdminLayout></StudentLayout></ProtectedRoute>} />
             <Route path="/quan-tri/khoa-hoc" element={<ProtectedRoute requiredRole="admin"><StudentLayout><AdminLayout><CoursesPage /></AdminLayout></StudentLayout></ProtectedRoute>} />

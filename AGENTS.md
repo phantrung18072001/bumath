@@ -46,3 +46,12 @@ If the user later moves away from Vercel to self-hosting, remind them to revisit
 - Correct `Content-Encoding`, `Content-Type`, and `Vary: Accept-Encoding` headers for precompressed assets.
 - Long-lived cache headers for hashed `dist/assets/*` files and safe no-cache behavior for `index.html`.
 - Keeping original `.js`/`.css` files when generating `.br`/`.gz` fallbacks.
+
+## Spec Loading & Harness Rules
+
+- **Progressive spec loading:** Start at `docs/specs/v2/INDEX.md` and read only the 1–2 files mapped to the active phase. Do not read `docs/specs/archive/` or `docs/archive/` unless explicitly requested.
+- **Fast local testing:** Use `yarn test:fast src/path/to/file.test.ts` (`--reporter=dot`) while iterating; run `yarn ci:local` once when closing a phase or before pushing.
+- **Phase 31 payment gate:** Before planning/executing Phase 31 (Tuition & SePay webhook), prompt the PO to review and lock down detailed payment flow & UI design (`PAY-01..03`).
+- **Session & diff hygiene:** Review via `git diff --stat` before reading hunks; keep 1 phase per conversation (`/compact` or new chat at phase transitions).
+- **Always-on Caveman (full):** Respond terse per caveman skill (default full). Drop filler/pleasantries/articles; preserve user's language (Vietnamese/English); keep code, symbols, commands, commits, and errors exact. Auto-Clarity for destructive ops, security warnings, or ambiguous steps. Disable only on "stop caveman" or "normal mode".
+- **Ponytail YAGNI discipline:** Reuse existing helpers/components; write minimum code needed without unrequested abstractions or new deps; never skip validation, RLS, security, or a11y.

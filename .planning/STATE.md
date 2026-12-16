@@ -1,30 +1,30 @@
 ---
 gsd_state_version: 1.0
-milestone: v3.0
-milestone_name: Platform Expansion
-status: Phase 22 in progress — code done, ops activation + UAT pending
-stopped_at: Phase 22 reopened 2026-12-15 — external config (Sentry, R2 backup secrets, Vercel build:seo, Search Console) + 10 UAT items pending
-last_updated: "2026-06-16T14:49:58+07:00"
+milestone: v4.0
+milestone_name: Toán Abu (BuMath bản 2)
+status: ready_for_next_phase
+stopped_at: Completed Phase 23 (23-11-PLAN.md)
+last_updated: "2026-12-16T22:22:00.000Z"
 progress:
-  total_phases: 9
-  completed_phases: 8
-  total_plans: 35
-  completed_plans: 35
+  total_phases: 10
+  completed_phases: 1
+  total_plans: 11
+  completed_plans: 11
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-05-26 — after Phase 20 transition)
+See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Close Phase 22 — activate monitoring/backup/SEO in production, finish UAT
+**Current focus:** Phase 23 — Theme bản 2 và mèo Abu
 
 ## Current Position
 
-Phase: 22 (reopened)
-Plan: Code 6/6 done; ops activation + UAT pending
+Phase: 23 (Theme bản 2 và mèo Abu) — COMPLETE (11/11); next: Phase 24 (Khung chung và nút hỗ trợ nổi)
+Plan: 11 of 11 (xong: 23-01..23-11)
 
 ## Performance Metrics
 
@@ -41,6 +41,7 @@ Plan: Code 6/6 done; ops activation + UAT pending
 | Phase 18 | 4/4 | complete | - |
 | Phase 19 | 1/1 | complete | - |
 | Phase 20 | 5/5 | complete | - |
+| Phase 23 P01 | 5min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -90,18 +91,33 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [Phase 21 P04]: Nav item 'Tài liệu' added to AdminLayout without adminOnly — teachers see it per D-05, D-10
 - [Deployment]: Current hosting is Vercel-managed static hosting/CDN, not self-hosted Nginx/VPS. Do not add self-host config or Vite precompressed asset generation unless the user starts a self-host deployment task. If moving away from Vercel, remind user to revisit SPA fallback routing, gzip/Brotli or build-time `.br`/`.gz` precompression, `Content-Encoding`/`Content-Type`/`Vary` headers, hashed asset cache headers, and `index.html` no-cache behavior.
 
+- [v4.0]: Phase 22 ops leftovers (ops activation + UAT) go to milestone v5.0
+- [v4.0]: Theme bản 2 (§7) replaces glass/indigo theme; light mode only
+- [v4.0]: lesson_chat_messages extended into v2 Q&A (attachments, timestamp, status) — not a new feature
+- [v4.0 PO Confirmed 2026-12-16]: All 17 questions in `docs/specs/current-vs-v2-gap-analysis.md` and 16 items in `docs/specs/v2/INDEX.md` (`docs/specs/archive/system_version2-full.md`) locked in:
+  - Brand name set temporarily to **"Toán Abu"** (centralized config); 5 Abu expressions to be custom SVG → WebP in Phase 32 (`LAUNCH-01`).
+  - Product scope switched completely to grade 10 entrance exam prep (drop grades 7–8, old 6 class packages, homework `/quan-tri/bai-nop*`, MCQ exams, `/tai-lieu` 7–8, Google Sheets consultation form).
+  - Replace consultation form with floating **"Hỗ trợ"** widget (Chat Zalo + Facebook trang chủ, hidden inside focused exam room).
+  - Remove admin account approval gate (`AUTH-03`); access governed by tuition status.
+  - Mock exams: keep v2 essay + QR + server clock + 10-min upload grace + 2 tracks + optional per-school benchmark `m` (default `7,0`), but rounds & durations are dynamically configured by admin/teachers (not hardcoded 3 rounds / 150 min).
+  - Q&A: extend `lesson_chat_messages`, labels `Chờ trả lời` / `Đã trả lời`, no weekend SLA lock.
+  - Tuition & payment: configurable 2 installments (default `2.000.000đ`/installment, `20 days`), allow 1-shot full payment, keep Phase 31 SePay webhook + VietQR + manual approval fallback + manual due-date extension.
+  - Pre-launch Phase 32: redesign `/huong-dan` last, remove legacy code/routes, wipe all test data cleanly before importing official school list.
+
 ### Pending Todos
 
 - Install all shadcn/radix components (`.planning/todos/pending/2026-04-27-install-all-shadcn-radix-components.md`)
 
 ### Blockers/Concerns
 
-None. Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
+- Before Phase 31 (Payment): remind PO to review and lock down detailed SePay webhook + VietQR flow & design (`PAY-01..03`).
+- Node upgraded to 22.15.0; `@supabase/supabase-js` unpinned (^2.107.0), `jsdom` upgraded to ^29.0.0.
 
 ## Session Continuity
 
-Last session: 2026-06-16T14:49:58+07:00
-Stopped at: Phase 22 reopened (2026-12-15). Code complete but not active in production. Remaining:
+Last session: 2026-12-16T03:34:49.208Z
+Stopped at: Completed 23-04-PLAN.md
+
   - Sentry: no account yet → VITE_SENTRY_DSN not set, smoke test not run (22-03)
   - Backup: R2 bucket + GitHub secrets missing → workflow never ran for real; restore drill not done (22-02)
   - SEO: verify Vercel build command runs `yarn build:seo` (vite build alone skips prerender/sitemap); submit sitemap to Search Console (22-04)
@@ -109,4 +125,5 @@ Stopped at: Phase 22 reopened (2026-12-15). Code complete but not active in prod
   - LHCI not wired into ci.yml (22-06)
   - 22-UAT.md: 10 items pending
   - 19 pre-existing failing tests
+
 Resume file: None
