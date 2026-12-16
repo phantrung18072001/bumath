@@ -1,78 +1,178 @@
-import { render, screen } from '@testing-library/react'
-import { BrowserRouter } from 'react-router-dom'
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { fetchOpenExamSessionsForStudent } from "@/lib/api/exams";
 
-// Mock AuthContext
-vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: vi.fn().mockReturnValue({
-    profile: { id: 'user-1', full_name: 'Test User', role: 'student' },
+vi.mock("@/contexts/AuthContext", () => ({
+  useAuth: vi.fn(),
+}));
+
+vi.mock("@/components/student/BellNotification", () => ({
+  default: () => <div data-testid="bell-mock" />,
+}));
+
+vi.mock("@/lib/api/exams", () => ({
+  fetchOpenExamSessionsForStudent: vi.fn().mockResolvedValue([]),
+}));
+
+function setProfile(overrides: Record<string, unknown> = {}) {
+  vi.mocked(useAuth).mockReturnValue({
+    profile: {
+      id: "user-abcd",
+      full_name: "Gia Minh",
+      phone: "0912345678",
+      year_of_birth: 2012,
+      address: "Hà Nội",
+      role: "student",
+      created_at: "2026-01-01T00:00:00Z",
+      student_code: "HS-2041",
+      target_school_name: "THPT chuyên Hà Nội – Amsterdam",
+      tuition_status: "installment_1_active",
+      ...overrides,
+    },
     loading: false,
     signOut: vi.fn(),
-  }),
-}))
+  } as never);
+}
 
-// Mock BellNotification to avoid query dependencies
-vi.mock('@/components/student/BellNotification', () => ({
-  default: () => <div data-testid="bell-mock" />,
-}))
-
-describe('StudentLayout', () => {
-  async function renderStudentLayout(children: React.ReactNode = <div>Child</div>) {
-    const { default: StudentLayout } = await import('./StudentLayout')
+describe("StudentLayout", () => {
+  async function renderStudentLayout({
+    children = <div>Child</div>,
+    route = "/trang-chu",
+    focused,
+    newExamCount,
+  }: {
+    children?: React.ReactNode;
+    route?: string;
+    focused?: boolean;
+    newExamCount?: number;
+  } = {}) {
+    const { default: StudentLayout } = await import("./StudentLayout");
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
     return render(
-      <BrowserRouter>
-        <StudentLayout>{children}</StudentLayout>
-      </BrowserRouter>
-    )
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={[route]}>
+          <StudentLayout focused={focused} newExamCount={newExamCount}>
+            {children}
+          </StudentLayout>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
   }
 
   beforeEach(() => {
-    vi.clearAllMocks()
-  })
+    vi.clearAllMocks();
+    vi.mocked(fetchOpenExamSessionsForStudent).mockResolvedValue([]);
+    setProfile();
+  });
 
-  it('renders logo as a Link with aria-label "Trang chủ BuMath"', async () => {
-    await renderStudentLayout()
-    const logoLink = screen.getByRole('link', { name: 'Trang chủ BuMath' })
-    expect(logoLink).toBeInTheDocument()
-    expect(logoLink).toHaveAttribute('href', '/')
-  })
+  it("enforces Viewport NO-SCROLL shell classes", async () => {
+    const { container } = await renderStudentLayout();
+    const root = container.firstChild as HTMLElement;
+    expect(root).toHaveClass("h-screen", "overflow-hidden", "flex", "flex-col");
+    const main = screen.getByRole("main");
+    expect(main).toHaveClass("flex-1", "min-h-0", "overflow-y-auto");
+  });
 
-  it('renders logo image with correct src and alt', async () => {
-    await renderStudentLayout()
-    const logoImg = screen.getByAltText('BuMath-X')
-    expect(logoImg).toBeInTheDocument()
-    expect(logoImg).toHaveAttribute('src', expect.stringContaining('bumathx.png'))
-  })
+  it("renders Toán Abu logo link pointing to /trang-chu", async () => {
+    await renderStudentLayout();
+    const logoLink = screen.getByRole("link", { name: "Trang chủ Toán Abu" });
+    expect(logoLink).toBeInTheDocument();
+    expect(logoLink).toHaveAttribute("href", "/trang-chu");
+    expect(screen.getByText("Toán Abu")).toBeInTheDocument();
+  });
 
-  it('renders nav link "Khóa học của tôi" pointing to /courses', async () => {
-    await renderStudentLayout()
-    const myCoursesLink = screen.getByRole('link', { name: 'Khóa học của tôi' })
-    expect(myCoursesLink).toBeInTheDocument()
-    expect(myCoursesLink).toHaveAttribute('href', '/khoa-hoc')
-  })
+  it("renders featured exam bank pill with optional new exam count badge", async () => {
+    await renderStudentLayout({ newExamCount: 3 });
+    const examLink = screen.getByRole("link", {
+      name: /Các đề thi đặc sắc trên cả nước/i,
+    });
+    expect(examLink).toHaveAttribute("href", "/kho-de");
+    expect(screen.getByTestId("new-exam-badge")).toHaveTextContent("3 đề mới");
+  });
 
-  it('renders nav link "Khám phá khóa học" pointing to /catalogue', async () => {
-    await renderStudentLayout()
-    const catalogueLink = screen.getByRole('link', { name: 'Khám phá khóa học' })
-    expect(catalogueLink).toBeInTheDocument()
-    expect(catalogueLink).toHaveAttribute('href', '/danh-muc')
-  })
+  it("renders orange mock exam card in sidebar with dynamic status", async () => {
+    vi.mocked(fetchOpenExamSessionsForStudent).mockResolvedValue([
+      {
+        id: "s1",
+        title: "Đợt 1",
+        grade: "grade_9",
+        session_type: "monthly",
+        status: "open",
+        duration_minutes: 90,
+        starts_at: "2027-02-28T08:00:00",
+        ends_at: "2027-02-28T22:00:00",
+        score_10: null,
+      },
+    ]);
+    await renderStudentLayout();
+    const cardLink = screen.getByRole("link", {
+      name: /Thi thử định kỳ, mô phỏng thực chiến/i,
+    });
+    expect(cardLink).toHaveAttribute("href", "/de-thi");
+    expect(await screen.findByText("Đợt 1 đang mở đến 22:00")).toBeInTheDocument();
+  });
 
-  it('renders Quản trị link to /admin/users when role is admin', async () => {
-    const { useAuth } = await import('@/contexts/AuthContext')
-    vi.mocked(useAuth).mockReturnValueOnce({
-      profile: { id: 'admin-1', full_name: 'Admin User', role: 'admin' },
-      loading: false,
-      signOut: vi.fn(),
-    } as never)
-    await renderStudentLayout()
-    const adminLink = screen.getByRole('link', { name: /quản trị/i })
-    expect(adminLink).toBeInTheDocument()
-    expect(adminLink).toHaveAttribute('href', '/quan-tri/nguoi-dung')
-  })
+  it("renders all 5 sidebar nav links and 5 mobile bottom nav items", async () => {
+    await renderStudentLayout();
 
-  it('does NOT render Quản trị link when role is student', async () => {
-    // Default mock returns role: 'student' — no override needed
-    await renderStudentLayout()
-    expect(screen.queryByRole('link', { name: /quản trị/i })).not.toBeInTheDocument()
-  })
-})
+    const sidebar = screen.getByRole("navigation", { name: "Điều hướng học sinh" });
+    expect(sidebar).toHaveTextContent("Trang chủ");
+    expect(sidebar).toHaveTextContent("Khoá học của tôi");
+    expect(sidebar).toHaveTextContent("Mục tiêu và kết quả");
+    expect(sidebar).toHaveTextContent("Câu hỏi của tôi");
+    expect(sidebar).toHaveTextContent("Thanh toán");
+
+    const bottomNav = screen.getByRole("navigation", { name: "Điều hướng nhanh" });
+    expect(bottomNav).toHaveTextContent("Trang chủ");
+    expect(bottomNav).toHaveTextContent("Khoá học");
+    expect(bottomNav).toHaveTextContent("Thi thử");
+    expect(bottomNav).toHaveTextContent("Kết quả");
+    expect(bottomNav).toHaveTextContent("Học phí");
+  });
+
+  it("displays student code, target school, and hides internal link for student in account menu", async () => {
+    const user = userEvent.setup();
+    await renderStudentLayout();
+
+    await user.click(screen.getByRole("button", { name: "Tài khoản" }));
+    expect(screen.getByText(/Mã học sinh: HS-2041/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Trường mục tiêu: THPT chuyên Hà Nội – Amsterdam/),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Đã đóng đợt 1")).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: /Trang quản trị/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: /Cổng tổ chấm/i })).not.toBeInTheDocument();
+  });
+
+  it("shows Trang quản trị link in account menu for admin and Cổng tổ chấm for teacher", async () => {
+    const user = userEvent.setup();
+    setProfile({ role: "admin" });
+    const { unmount } = await renderStudentLayout();
+    await user.click(screen.getByRole("button", { name: "Tài khoản" }));
+    const adminItem = screen.getByRole("menuitem", { name: /Trang quản trị/i });
+    expect(adminItem).toHaveAttribute("href", "/quan-tri/nguoi-dung");
+    unmount();
+
+    setProfile({ role: "teacher" });
+    await renderStudentLayout();
+    await user.click(screen.getByRole("button", { name: "Tài khoản" }));
+    const teacherItem = screen.getByRole("menuitem", { name: /Cổng tổ chấm/i });
+    expect(teacherItem).toHaveAttribute("href", "/quan-tri/cham-thi");
+  });
+
+  it("hides top bar, sidebar, and bottom nav in focused exam mode", async () => {
+    await renderStudentLayout({
+      route: "/de-thi/session-1",
+      children: <div>Exam room</div>,
+    });
+    expect(screen.getByText("Exam room")).toBeInTheDocument();
+    expect(screen.queryByRole("banner")).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Điều hướng học sinh" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Điều hướng nhanh" })).not.toBeInTheDocument();
+  });
+});

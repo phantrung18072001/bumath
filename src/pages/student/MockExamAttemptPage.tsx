@@ -168,7 +168,7 @@ export default function MockExamAttemptPage() {
   }
 
   return (
-    <StudentLayout>
+    <StudentLayout focused>
       <div className="mx-auto w-full max-w-[1680px] space-y-5 p-4 md:p-8">
 
         {errorMessage ? (
