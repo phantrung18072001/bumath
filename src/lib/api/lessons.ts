@@ -8,6 +8,7 @@ export interface Lesson {
   video_url: string | null
   /** Only present when fetched via lessons_view (student pages). True = teacher set a video; false = no video set. */
   has_video?: boolean
+  is_free_preview?: boolean
   assignment_path: string | null
   order_index: number
   created_at: string
@@ -21,10 +22,11 @@ export type LessonInsert = {
   description?: string | null
   video_url?: string | null
   assignment_path?: string | null
+  is_free_preview?: boolean
 }
 
 export type LessonUpdate = Partial<
-  Pick<Lesson, 'title' | 'description' | 'video_url' | 'assignment_path'>
+  Pick<Lesson, 'title' | 'description' | 'video_url' | 'assignment_path' | 'is_free_preview'>
 >
 
 const BUCKET = 'assignments'
@@ -206,9 +208,37 @@ export function getAssignmentPublicUrls(path: string | null): string[] {
 export async function fetchLessonsForStudent(chapterId: string): Promise<Lesson[]> {
   const { data, error } = await supabase
     .from('lessons_view')
-    .select('id, chapter_id, title, description, video_url, has_video, assignment_path, order_index, created_at, updated_at')
+    .select('id, chapter_id, title, description, video_url, has_video, is_free_preview, assignment_path, order_index, created_at, updated_at')
     .eq('chapter_id', chapterId)
     .order('order_index', { ascending: true })
   if (error) throw error
   return data as Lesson[]
+}
+
+export interface FreePreviewTarget {
+  courseSlug: string
+  lessonId: string
+  lessonTitle: string
+  courseTitle: string
+}
+
+/**
+ * Fetch the first published free-preview lesson target for public "Học thử" links.
+ */
+export async function fetchFirstFreePreviewTarget(): Promise<FreePreviewTarget | null> {
+  const { data, error } = await supabase.rpc('get_first_free_preview_lesson')
+  if (error || !Array.isArray(data) || data.length === 0) return null
+  const first = data[0] as {
+    course_slug?: string | null
+    lesson_id?: string | null
+    lesson_title?: string | null
+    course_title?: string | null
+  }
+  if (!first?.course_slug || !first?.lesson_id) return null
+  return {
+    courseSlug: first.course_slug,
+    lessonId: first.lesson_id,
+    lessonTitle: first.lesson_title ?? '',
+    courseTitle: first.course_title ?? '',
+  }
 }

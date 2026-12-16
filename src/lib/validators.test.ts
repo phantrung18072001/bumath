@@ -1,4 +1,10 @@
-import { isValidVnPhone, toE164, phoneToEmail } from '@/lib/validators'
+import {
+  isValidVnPhone,
+  toE164,
+  phoneToEmail,
+  isValidEmail,
+  isEmailIdentifier,
+} from '@/lib/validators'
 
 describe('toE164', () => {
   it('converts 0-prefix phone to +84 E.164 format', () => {
@@ -51,5 +57,18 @@ describe('phoneToEmail', () => {
 
   it('converts +84-prefix phone to dummy email', () => {
     expect(phoneToEmail('+84912345678')).toBe('+84912345678@bumath.local')
+  })
+})
+
+describe('isValidEmail & isEmailIdentifier', () => {
+  it('validates email addresses', () => {
+    expect(isValidEmail('student@gmail.com')).toBe(true)
+    expect(isValidEmail('  hocsinh@bumath.vn  ')).toBe(true)
+    expect(isValidEmail('not-an-email')).toBe(false)
+  })
+
+  it('detects email identifiers', () => {
+    expect(isEmailIdentifier('hocsinh@gmail.com')).toBe(true)
+    expect(isEmailIdentifier('0912345678')).toBe(false)
   })
 })
