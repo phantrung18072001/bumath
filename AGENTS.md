@@ -33,7 +33,7 @@ Recent history uses Conventional Commit-style messages such as `feat(chat): impl
 
 ## Security & Configuration Tips
 
-Copy `.env.example` to a local env file and provide `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and `VITE_APPS_SCRIPT_ENDPOINT` as needed. Do not commit real secrets or local credentials.
+Copy `.env.example` to a local env file and provide `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as needed. Do not commit real secrets or local credentials.
 
 ## Deployment & Compression Context
 

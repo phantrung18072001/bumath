@@ -39,10 +39,12 @@ describe("Index (Landing v2)", () => {
 
     expect(screen.getAllByText("BuMath-X").length).toBeGreaterThan(0);
     expect(container.querySelector(".bm-grid-paper")).toBeInTheDocument();
+    expect(screen.getByText("6+ năm")).toBeInTheDocument();
     expect(screen.getByText("Ôn thi Chuyên Toán từ A–Z")).toBeInTheDocument();
     expect(screen.getByText("Ôn thi Toán điều kiện, Toán thường")).toBeInTheDocument();
-    expect(screen.getByText(/4\.000\.000đ cho cả kỳ ôn thi/i)).toBeInTheDocument();
-    expect(screen.getAllByText("2.000.000đ").length).toBe(2);
+    expect(screen.getByText(/4\.000\.000đ trọn kỳ ôn thi/i)).toBeInTheDocument();
+    expect(screen.getByText(/Đóng đủ 1 lần/i)).toBeInTheDocument();
+    expect(screen.getByText(/2\.000\.000đ \/ đợt/i)).toBeInTheDocument();
 
     const trialLinks = screen.getAllByRole("link", { name: /học thử miễn phí/i });
     expect(trialLinks[0]).toHaveAttribute("href", "/khoa-hoc/chuyen-toan?lesson=trial-1");

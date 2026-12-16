@@ -14,7 +14,7 @@ export default function TuitionSection() {
             Học phí minh bạch — 1 tài khoản duy nhất
           </Badge>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-bm-ink">
-            4.000.000đ cho cả kỳ ôn thi — chia 2 đợt
+            4.000.000đ trọn kỳ ôn thi — đóng 2 đợt hoặc 1 lần
           </h2>
           <p className="text-sm sm:text-base text-bm-ink-muted">
             Không chia gói rắc rối. Một tài khoản mở cả 2 nội dung (Chuyên Toán & Toán điều kiện)
@@ -28,10 +28,10 @@ export default function TuitionSection() {
               <div className="flex items-baseline justify-between gap-2 flex-wrap">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-bm-orange-dark">
-                    Đợt 1 — Bắt đầu học & thi thử
+                    Cách 1 · Chia 2 đợt — linh hoạt
                   </span>
                   <div className="font-display text-3xl font-extrabold text-bm-ink bm-tabular mt-1">
-                    2.000.000đ
+                    2.000.000đ / đợt
                   </div>
                 </div>
                 <Badge variant="default">Hạn đợt 2: 20 ngày</Badge>
@@ -40,15 +40,17 @@ export default function TuitionSection() {
               <ul className="space-y-2.5 text-sm text-bm-ink">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-bm-green-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Mở nửa đầu video dài và video ngắn AI ở mọi khoá học.</span>
+                  <span>
+                    <strong>Đợt 1 (2.000.000đ):</strong> mở nửa đầu video dài &amp; ngắn AI ở mọi
+                    khoá, dự thi thử tự luận trong hạn 20 ngày và tải Kho đề đặc sắc.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-bm-green-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Tham gia các đợt thi thử tự luận trong hạn 20 ngày.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-bm-green-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Tải PDF và xem lời giải chi tiết ở Kho đề thi đặc sắc.</span>
+                  <span>
+                    <strong>Đợt 2 (2.000.000đ):</strong> đóng trong 20 ngày để mở trọn nửa sau toàn
+                    bộ bài giảng đến lúc thi.
+                  </span>
                 </li>
               </ul>
             </CardContent>
@@ -59,27 +61,34 @@ export default function TuitionSection() {
               <div className="flex items-baseline justify-between gap-2 flex-wrap">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-bm-orange-dark">
-                    Đợt 2 — Mở toàn bộ đến lúc thi
+                    Cách 2 · Đóng đủ 1 lần — trọn kỳ
                   </span>
                   <div className="font-display text-3xl font-extrabold text-bm-ink bm-tabular mt-1">
-                    2.000.000đ
+                    4.000.000đ
                   </div>
                 </div>
-                <Badge variant="green">Hoặc đóng đủ 4.000.000đ 1 lần</Badge>
+                <Badge variant="green">Mở ngay 100%</Badge>
               </div>
 
               <ul className="space-y-2.5 text-sm text-bm-ink">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-bm-green-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Mở toàn bộ nửa sau bài giảng ngay khi hệ thống xác nhận chuyển khoản.</span>
+                  <span>
+                    Mở khoá ngay <strong>100% bài giảng</strong> cả 2 nội dung &amp; mọi trường,
+                    tỉnh ngay khi xác nhận chuyển khoản.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-bm-green-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Giữ đầy đủ quyền thi thử, hỏi đáp và theo dõi bảng mục tiêu đỗ.</span>
+                  <span>
+                    Dự thi thử, hỏi đáp và tải PDF kho đề xuyên suốt kỳ thi — không cần nhớ hạn 20 ngày.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <ShieldCheck className="h-4 w-4 text-bm-orange-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Cần tư vấn thêm? Bấm nút <strong>Hỗ trợ</strong> (Zalo / Facebook) ở góc dưới phải.</span>
+                  <span>
+                    Cần hỗ trợ? Bấm nút <strong>Hỗ trợ</strong> (Zalo / Facebook) góc dưới phải.
+                  </span>
                 </li>
               </ul>
             </CardContent>

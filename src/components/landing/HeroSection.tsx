@@ -64,7 +64,7 @@ export default function HeroSection() {
             <div className="grid grid-cols-3 gap-3 pt-2 max-w-lg mx-auto lg:mx-0">
               {[
                 { value: "2 lộ trình", label: "Chuyên & Điều kiện" },
-                { value: "4.000.000đ", label: "Chia 2 đợt · 20 ngày" },
+                { value: "6+ năm", label: "Kinh nghiệm ôn vào 10" },
                 { value: "Tự luận", label: "Chấm tay & tỉ lệ đỗ" },
               ].map((stat) => (
                 <div
