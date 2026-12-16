@@ -14,7 +14,7 @@ export default function TuitionSection() {
             Học phí minh bạch — 1 tài khoản duy nhất
           </Badge>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-bm-ink">
-            4.000.000đ trọn kỳ ôn thi — đóng 2 đợt hoặc 1 lần
+            Học phí
           </h2>
           <p className="text-sm sm:text-base text-bm-ink-muted">
             Không chia gói rắc rối. Một tài khoản mở cả 2 nội dung (Chuyên Toán & Toán điều kiện)

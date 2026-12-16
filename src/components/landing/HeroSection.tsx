@@ -28,7 +28,7 @@ export default function HeroSection() {
               <span className="inline-block rounded-ctl bg-bm-orange px-2.5 py-0.5 border-2 border-bm-ink shadow-hard-s">
                 vững bản chất
               </span>{" "}
-              cùng mèo Abu
+              cùng <span className="whitespace-nowrap">mèo Abu</span>
             </h1>
 
             <p className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg text-bm-ink-muted leading-relaxed">
