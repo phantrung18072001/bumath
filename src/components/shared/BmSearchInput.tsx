@@ -18,7 +18,7 @@ export function BmSearchInput({ value, onChange, onClear, size = "md", placehold
   return (
     <div className={className}>
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bm-muc-nhat" aria-hidden />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bm-ink-muted" aria-hidden />
         <Input
           type="search"
           size={size}
@@ -26,14 +26,16 @@ export function BmSearchInput({ value, onChange, onClear, size = "md", placehold
           onChange={onChange}
           placeholder={placeholder}
           aria-label={ariaLabel ?? placeholder}
-          className={cn("pl-10 pr-12 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden")}
+          className={cn(
+            "border border-input pl-10 pr-12 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
+          )}
         />
         {value && (
           <button
             type="button"
             aria-label="Xoá nội dung tìm kiếm"
             onClick={onClear}
-            className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
           >
             <X className="h-4 w-4" />
           </button>

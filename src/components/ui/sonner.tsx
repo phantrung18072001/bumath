@@ -10,13 +10,13 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-bm-trang group-[.toaster]:text-bm-muc group-[.toaster]:border-2 group-[.toaster]:border-bm-muc group-[.toaster]:rounded-card group-[.toaster]:shadow-hard-m",
-          description: "group-[.toast]:text-bm-muc-nhat",
+            "group toast group-[.toaster]:bg-bm-white group-[.toaster]:text-bm-ink group-[.toaster]:border-2 group-[.toaster]:border-bm-ink group-[.toaster]:rounded-card group-[.toaster]:shadow-hard-m",
+          description: "group-[.toast]:text-bm-ink-muted",
           actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground group-[.toast]:border-2 group-[.toast]:border-bm-muc",
-          cancelButton: "group-[.toast]:bg-bm-xam group-[.toast]:text-bm-muc",
-          success: "group-[.toast]:border-bm-la",
-          error: "group-[.toast]:border-bm-do-dam",
+            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground group-[.toast]:border-2 group-[.toast]:border-bm-ink",
+          cancelButton: "group-[.toast]:bg-bm-gray group-[.toast]:text-bm-ink",
+          success: "group-[.toast]:border-bm-green",
+          error: "group-[.toast]:border-bm-red-dark",
         },
       }}
       {...props}

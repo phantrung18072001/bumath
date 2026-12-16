@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export interface BmTileProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
-  variant?: "cam" | "trang";
+  variant?: "orange" | "white";
   href?: string;
   onClick?: () => void;
   title: string;
@@ -11,10 +11,10 @@ export interface BmTileProps extends Omit<React.HTMLAttributes<HTMLElement>, "ti
   className?: string;
 }
 
-export function BmTile({ variant = "trang", href, onClick, title, description, icon, children, className, ...rest }: BmTileProps) {
+export function BmTile({ variant = "white", href, onClick, title, description, icon, children, className, ...rest }: BmTileProps) {
   const cls = cn(
-    "group flex min-h-11 w-full flex-col gap-2 rounded-tile border-2 border-bm-muc p-6 text-left text-bm-muc shadow-hard-l bm-press cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2",
-    variant === "cam" ? "bg-bm-cam bm-grid-paper" : "bg-bm-trang",
+    "group flex min-h-11 w-full flex-col gap-2 rounded-tile border-2 border-bm-ink p-6 text-left text-bm-ink shadow-hard-l bm-press cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2",
+    variant === "orange" ? "bg-bm-orange bm-grid-paper" : "bg-bm-white",
     className,
   );
   const content = (

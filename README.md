@@ -1,4 +1,4 @@
-# Toán Abu (BuMath LMS v4.0)
+# BuMath-X (BuMath LMS v4.0)
 
 Nền tảng học Toán trực tuyến và luyện thi vào lớp 10 (Chuyên Toán & Toán điều kiện), xây dựng với React, Vite, TypeScript, Tailwind CSS, shadcn/ui và Supabase, triển khai trên Vercel.
 

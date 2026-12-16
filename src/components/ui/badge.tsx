@@ -9,16 +9,16 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-bm-muc bg-bm-cam text-bm-muc",
-        secondary: "border-transparent bg-bm-xam text-bm-muc",
-        destructive: "border-bm-do-dam bg-bm-do-nhat text-bm-do-dam",
-        outline: "border-bm-vien text-bm-muc",
-        cam: "border-bm-cam-dam bg-bm-cam-nhat text-bm-cam-dam",
-        xanh: "border-bm-la-dam bg-bm-la-nhat text-bm-la-dam",
-        do: "border-bm-do-dam bg-bm-do-nhat text-bm-do-dam",
-        vang: "border-bm-vang-dam bg-bm-vang-nhat text-bm-vang-dam",
-        xam: "border-bm-vien bg-bm-xam text-bm-muc",
-        muc: "border-bm-muc bg-bm-muc text-bm-trang",
+        default: "border-bm-ink bg-bm-orange text-bm-ink",
+        secondary: "border-transparent bg-bm-gray text-bm-ink",
+        destructive: "border-bm-red-dark bg-bm-red-light text-bm-red-dark",
+        outline: "border-bm-line text-bm-ink",
+        orange: "border-bm-orange-dark bg-bm-orange-light text-bm-orange-dark",
+        green: "border-bm-green-dark bg-bm-green-light text-bm-green-dark",
+        red: "border-bm-red-dark bg-bm-red-light text-bm-red-dark",
+        yellow: "border-bm-yellow-dark bg-bm-yellow-light text-bm-yellow-dark",
+        gray: "border-bm-line bg-bm-gray text-bm-ink",
+        ink: "border-bm-ink bg-bm-ink text-bm-white",
       },
     },
     defaultVariants: {

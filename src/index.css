@@ -44,27 +44,27 @@
     --sidebar-ring: 26 50% 11%;
 
     /* === BuMath Design System v2 (hex tokens; mirror of src/lib/theme/tokens.ts) === */
-    --bm-cam: #FF7A1A;
-    --bm-cam-dam: #C2410C;
-    --bm-cam-nhat: #FFF1E3;
-    --bm-nen: #FFF7EE;
-    --bm-trang: #FFFFFF;
-    --bm-muc: #2A1A0E;
-    --bm-muc-nhat: #6B5B4E;
-    --bm-vien: #EADFD3;
-    --bm-xam: #F3EEE8;
-    --bm-xanh-bang: #1F5A44;
-    --bm-phan: #F6F3E7;
-    --bm-do: #DC2626;
-    --bm-do-nhat: #FEECEC;
-    --bm-do-dam: #B42318;
-    --bm-vang: #FACC15;
-    --bm-vang-nhat: #FEF9DC;
-    --bm-vang-dam: #8A6100;
-    --bm-la: #15803D;
-    --bm-la-nhat: #E7F6EC;
-    --bm-la-dam: #166534;
-    --bm-muc-do: #D11A1A;
+    --bm-orange: #FF7A1A;
+    --bm-orange-dark: #C2410C;
+    --bm-orange-light: #FFF1E3;
+    --bm-surface: #FFF7EE;
+    --bm-white: #FFFFFF;
+    --bm-ink: #2A1A0E;
+    --bm-ink-muted: #6B5B4E;
+    --bm-line: #EADFD3;
+    --bm-gray: #F3EEE8;
+    --bm-chalkboard: #1F5A44;
+    --bm-chalk: #F6F3E7;
+    --bm-red: #DC2626;
+    --bm-red-light: #FEECEC;
+    --bm-red-dark: #B42318;
+    --bm-yellow: #FACC15;
+    --bm-yellow-light: #FEF9DC;
+    --bm-yellow-dark: #8A6100;
+    --bm-green: #15803D;
+    --bm-green-light: #E7F6EC;
+    --bm-green-dark: #166534;
+    --bm-grade-red: #D11A1A;
 
     --bm-r-tile: 22px;
     --bm-r-card: 18px;
@@ -80,14 +80,14 @@
     --bm-dur: 180ms;
 
     /* Legacy aliases */
-    --bm-primary: var(--bm-cam);
-    --bm-secondary: var(--bm-cam);
-    --bm-cta: var(--bm-cam);
-    --bm-bg: var(--bm-nen);
-    --bm-text: var(--bm-muc);
-    --bm-card: var(--bm-trang);
-    --bm-border: var(--bm-muc);
-    --bm-muted: var(--bm-cam-nhat);
+    --bm-primary: var(--bm-orange);
+    --bm-secondary: var(--bm-orange);
+    --bm-cta: var(--bm-orange);
+    --bm-bg: var(--bm-surface);
+    --bm-text: var(--bm-ink);
+    --bm-card: var(--bm-white);
+    --bm-border: var(--bm-ink);
+    --bm-muted: var(--bm-orange-light);
   }
 
   * {
@@ -105,7 +105,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--bm-muc);
+    outline: 3px solid var(--bm-ink);
     outline-offset: 2px;
   }
   .bm-on-dark :focus-visible {
@@ -123,7 +123,7 @@
 }
 .bm-press:is(:active, .is-active, [data-force="active"]):not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 0 0 var(--bm-muc);
+  box-shadow: 0 0 0 var(--bm-ink);
 }
 
 .bm-grid-paper,
@@ -141,7 +141,7 @@
 }
 .bm-tabular { font-variant-numeric: tabular-nums; }
 .bm-prose { max-width: 75ch; }
-.bm-on-dark { color: var(--bm-phan); }
+.bm-on-dark { color: var(--bm-chalk); }
 .bm-touch-sm { height: 38px; }
 @media (pointer: coarse) {
   .bm-touch-sm { height: 44px; }
@@ -156,8 +156,8 @@
 /* === Legacy classes (re-pointed to v2) === */
 /* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-clay-card {
-  background: var(--bm-trang);
-  border: 2px solid var(--bm-muc);
+  background: var(--bm-white);
+  border: 2px solid var(--bm-ink);
   border-radius: var(--bm-r-card);
   box-shadow: var(--bm-shadow-m);
   padding: 24px;
@@ -165,8 +165,8 @@
 
 /* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-clay-card-student {
-  background: var(--bm-trang);
-  border: 1px solid var(--bm-vien);
+  background: var(--bm-white);
+  border: 1px solid var(--bm-line);
   border-radius: var(--bm-r-card);
   box-shadow: none;
   backdrop-filter: none;
@@ -175,8 +175,8 @@
 
 /* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-glass-card {
-  background: var(--bm-trang);
-  border: 1px solid var(--bm-vien);
+  background: var(--bm-white);
+  border: 1px solid var(--bm-line);
   border-radius: var(--bm-r-card);
   box-shadow: none;
   backdrop-filter: none;
@@ -186,7 +186,7 @@
 /* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-progress-teal [data-slot="progress-indicator"],
 .bm-progress-teal > div {
-  background-color: var(--bm-cam) !important;
+  background-color: var(--bm-orange) !important;
 }
 
 @keyframes bm-float {
@@ -209,7 +209,7 @@
 .bm-float-symbol-light {
   position: absolute;
   font-weight: 700;
-  color: var(--bm-cam);
+  color: var(--bm-orange);
   opacity: 0.20;
   pointer-events: none;
   user-select: none;
@@ -263,8 +263,8 @@
 
 /* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-chalk-bg {
-  background-color: var(--bm-xanh-bang);
-  color: var(--bm-phan);
+  background-color: var(--bm-chalkboard);
+  color: var(--bm-chalk);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
@@ -272,9 +272,9 @@
 
 /* DEPRECATED — remove in Phase 30 (THEME-07) */
 .bm-btn-cta {
-  background: var(--bm-cam) !important;
-  color: var(--bm-muc);
-  border: 2px solid var(--bm-muc);
+  background: var(--bm-orange) !important;
+  color: var(--bm-ink);
+  border: 2px solid var(--bm-ink);
   box-shadow: var(--bm-shadow-s);
   border-radius: var(--bm-r-ctl);
   font-weight: 700;

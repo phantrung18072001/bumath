@@ -39,7 +39,7 @@ const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.C
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border-2 border-bm-muc bg-bm-trang p-6 shadow-hard-l rounded-tile duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
+          "fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border-2 border-bm-ink bg-bm-white p-6 shadow-hard-l rounded-tile duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
           size === "wide" ? "max-w-2xl" : "max-w-md",
           className,
         )}
@@ -49,7 +49,7 @@ const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.C
         {!hideClose && (
           <DialogPrimitive.Close
             aria-label="Đóng"
-            className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-bm-muc transition-colors hover:bg-bm-cam-nhat focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-bm-ink transition-colors hover:bg-bm-orange-light focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <X className="h-4 w-4" />
           </DialogPrimitive.Close>
@@ -86,7 +86,7 @@ const DialogDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >(({ className, ...props }, ref) => (
-  <DialogPrimitive.Description ref={ref} className={cn("text-sm text-bm-muc-nhat", className)} {...props} />
+  <DialogPrimitive.Description ref={ref} className={cn("text-sm text-bm-ink-muted", className)} {...props} />
 ));
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 

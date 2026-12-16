@@ -37,12 +37,12 @@ describe("BmExamClock", () => {
     rerender(<BmExamClock remainingSeconds={300} />);
     const root = container.firstElementChild as HTMLElement;
     expect(root.getAttribute("data-phase")).toBe("last5");
-    expect(root.className).toContain("bg-bm-do-nhat");
-    expect(root.className).toContain("text-bm-do-dam");
+    expect(root.className).toContain("bg-bm-red-light");
+    expect(root.className).toContain("text-bm-red-dark");
     expect(screen.getByText("5 phút cuối")).toBeTruthy();
     rerender(<BmExamClock remainingSeconds={60} uploadWindow />);
     expect(screen.getByText("Tải bài lên")).toBeTruthy();
-    expect(root.className).toContain("bg-bm-vang-nhat");
+    expect(root.className).toContain("bg-bm-yellow-light");
   });
   it("announces once via single live region", () => {
     const { container, rerender } = render(<BmExamClock remainingSeconds={400} />);
@@ -81,17 +81,17 @@ describe("BmScoreSlip", () => {
     expect(container.querySelector("[data-abu=focus]")).toBeTruthy();
     expect(container.querySelector("[role=meter]")?.getAttribute("aria-valuenow")).toBe("62.8");
     const root = container.firstElementChild as HTMLElement;
-    expect(root.getAttribute("data-tier")).toBe("cam");
-    expect(root.className).toContain("bg-bm-cam-nhat");
+    expect(root.getAttribute("data-tier")).toBe("orange");
+    expect(root.className).toContain("bg-bm-orange-light");
     expect(container.querySelector("p.font-hand")).toBeNull();
   });
   it.each([
-    [30, "do", "bg-bm-do-nhat", "encourage"],
-    [50, "cam", "bg-bm-cam-nhat", "focus"],
-    [65, "vang", "bg-bm-vang-nhat", "excited"],
-    [70, "vang", "bg-bm-vang-nhat", "excited"],
-    [80, "la", "bg-bm-la-nhat", "celebrate"],
-    [85, "la", "bg-bm-la-nhat", "celebrate"],
+    [30, "red", "bg-bm-red-light", "encourage"],
+    [50, "orange", "bg-bm-orange-light", "focus"],
+    [65, "yellow", "bg-bm-yellow-light", "excited"],
+    [70, "yellow", "bg-bm-yellow-light", "excited"],
+    [80, "green", "bg-bm-green-light", "celebrate"],
+    [85, "green", "bg-bm-green-light", "celebrate"],
   ])("ratio %s", (ratio, tier, tint, abu) => {
     const { container } = render(<BmScoreSlip ratio={ratio} scoreLabel="x" />);
     const root = container.firstElementChild as HTMLElement;
@@ -106,7 +106,7 @@ describe("BmScoreSlip", () => {
     const c = screen.getByText("Em làm tốt, chú ý trình bày");
     expect(c.className).toContain("font-hand");
     expect(c.className).toContain("text-[20px]");
-    expect(c.className).toContain("text-bm-muc-do");
+    expect(c.className).toContain("text-bm-grade-red");
     expect(screen.getByText("10").className).toContain("text-[28px]");
   });
 });

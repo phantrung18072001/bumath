@@ -27,7 +27,7 @@ function Sec({ n, title, caption, children }: { n: number; title: string; captio
       <h2 id={`c${n}-title`} className="font-display text-[22px] font-bold">
         {n}. {title}
       </h2>
-      {caption && <p className="text-[13px] text-bm-muc-nhat">{caption}</p>}
+      {caption && <p className="text-[13px] text-bm-ink-muted">{caption}</p>}
       <div className="grid gap-block">{children}</div>
     </section>
   );
@@ -82,7 +82,7 @@ export function ComponentSectionsB() {
                 <DialogDescription>Bạn thắc mắc chỗ nào trong bài?</DialogDescription>
               </DialogHeader>
               <Input aria-invalid="true" defaultValue="" placeholder="Nhập câu hỏi" aria-label="Câu hỏi" />
-              <p className="text-sm text-bm-do-dam">Chưa đúng. Kiểm tra lại rồi nhập lại.</p>
+              <p className="text-sm text-bm-red-dark">Chưa đúng. Kiểm tra lại rồi nhập lại.</p>
               <DialogFooter><Button>Gửi câu hỏi</Button></DialogFooter>
             </DialogContent>
           </Dialog>

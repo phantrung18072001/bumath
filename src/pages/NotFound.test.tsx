@@ -94,4 +94,16 @@ describe('NotFound', () => {
     const link = screen.getByText('Về trang chủ')
     expect(link.tagName).toBe('A')
   })
+
+  it('renders Abu encourage illustration in v2 404 card', () => {
+    vi.mocked(useAuth).mockReturnValue({
+      user: null,
+      profile: null,
+      loading: false,
+      signOut: vi.fn(),
+    } as never)
+
+    renderNotFound()
+    expect(screen.getByRole('img', { name: 'Mèo Abu động viên' })).toBeInTheDocument()
+  })
 })

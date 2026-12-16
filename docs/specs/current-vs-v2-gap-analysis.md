@@ -183,7 +183,7 @@ Cần chốt 3 câu đầu trước khi lên kế hoạch, vì mỗi câu đổi
 ### Quyết định bổ sung đã chốt (2026-12-16)
 
 - **Phạm vi 1 tài khoản (câu 3 mục 9 `docs/specs/v2/INDEX.md`):** 1 tài khoản đã đóng học phí mở cả 2 nội dung (*Chuyên Toán* & *Toán điều kiện*), mọi trường/tỉnh và đổi trường mục tiêu tự do.
-- **Tên thương hiệu tạm chốt:** Đổi sang **"Toán Abu"** (lưu tập trung ở một config/hằng số dùng chung để sau này thay đổi dễ dàng).
+- **Tên thương hiệu:** Giữ thương hiệu **"BuMath-X"** (lưu tập trung ở một config/hằng số dùng chung để sau này thay đổi dễ dàng).
 - **Form tư vấn & nút hỗ trợ nổi:** Bỏ hẳn form tư vấn Google Sheets trên Landing; thay bằng **nút nổi "Hỗ trợ"** góc dưới phải (click mở popup **Chat Zalo** + **Facebook trang chủ** theo theme bản 2, cấu hình SĐT/link tập trung, tự ẩn khi vào phòng thi).
 - **Trang `/huong-dan`:** Giữ lại nhưng **làm ở phase cuối cùng**, thiết kế lại sau khi toàn bộ UI/UX các màn hình bản 2 đã hoàn thiện.
 - **Bước cuối trước go-live:** Clear sạch toàn bộ dữ liệu test/cũ + hoàn thiện 5 biểu cảm mèo Abu (SVG → WebP).

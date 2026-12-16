@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 
 export type ExamRoundState = "upcoming" | "open" | "inProgress" | "submitted" | "scored" | "lockedByTuition";
 
-const STATE_MAP: Record<ExamRoundState, { text: string; variant: "xam" | "cam" | "vang" | "xanh" | "muc" | "do"; Icon: LucideIcon }> = {
-  upcoming: { text: "Sắp mở", variant: "xam", Icon: Clock },
-  open: { text: "Đang mở", variant: "cam", Icon: CircleDot },
-  inProgress: { text: "Đang làm bài", variant: "vang", Icon: Pencil },
-  submitted: { text: "Đã nộp", variant: "xanh", Icon: CheckCircle2 },
-  scored: { text: "Đã có điểm", variant: "muc", Icon: Award },
-  lockedByTuition: { text: "Tạm khoá", variant: "do", Icon: Lock },
+const STATE_MAP: Record<ExamRoundState, { text: string; variant: "gray" | "orange" | "yellow" | "green" | "ink" | "red"; Icon: LucideIcon }> = {
+  upcoming: { text: "Sắp mở", variant: "gray", Icon: Clock },
+  open: { text: "Đang mở", variant: "orange", Icon: CircleDot },
+  inProgress: { text: "Đang làm bài", variant: "yellow", Icon: Pencil },
+  submitted: { text: "Đã nộp", variant: "green", Icon: CheckCircle2 },
+  scored: { text: "Đã có điểm", variant: "ink", Icon: Award },
+  lockedByTuition: { text: "Tạm khoá", variant: "red", Icon: Lock },
 };
 
 export type BmExamRoundCardProps = {
@@ -35,9 +35,9 @@ export function BmExamRoundCard({ title, state, dateLabel, actionLabel, onAction
           {text}
         </Badge>
       </div>
-      {dateLabel && <p className="mt-2 text-sm text-bm-muc-nhat bm-tabular">{dateLabel}</p>}
+      {dateLabel && <p className="mt-2 text-sm text-bm-ink-muted bm-tabular">{dateLabel}</p>}
       {state === "lockedByTuition" && (
-        <p className="mt-3 flex items-center gap-2 text-sm text-bm-cam-dam">
+        <p className="mt-3 flex items-center gap-2 text-sm text-bm-orange-dark">
           <Lock className="h-4 w-4" aria-hidden="true" />
           Hoàn thành học phí đợt này để mở đề.
         </p>

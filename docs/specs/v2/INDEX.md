@@ -1,4 +1,4 @@
-# Spec v2 INDEX — Toán Abu (BuMath bản 2)
+# Spec v2 INDEX — BuMath-X (Bản 2)
 
 > **Mã tài liệu:** SRS-LMS-MATH-2026 v2.0 (PO chốt toàn bộ ngày 2026-12-16)  
 > **Quy tắc đọc cho AI:** Chỉ đọc đúng **1–2 file** khớp với Phase đang làm bên dưới. Không đọc `docs/specs/archive/` hay `docs/archive/` trừ khi được yêu cầu rõ ràng.
@@ -8,7 +8,7 @@
 | Phase | Phạm vi | File spec cần đọc | Ghi chú workflow (`config.json`) |
 |---|---|---|---|
 | **Phase 23** | Theme bản 2 & mèo Abu giữ chỗ | `05-design-system.md` | Đã chạy 10/11; chờ duyệt 23-11 |
-| **Phase 24** | Khung chung, logo Toán Abu, nút nổi Hỗ trợ, 404 v2 | `01-overview-roles-layout.md`, `05-design-system.md` | `research: false` (layout rõ sẵn) |
+| **Phase 24** | Khung chung, logo BuMath-X, nút nổi Hỗ trợ, 404 v2 | `01-overview-roles-layout.md`, `05-design-system.md` | `research: false` (layout rõ sẵn) |
 | **Phase 25** | Công khai & tài khoản (thuần vào 10, bỏ duyệt tay) | `01-overview-roles-layout.md`, `05-design-system.md` | `research: false` |
 | **Phase 26** | Kho đề đặc sắc & cấu hình ngưỡng màu | `04-exam-bank-payment.md` (§4.11), `03-exam-goal-scoring.md` (§5.2) | `research: false` |
 | **Phase 27** | Trang chủ 4 ô & Chọn trường/tỉnh | `02-home-school-learn-qa.md` (§4.2–§4.3) | `research: false` |
@@ -39,7 +39,7 @@
 | 10 | Toán thường chọn theo tỉnh, thành thay vì theo trường | Có | **Đồng ý mặc định** (kèm địa giới hành chính hiện hành) |
 | 11 | Kho đề: ai được xem | Ai cũng xem đề. Lời giải và tải PDF dành cho học viên | **Đồng ý mặc định** (học viên đã đóng học phí mới tải PDF & xem lời giải) |
 | 12 | Mèo Abu: tệp gốc và quyền sử dụng | Dùng bản vẽ thay thế cho tới khi có tệp gốc | **Tự vẽ SVG hoàn chỉnh 5 biểu cảm theo phong cách bản 2 và xuất WebP** (Phase 32) |
-| 13 | Tên thương hiệu, logo, thông tin ngân hàng, kênh Zalo hỗ trợ | "Toán Abu" là tên tạm. Các ô ngân hàng đang để trống | **Chốt tạm tên "Toán Abu"** (config tập trung); Zalo/Facebook/ngân hàng cấu hình trong admin trước go-live |
+| 13 | Tên thương hiệu, logo, thông tin ngân hàng, kênh Zalo hỗ trợ | Tên tạm trong bản thảo chưa chốt. Các ô ngân hàng đang để trống | **Chốt thương hiệu "BuMath-X"** (config tập trung); Zalo/Facebook/ngân hàng cấu hình trong admin trước go-live |
 | 14 | Cách nhận học phí | Chuyển khoản qua mã QR, tự đối soát. Quản trị duyệt tay khi cần | **VietQR + webhook SePay** (Supabase Edge Function) + duyệt tay dự phòng *(chốt flow & design chi tiết trước Phase 31)* |
 | 15 | Quy mô: số giờ video, số học sinh thi cùng lúc | Thiết kế cho 500 đến 1.000 học sinh thi cùng lúc | **Giữ mục tiêu 500–1.000 HS thi cùng lúc** (tối ưu vận hành ở v5.0) |
 | 16 | Cam kết trả lời hỏi đáp | Câu gửi trước 12:00 thứ Sáu được trả lời trước 22:00 Chủ nhật | **Không ràng buộc mốc cuối tuần**: giảng viên trả lời lúc nào rảnh; nhãn `Chờ trả lời` / `Đã trả lời` |

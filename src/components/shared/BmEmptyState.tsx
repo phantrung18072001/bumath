@@ -36,10 +36,10 @@ export interface BmEmptyStateProps {
 
 export function BmEmptyState({ expression = "welcome", title, description, actionLabel, onAction, className }: BmEmptyStateProps) {
   return (
-    <div className={cn("flex flex-col items-center gap-3 rounded-card border border-bm-vien bg-bm-trang p-6 text-center", className)}>
+    <div className={cn("flex flex-col items-center gap-3 rounded-card border border-bm-line bg-bm-white p-6 text-center", className)}>
       <Abu expression={expression} size={104} />
-      <h3 className="font-display text-[22px] font-bold text-bm-muc">{title}</h3>
-      {description && <p className="text-sm text-bm-muc-nhat bm-prose">{description}</p>}
+      <h3 className="font-display text-[22px] font-bold text-bm-ink">{title}</h3>
+      {description && <p className="text-sm text-bm-ink-muted bm-prose">{description}</p>}
       {actionLabel && <Button onClick={onAction}>{actionLabel}</Button>}
     </div>
   );

@@ -17,7 +17,7 @@ function Sec({ n, title, caption, children }: { n: number; title: string; captio
       <h2 id={`c${n}-title`} className="font-display text-[22px] font-bold">
         {n}. {title}
       </h2>
-      {caption && <p className="text-[13px] text-bm-muc-nhat">{caption}</p>}
+      {caption && <p className="text-[13px] text-bm-ink-muted">{caption}</p>}
       <div className="grid gap-block">{children}</div>
     </section>
   );
@@ -41,7 +41,7 @@ export function ComponentSectionsA() {
       <Sec n={1} title="Nút" caption="Thường, Di chuột, Bấm, Focus, Vô hiệu, Bật">
         {BUTTONS.map((b) => (
           <div key={b.label} className="flex flex-wrap items-center gap-3">
-            <span className="w-16 text-[13px] text-bm-muc-nhat">{b.label}</span>
+            <span className="w-16 text-[13px] text-bm-ink-muted">{b.label}</span>
             <Button variant={b.variant} size={b.size}>{b.text}</Button>
             <Button variant={b.variant} size={b.size} data-force="hover">{b.text}</Button>
             <Button variant={b.variant} size={b.size} data-force="active">{b.text}</Button>
@@ -51,7 +51,7 @@ export function ComponentSectionsA() {
           </div>
         ))}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="w-16 text-[13px] text-bm-muc-nhat">Biểu tượng</span>
+          <span className="w-16 text-[13px] text-bm-ink-muted">Biểu tượng</span>
           <Button size="icon" variant="secondary" aria-label="Thêm câu hỏi"><Plus /></Button>
           <Button size="icon" variant="secondary" aria-label="Xem bài" disabled><Eye /></Button>
         </div>
@@ -59,12 +59,12 @@ export function ComponentSectionsA() {
 
       <Sec n={2} title="Nhãn trạng thái" caption="6 kiểu, có và không có biểu tượng">
         <div className="flex flex-wrap gap-3">
-          {(["cam", "xanh", "do", "vang", "xam", "muc"] as const).map((v) => (
+          {(["orange", "green", "red", "yellow", "gray", "ink"] as const).map((v) => (
             <Badge key={v} variant={v}>{v}</Badge>
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
-          {(["cam", "xanh", "do", "vang", "xam", "muc"] as const).map((v) => (
+          {(["orange", "green", "red", "yellow", "gray", "ink"] as const).map((v) => (
             <Badge key={v} variant={v}><Eye aria-hidden />{v}</Badge>
           ))}
         </div>
@@ -82,7 +82,7 @@ export function ComponentSectionsA() {
       </Sec>
 
       <Sec n={4} title="Ô trang chủ" caption="Thường, Di chuột, Bấm, Focus">
-        {(["cam", "trang"] as const).map((v) => (
+        {(["orange", "white"] as const).map((v) => (
           <div key={v} className="grid gap-block tab:grid-cols-2 lg:grid-cols-4">
             <BmTile variant={v} title="Học theo lớp" description="Lớp 7, 8, 9" />
             <BmTile variant={v} title="Học theo lớp" description="Lớp 7, 8, 9" data-force="hover" />
@@ -116,7 +116,7 @@ export function ComponentSectionsA() {
         <div className="grid gap-block tab:grid-cols-2">
           {VIDEO_STATES.map((s) => (
             <BmVideoFrame key={s} state={s}>
-              <div className="flex h-full w-full items-center justify-center text-bm-phan">Khung phát video</div>
+              <div className="flex h-full w-full items-center justify-center text-bm-chalk">Khung phát video</div>
             </BmVideoFrame>
           ))}
         </div>

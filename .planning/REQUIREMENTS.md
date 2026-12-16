@@ -1,10 +1,10 @@
-# Requirements: BuMath LMS v4.0 — Toán Abu (BuMath bản 2)
+# Requirements: BuMath-X LMS v4.0 (Bản 2)
 
 **Defined:** 2026-12-16
 **Core Value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
 **Nguồn:** `docs/specs/v2/INDEX.md` (các phần tách gọn từ SRS-LMS-MATH-2026 v2.0; bản gốc tại `docs/specs/archive/system_version2-full.md`) + `docs/specs/image/system_version2/` + quyết định PO cho 17 câu hỏi trong `docs/specs/current-vs-v2-gap-analysis.md` (đã chốt ngày 2026-12-16)
 
-Phạm vi v4.0: chuyển hẳn sang sản phẩm **Toán Abu (BuMath bản 2)** chỉ ôn thi vào lớp 10 (Chuyên Toán & Toán điều kiện), toàn bộ 59 yêu cầu v4.0 (bao gồm Thi thử tự luận linh hoạt, Thanh toán SePay webhook và Hoàn thiện ra mắt) đã được map vào Phases 23–32 (phần vận hành Phase 22 chuyển sang v5.0). Công nghệ giữ nguyên (Vite + React + Supabase).
+Phạm vi v4.0: chuyển hẳn sang sản phẩm **BuMath-X (Bản 2)** chỉ ôn thi vào lớp 10 (Chuyên Toán & Toán điều kiện), toàn bộ 59 yêu cầu v4.0 (bao gồm Thi thử tự luận linh hoạt, Thanh toán SePay webhook và Hoàn thiện ra mắt) đã được map vào Phases 23–32 (phần vận hành Phase 22 chuyển sang v5.0). Công nghệ giữ nguyên (Vite + React + Supabase).
 
 ## v4.0 Requirements
 
@@ -14,24 +14,24 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **Toán Abu (BuMath bản 2)** 
 - [x] **THEME-02**: Font Baloo 2 (tiêu đề), Be Vietnam Pro (thân), Times New Roman (đề thi), Patrick Hand (điểm, lời phê) theo thang cỡ §7; KaTeX giữ nạp lười
 - [x] **THEME-03**: Thang khoảng cách 4–36px, bo góc 22/18/12, viền mực 2px + bóng cứng 3–6px cho phần tử nhấn, nền giấy kẻ ô; nút cao ≥44px
 - [x] **THEME-04**: 17 component bản 2 với đủ trạng thái (§7.5), dựng trên shadcn/Radix; chữ trên nền Cam Abu luôn màu mực
-- [x] **THEME-05**: Component mèo Abu 5 biểu cảm (`ABU_ART` giữ chỗ trong Phase 23; hoàn thiện bộ SVG → WebP chính thức ở `LAUNCH-01`) và thương hiệu **"Toán Abu"** dùng config tập trung
+- [x] **THEME-05**: Component mèo Abu 5 biểu cảm (`ABU_ART` giữ chỗ trong Phase 23; hoàn thiện bộ SVG → WebP chính thức ở `LAUNCH-01`) và thương hiệu **"BuMath-X"** dùng config tập trung
 - [x] **THEME-06**: Đạt yêu cầu truy cập §7.7 (tương phản, focus, giảm chuyển động)
 - [ ] **THEME-07**: Trang 404 theme bản 2 (làm từ Phase 24) và dọn gỡ bỏ hoàn toàn các màn/route/CSS lớp cũ không còn giữ (lớp 7–8, gói học `/quan-tri/goi-hoc`, bài tập về nhà `/quan-tri/bai-nop`, đề trắc nghiệm cũ, tài liệu lớp 7–8 `/tai-lieu` & `/quan-tri/tai-lieu`, form tư vấn Google Sheets) ở Phase 32
 
 ### Khung chung (§4.1, §4.14)
 
-- [ ] **LAYOUT-01**: Thanh trên 62px nền Cam Abu, viền dưới 2px, dính khi cuộn: logo **"Toán Abu"** + Abu, "Các đề thi đặc sắc trên cả nước" có nhãn đếm đề mới 7 ngày (dưới 720px rút gọn), chuông, tài khoản (mã học sinh, trường mục tiêu)
-- [ ] **LAYOUT-02**: Cột trái 264px: thẻ cam "Thi thử định kỳ, mô phỏng thực chiến" trên cùng (trạng thái động theo đợt thi sắp/đang mở), Trang chủ, Khoá học của tôi, Mục tiêu và kết quả, Câu hỏi của tôi, Thanh toán
-- [ ] **LAYOUT-03**: Responsive: ≥1024 có cột trái, nội dung tối đa 1120px; 720–1023 thanh đáy 5 mục (Thi thử nổi giữa); <720 một cột; <480 chỉ đầu mèo. Giữ quy tắc không tràn viewport
-- [ ] **LAYOUT-04**: Khung quản trị và tổ chấm dùng cùng theme; menu theo §3.1 khu nội bộ (gỡ bỏ các mục cũ không giữ: bài nộp bài tập, gói học, tài liệu lớp 7–8)
-- [ ] **LAYOUT-05**: Nút nổi **"Hỗ trợ"** góc dưới phải: bấm vào hiện popup **Chat Zalo** + **Facebook trang chủ** theo theme bản 2; SĐT/link lấy từ config chung; tự ẩn khi vào phòng thi tập trung
+- [x] **LAYOUT-01**: Thanh trên 62px nền Cam Abu, viền dưới 2px, dính khi cuộn: logo **"BuMath-X"** + Abu, "Các đề thi đặc sắc trên cả nước" có nhãn đếm đề mới 7 ngày (dưới 720px rút gọn), chuông, tài khoản (mã học sinh, trường mục tiêu)
+- [x] **LAYOUT-02**: Cột trái 264px: thẻ cam "Thi thử định kỳ, mô phỏng thực chiến" trên cùng (trạng thái động theo đợt thi sắp/đang mở), Trang chủ, Khoá học của tôi, Mục tiêu và kết quả, Câu hỏi của tôi, Thanh toán
+- [x] **LAYOUT-03**: Responsive: ≥1024 có cột trái, nội dung tối đa 1120px; 720–1023 thanh đáy 5 mục (Thi thử nổi giữa); <720 một cột; <480 chỉ đầu mèo. Giữ quy tắc không tràn viewport
+- [x] **LAYOUT-04**: Khung quản trị và tổ chấm dùng cùng theme; menu theo §3.1 khu nội bộ (gỡ bỏ các mục cũ không giữ: bài nộp bài tập, gói học, tài liệu lớp 7–8)
+- [x] **LAYOUT-05**: Nút nổi **"Hỗ trợ"** góc dưới phải: bấm vào hiện popup **Chat Zalo** + **Facebook trang chủ** theo theme bản 2; SĐT/link lấy từ config chung; tự ẩn khi vào phòng thi tập trung
 
 ### Công khai và tài khoản
 
 - [ ] **AUTH-01**: Đăng nhập theo theme mới, giữ luồng hiện có
 - [ ] **AUTH-02**: Quên mật khẩu: gửi email đặt lại và trang đặt mật khẩu mới (Supabase Auth)
 - [ ] **AUTH-03**: Đăng ký theo theme mới (thêm bước xác nhận phụ huynh đồng ý theo bản 2); **bỏ bước admin duyệt tài khoản** — đăng ký xong vào ngay ở mức miễn phí, quyền học & thi dựa theo trạng thái học phí
-- [ ] **PUB-01**: Landing thiết kế lại hoàn toàn theo bản 2 thuần **Toán Abu — ôn thi vào 10** (Abu, cam trắng, học phí 4.000.000đ chia 2 đợt; bỏ khối lớp 7–8, bỏ bảng giá 6 gói, bỏ form tư vấn Google Sheets vì đã có `LAYOUT-05`)
+- [ ] **PUB-01**: Landing thiết kế lại hoàn toàn theo bản 2 thuần **BuMath-X — ôn thi vào 10** (Abu, cam trắng, học phí 4.000.000đ chia 2 đợt; bỏ khối lớp 7–8, bỏ bảng giá 6 gói, bỏ form tư vấn Google Sheets vì đã có `LAYOUT-05`)
 - [ ] **PUB-02**: Trang giới thiệu theo theme mới, nội dung thuần ôn thi vào 10
 - [ ] **PUB-03**: Học thử: khách xem được bài học thử miễn phí không cần đăng nhập, có lời mời đăng ký (FR-12)
 
@@ -101,7 +101,7 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **Toán Abu (BuMath bản 2)** 
 
 ### Hoàn thiện ra mắt (Launch & Cleanup)
 
-- [ ] **LAUNCH-01**: Vẽ hoàn chỉnh 5 biểu cảm mèo Abu bằng **SVG** và xuất **WebP** tối ưu thay thế toàn bộ bản giữ chỗ trong `ABU_ART`; xác nhận tên thương hiệu **"Toán Abu"** hiển thị thống nhất qua config chung
+- [ ] **LAUNCH-01**: Vẽ hoàn chỉnh 5 biểu cảm mèo Abu bằng **SVG** và xuất **WebP** tối ưu thay thế toàn bộ bản giữ chỗ trong `ABU_ART`; xác nhận tên thương hiệu **"BuMath-X"** hiển thị thống nhất qua config chung
 - [ ] **LAUNCH-02**: Thiết kế lại trang `/huong-dan` theo toàn bộ UI/UX thực tế của bản 2 (thực hiện sau khi các màn hình chính đã ổn định)
 - [ ] **LAUNCH-03**: Kịch bản và thao tác dọn sạch toàn bộ dữ liệu test/cũ (tài khoản test, tin nhắn hỏi đáp test, đề/bài nộp cũ, gói cũ) trước go-live để sẵn sàng nạp danh sách trường chính thức
 
@@ -149,11 +149,11 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 | THEME-04 | Phase 23 | Complete |
 | THEME-05 | Phase 23 | Complete |
 | THEME-06 | Phase 23 | Complete |
-| LAYOUT-01 | Phase 24 | Pending |
-| LAYOUT-02 | Phase 24 | Pending |
-| LAYOUT-03 | Phase 24 | Pending |
-| LAYOUT-04 | Phase 24 | Pending |
-| LAYOUT-05 | Phase 24 | Pending |
+| LAYOUT-01 | Phase 24 | Complete |
+| LAYOUT-02 | Phase 24 | Complete |
+| LAYOUT-03 | Phase 24 | Complete |
+| LAYOUT-04 | Phase 24 | Complete |
+| LAYOUT-05 | Phase 24 | Complete |
 | AUTH-01 | Phase 25 | Pending |
 | AUTH-02 | Phase 25 | Pending |
 | AUTH-03 | Phase 25 | Pending |

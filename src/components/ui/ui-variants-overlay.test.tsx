@@ -25,7 +25,7 @@ describe("RatioBar", () => {
     const desc = document.getElementById(meter.getAttribute("aria-describedby")!);
     expect(desc?.textContent).toContain("62,8%");
     expect(desc?.textContent).toContain("Đang tiến bộ");
-    for (const k of ["do", "cam", "vang", "la"]) {
+    for (const k of ["red", "orange", "yellow", "green"]) {
       expect(container.querySelector(`[data-segment="${k}"]`)).not.toBeNull();
     }
     expect((container.querySelector("[data-needle]") as HTMLElement).style.left).toBe("62.8%");
@@ -39,7 +39,7 @@ describe("RatioBar", () => {
   it("Progress track is v2", () => {
     const { container } = render(<Progress value={30} />);
     const root = container.firstChild as HTMLElement;
-    expect(root.className).toContain("bg-bm-xam");
+    expect(root.className).toContain("bg-bm-gray");
     expect(root.className).toContain("rounded-full");
   });
 });
@@ -60,7 +60,7 @@ describe("Dialog", () => {
   it("has v2 classes and close label", () => {
     render(<D />);
     const c = screen.getByRole("dialog");
-    for (const k of ["rounded-tile", "border-2", "border-bm-muc", "shadow-hard-l", "bg-bm-trang", "max-w-md"]) {
+    for (const k of ["rounded-tile", "border-2", "border-bm-ink", "shadow-hard-l", "bg-bm-white", "max-w-md"]) {
       expect(c.className).toContain(k);
     }
     expect(screen.getByLabelText("Đóng").className).toContain("h-11");

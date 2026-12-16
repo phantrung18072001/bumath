@@ -21,7 +21,7 @@ Equivalent `npm run ...` commands generally work, but avoid mixing lockfile upda
 
 ## Coding Style & Naming Conventions
 
-Write React components in TypeScript with `.tsx` files and use the `@/` alias for imports from `src` when it improves readability. Follow existing formatting: two-space indentation, double quotes, semicolons, and functional React components. Keep component files in PascalCase (`AdminLayout.tsx`), hooks in camelCase starting with `use` (`use-mobile.tsx` exports `useMobile`), and library helpers in descriptive kebab or camel case (`slugify.ts`, `validators.ts`). Prefer Tailwind utility classes and existing shadcn/Radix primitives over custom widget implementations.
+Write React components in TypeScript with `.tsx` files and use the `@/` alias for imports from `src` when it improves readability. **English-only code identifiers:** only user-facing UI text (labels, copy, error messages, aria-labels) may be in Vietnamese; all code identifiers — variable/function/type/file names, CSS custom properties, Tailwind color tokens, component variant names, branch names, and commit messages — MUST be in English. Follow existing formatting: two-space indentation, double quotes, semicolons, and functional React components. Keep component files in PascalCase (`AdminLayout.tsx`), hooks in camelCase starting with `use` (`use-mobile.tsx` exports `useMobile`), and library helpers in descriptive kebab or camel case (`slugify.ts`, `validators.ts`). Prefer Tailwind utility classes and existing shadcn/Radix primitives over custom widget implementations.
 
 ## Testing Guidelines
 
@@ -29,7 +29,7 @@ Vitest runs in `jsdom` with Testing Library matchers from `src/test/setup.ts`. A
 
 ## Commit & Pull Request Guidelines
 
-Recent history uses Conventional Commit-style messages such as `feat(chat): implement reply threading in UI`, `fix: replace solid bg-white...`, and `docs(20): research phase...`. Use `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`, with an optional scope. PRs should include a short behavior summary, test results, linked issue or planning reference when applicable, and screenshots for visible UI changes.
+Recent history uses Conventional Commit-style messages such as `feat(chat): implement reply threading in UI`, `fix: replace solid bg-white...`, and `docs(20): research phase...`. Always work on a dedicated phase/feature branch (never commit phase work directly to `main`), and write all branch names and commit messages in English (`gsd/phase-XX-english-slug`). Use `feat`, `fix`, `docs`, `test`, `refactor`, or `chore`, with an optional scope. PRs should include a short behavior summary, test results, linked issue or planning reference when applicable, and screenshots for visible UI changes.
 
 ## Security & Configuration Tips
 
@@ -49,6 +49,8 @@ If the user later moves away from Vercel to self-hosting, remind them to revisit
 
 ## Spec Loading & Harness Rules
 
+- **Never guess — ask first (CRITICAL):** Whenever any requirement is unclear, information is missing (URLs, copy, data, env/config, edge cases), or a system/UI/logic design decision needs locking down, STOP and ask the user to clarify/confirm before planning or writing code. Never invent placeholders, silent defaults, or assumptions.
+- **Mandatory GSD phase workflow:** For any roadmap phase ("triển khai phase X", "start phase X"), MUST follow the GSD skills in order — `gsd-discuss-phase` → `gsd-plan-phase` → `gsd-execute-phase` (atomic plan commits + `XX-NN-PLAN.md` / `XX-NN-SUMMARY.md`) → `gsd-verify-work` (`XX-VERIFICATION.md` + `XX-UAT.md`). Never freehand-implement a phase in one pass, and never mark a phase `Complete` in `STATE.md`/`ROADMAP.md`/`REQUIREMENTS.md` before human UAT passes.
 - **Progressive spec loading:** Start at `docs/specs/v2/INDEX.md` and read only the 1–2 files mapped to the active phase. Do not read `docs/specs/archive/` or `docs/archive/` unless explicitly requested.
 - **Fast local testing:** Use `yarn test:fast src/path/to/file.test.ts` (`--reporter=dot`) while iterating; run `yarn ci:local` once when closing a phase or before pushing.
 - **Phase 31 payment gate:** Before planning/executing Phase 31 (Tuition & SePay webhook), prompt the PO to review and lock down detailed payment flow & UI design (`PAY-01..03`).
