@@ -14,7 +14,7 @@ Phạm vi đợt này: theme bản 2 + 21 màn hình làm được ngay (phần 
 - [x] **THEME-02**: Font Baloo 2 (tiêu đề), Be Vietnam Pro (thân), Times New Roman (đề thi), Patrick Hand (điểm, lời phê) theo thang cỡ §7; KaTeX giữ nạp lười
 - [ ] **THEME-03**: Thang khoảng cách 4–36px, bo góc 22/18/12, viền mực 2px + bóng cứng 3–6px cho phần tử nhấn, nền giấy kẻ ô; nút cao ≥44px
 - [ ] **THEME-04**: 17 component bản 2 với đủ trạng thái (§7.5), dựng trên shadcn/Radix; chữ trên nền Cam Abu luôn màu mực
-- [ ] **THEME-05**: Component mèo Abu 5 biểu cảm (ảnh giữ chỗ, thay được khi có art thật)
+- [x] **THEME-05**: Component mèo Abu 5 biểu cảm (ảnh giữ chỗ, thay được khi có art thật)
 - [x] **THEME-06**: Đạt yêu cầu truy cập §7.7 (tương phản, focus, giảm chuyển động)
 - [ ] **THEME-07**: 6 màn chỉ có ở bản hiện tại (/huong-dan, /tai-lieu, /quan-tri/bai-nop, /quan-tri/bai-nop/:id, /quan-tri/goi-hoc, /quan-tri/tai-lieu) và trang 404 giữ chức năng, chỉ đổi sang theme mới
 
@@ -139,7 +139,7 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 | THEME-02 | Phase 23 | Complete |
 | THEME-03 | Phase 23 | Pending |
 | THEME-04 | Phase 23 | Pending |
-| THEME-05 | Phase 23 | Pending |
+| THEME-05 | Phase 23 | Complete |
 | THEME-06 | Phase 23 | Complete |
 | THEME-07 | Phase 30 | Pending |
 | LAYOUT-01 | Phase 24 | Pending |
