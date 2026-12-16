@@ -2,8 +2,8 @@
 phase: 23
 slug: theme-ban-2-va-meo-abu
 status: draft
-nyquist_compliant: false
-wave_0_complete: false
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-12-16
 ---
 
@@ -38,20 +38,20 @@ created: 2026-12-16
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 23-01-01 | 01 | 1 | THEME-01, THEME-06 | unit | `yarn test src/lib/theme/tokens.contrast.test.ts` | ❌ W0 | ⬜ pending |
-| 23-01-02 | 01 | 1 | THEME-02 | unit | `yarn test src/hooks/useHandwritingFont.test.ts` | ❌ W0 | ⬜ pending |
-| 23-02-01 | 02 | 1 | THEME-05 | unit | `yarn test src/components/shared/abu` | ❌ W0 | ⬜ pending |
-| 23-02-02 | 02 | 1 | THEME-05 | RTL | `yarn test src/components/shared/Abu.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-03-01 | 03 | 2 | THEME-02, THEME-03 | unit | `yarn test src/lib/theme/tailwind-config.test.ts src/lib/theme/fonts.test.ts` | ❌ W0 | ⬜ pending |
-| 23-03-02 | 03 | 2 | THEME-01, THEME-06 | unit | `yarn test src/lib/theme/tokens.css.test.ts` | ❌ W0 | ⬜ pending |
-| 23-04-01 | 04 | 1 | THEME-01 | RTL | `yarn test src/components/ui/sonner.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-05-01 | 05 | 3 | THEME-04, THEME-06 | RTL | `yarn test src/components/ui/ui-variants.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-06-01 | 06 | 3 | THEME-04, THEME-06 | RTL | `yarn test src/components/ui/ui-variants-overlay.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-07-01 | 07 | 4 | THEME-04 | RTL | `yarn test src/components/shared/bm-set-a.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-08-01 | 08 | 4 | THEME-04, THEME-06 | RTL | `yarn test src/components/shared/bm-set-b.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-09-01 | 09 | 5 | THEME-04, THEME-05 | RTL | `yarn test src/pages/dev/UiShowcasePage.test.tsx` | ❌ W0 | ⬜ pending |
-| 23-10-01 | 10 | 6 | THEME-04 | script test | `yarn test scripts/audit-public-bundle.test.ts` | exists (extend) | ⬜ pending |
-| 23-11-01 | 11 | 7 | THEME-01..06 | gate | `yarn ci:local && yarn build:seo && yarn audit:bundle:public && yarn audit:api` | exists | ⬜ pending |
+| 23-01-01 | 01 | 1 | THEME-01, THEME-06 | unit | `yarn test src/lib/theme/tokens.contrast.test.ts` | ❌ W0 | ✅ green |
+| 23-01-02 | 01 | 1 | THEME-02 | unit | `yarn test src/hooks/useHandwritingFont.test.ts` | ❌ W0 | ✅ green |
+| 23-02-01 | 02 | 1 | THEME-05 | unit | `yarn test src/components/shared/abu` | ❌ W0 | ✅ green |
+| 23-02-02 | 02 | 1 | THEME-05 | RTL | `yarn test src/components/shared/Abu.test.tsx` | ❌ W0 | ✅ green |
+| 23-03-01 | 03 | 2 | THEME-02, THEME-03 | unit | `yarn test src/lib/theme/tailwind-config.test.ts src/lib/theme/fonts.test.ts` | ❌ W0 | ✅ green |
+| 23-03-02 | 03 | 2 | THEME-01, THEME-06 | unit | `yarn test src/lib/theme/tokens.css.test.ts` | ❌ W0 | ✅ green |
+| 23-04-01 | 04 | 1 | THEME-01 | RTL | `yarn test src/components/ui/sonner.test.tsx` | ❌ W0 | ✅ green |
+| 23-05-01 | 05 | 3 | THEME-04, THEME-06 | RTL | `yarn test src/components/ui/ui-variants.test.tsx` | ❌ W0 | ✅ green |
+| 23-06-01 | 06 | 3 | THEME-04, THEME-06 | RTL | `yarn test src/components/ui/ui-variants-overlay.test.tsx` | ❌ W0 | ✅ green |
+| 23-07-01 | 07 | 4 | THEME-04 | RTL | `yarn test src/components/shared/bm-set-a.test.tsx` | ❌ W0 | ✅ green |
+| 23-08-01 | 08 | 4 | THEME-04, THEME-06 | RTL | `yarn test src/components/shared/bm-set-b.test.tsx` | ❌ W0 | ✅ green |
+| 23-09-01 | 09 | 5 | THEME-04, THEME-05 | RTL | `yarn test src/pages/dev/UiShowcasePage.test.tsx` | ❌ W0 | ✅ green |
+| 23-10-01 | 10 | 6 | THEME-04 | script test | `yarn test scripts/audit-public-bundle.test.ts` | exists (extend) | ✅ green |
+| 23-11-01 | 11 | 7 | THEME-01..06 | gate | `yarn ci:local && yarn build:seo && yarn audit:bundle:public && yarn audit:api` | exists | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -59,13 +59,13 @@ created: 2026-12-16
 
 ## Wave 0 Requirements
 
-- [ ] `src/lib/theme/{tokens.ts,contrast.ts}` + `tokens.contrast.test.ts` (plan 01)
-- [ ] `src/lib/theme/{tokens.css.test.ts,fonts.test.ts,tailwind-config.test.ts}` (plan 03; written before/with the config edits)
-- [ ] `src/components/shared/abu/*` + `Abu.test.tsx` (plan 02)
-- [ ] `src/components/ui/sonner.test.tsx` (plan 04)
-- [ ] `scripts/audit-public-bundle.mjs` showcase-leak extension + test (plan 10)
-- [ ] `src/pages/dev/UiShowcasePage.test.tsx` (plan 09)
-- [ ] Framework install: none (only `yarn remove next-themes` in plan 04)
+- [x] `src/lib/theme/{tokens.ts,contrast.ts}` + `tokens.contrast.test.ts` (plan 01)
+- [x] `src/lib/theme/{tokens.css.test.ts,fonts.test.ts,tailwind-config.test.ts}` (plan 03; written before/with the config edits)
+- [x] `src/components/shared/abu/*` + `Abu.test.tsx` (plan 02)
+- [x] `src/components/ui/sonner.test.tsx` (plan 04)
+- [x] `scripts/audit-public-bundle.mjs` showcase-leak extension + test (plan 10)
+- [x] `src/pages/dev/UiShowcasePage.test.tsx` (plan 09)
+- [x] Framework install: none (only `yarn remove next-themes` in plan 04)
 
 ---
 
@@ -83,11 +83,11 @@ created: 2026-12-16
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 60s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 60s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** automated gate green 2026-12-16 (LHCI ran and passed; manual walkthrough pending)
