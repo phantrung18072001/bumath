@@ -6,6 +6,10 @@ export interface Profile {
   address: string
   role: 'student' | 'teacher' | 'admin'
   created_at: string
+  student_code?: string | null
+  target_school_name?: string | null
+  tuition_status?: 'free' | 'installment_1_active' | 'installment_1_overdue' | 'paid_full' | null
+  tuition_due_at?: string | null
 }
 
 export interface AuthContextValue {
