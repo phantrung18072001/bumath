@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ExternalLink, Eye, EyeOff, FileText, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, FileText, Loader2, Pencil, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { BmSearchInput } from "@/components/shared/BmSearchInput";
@@ -61,16 +61,31 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function UploadFilePreview({
-  file,
+function ExamBankFileField({
+  id,
   label,
+  required,
+  file,
+  inputRef,
+  onSelectFile,
   onClear,
+  existingNote,
+  existingActionLabel,
+  onExistingAction,
 }: {
-  file: File | null;
+  id: string;
   label: string;
+  required?: boolean;
+  file: File | null;
+  inputRef: RefObject<HTMLInputElement>;
+  onSelectFile: (file: File | null) => void;
   onClear: () => void;
+  existingNote?: string | null;
+  existingActionLabel?: string | null;
+  onExistingAction?: () => void;
 }) {
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     if (!file || typeof URL.createObjectURL !== "function") {
@@ -84,53 +99,148 @@ function UploadFilePreview({
     };
   }, [file]);
 
-  if (!file) return null;
-
-  const isImage = file.type.startsWith("image/") || isExamBankImagePath(file.name);
+  const isImage = file ? file.type.startsWith("image/") || isExamBankImagePath(file.name) : false;
 
   return (
-    <div className="mt-2 rounded-ctl border border-bm-line bg-bm-surface p-2.5 space-y-2">
-      <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-bm-ink truncate">
-          {file.name} ({formatFileSize(file.size)})
-        </span>
-        <div className="flex items-center gap-2 shrink-0">
-          {objectUrl && (
-            <a
-              href={objectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-bm-orange-dark hover:underline"
-            >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              Mở tab mới
-            </a>
-          )}
-          <button
-            type="button"
-            onClick={onClear}
-            className="inline-flex items-center gap-0.5 font-bold text-bm-red-dark hover:underline"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-            Bỏ chọn
-          </button>
-        </div>
-      </div>
+    <div className="space-y-1.5">
+      <Label htmlFor={id} className="font-bold text-sm block">
+        {label} {required && <span className="text-bm-red">*</span>}
+      </Label>
 
-      {objectUrl &&
-        (isImage ? (
-          <img
-            src={objectUrl}
-            alt={`Xem trước ${label}`}
-            className="max-h-44 w-full object-contain rounded-ctl border border-bm-line bg-bm-white"
-          />
-        ) : (
-          <iframe
-            src={objectUrl}
-            title={`Xem trước ${label}`}
-            className="h-44 w-full rounded-ctl border border-bm-line bg-bm-white"
-          />
-        ))}
+      <input
+        id={id}
+        ref={inputRef}
+        type="file"
+        accept=".pdf,image/jpeg,image/png,image/webp"
+        className="sr-only"
+        onChange={(e) => onSelectFile(e.target.files?.[0] ?? null)}
+      />
+
+      {!file ? (
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => inputRef.current?.click()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              inputRef.current?.click();
+            }
+          }}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            const dropped = e.dataTransfer.files?.[0] ?? null;
+            if (dropped) onSelectFile(dropped);
+          }}
+          className={`flex flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed p-5 text-center cursor-pointer transition-colors min-h-[140px] ${
+            isDragging
+              ? "border-bm-ink bg-bm-orange-light"
+              : "border-bm-ink/35 bg-bm-surface/70 hover:border-bm-orange-dark hover:bg-bm-orange-light/50"
+          }`}
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-bm-ink bg-bm-orange-light text-bm-ink">
+            <Upload className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="space-y-0.5">
+            <p className="text-sm font-bold text-bm-ink">Chọn tệp hoặc kéo thả vào đây</p>
+            <p className="text-xs text-bm-ink-muted">PDF, JPG, PNG, WebP • tối đa 20MB</p>
+          </div>
+          {existingNote && (
+            <div
+              className="mt-1 flex flex-wrap items-center justify-center gap-2 rounded-full border border-bm-line bg-bm-white px-3 py-1 text-xs"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="text-bm-ink-muted">{existingNote}</span>
+              {existingActionLabel && onExistingAction && (
+                <button
+                  type="button"
+                  onClick={onExistingAction}
+                  className="font-bold text-bm-red-dark underline"
+                >
+                  {existingActionLabel}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="rounded-card border-2 border-bm-ink bg-bm-white overflow-hidden shadow-hard-s">
+          <div className="h-44 bg-bm-surface flex items-center justify-center p-2">
+            {objectUrl ? (
+              isImage ? (
+                <img
+                  src={objectUrl}
+                  alt={`Xem trước ${label}`}
+                  className="max-h-full max-w-full object-contain rounded-ctl"
+                />
+              ) : (
+                <iframe
+                  src={objectUrl}
+                  title={`Xem trước ${label}`}
+                  className="h-full w-full rounded-ctl border border-bm-line bg-bm-white"
+                />
+              )
+            ) : (
+              <div className="flex flex-col items-center gap-1 text-xs text-bm-ink-muted">
+                <FileText className="h-6 w-6" aria-hidden="true" />
+                <span className="truncate max-w-[220px] font-semibold text-bm-ink">
+                  {file.name}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="border-t border-bm-line bg-bm-white px-3 py-2 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <Badge variant={isImage ? "orange" : "gray"} className="shrink-0">
+                  {isImage ? "Ảnh" : "PDF"}
+                </Badge>
+                <span className="font-semibold text-bm-ink truncate">{file.name}</span>
+              </div>
+              <span className="text-bm-ink-muted shrink-0 bm-tabular">
+                {formatFileSize(file.size)}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-3 text-xs pt-0.5">
+              {objectUrl && (
+                <a
+                  href={objectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-bm-orange-dark hover:underline"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  Mở lớn
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => inputRef.current?.click()}
+                className="inline-flex items-center gap-1 font-bold text-bm-ink hover:underline"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Đổi tệp
+              </button>
+              <button
+                type="button"
+                onClick={onClear}
+                className="inline-flex items-center gap-0.5 font-bold text-bm-red-dark hover:underline"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                Bỏ chọn
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -585,69 +695,50 @@ export default function ExamBankAdminPage() {
                 </Select>
               </div>
 
-              <div>
-                <Label htmlFor="bank-exam-file" className="font-bold text-sm mb-1.5 block">
-                  Tệp đề thi (PDF hoặc ảnh) {!editingPaper && <span className="text-bm-red">*</span>}
-                </Label>
-                <Input
+              <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                <ExamBankFileField
                   id="bank-exam-file"
-                  ref={examFileRef}
-                  type="file"
-                  accept=".pdf,image/jpeg,image/png,image/webp"
-                  onChange={(e) => setExamFile(e.target.files?.[0] ?? null)}
-                />
-                <UploadFilePreview
+                  label="Tệp đề thi (PDF hoặc ảnh)"
+                  required={!editingPaper}
                   file={examFile}
-                  label="tệp đề thi"
+                  inputRef={examFileRef}
+                  onSelectFile={setExamFile}
                   onClear={() => {
                     setExamFile(null);
                     if (examFileRef.current) examFileRef.current.value = "";
                   }}
+                  existingNote={editingPaper ? "Đang giữ tệp đề hiện tại" : null}
                 />
-                {editingPaper && !examFile && (
-                  <p className="mt-1 text-xs text-bm-ink-muted">
-                    Đang giữ tệp đề hiện tại. Chọn tệp mới nếu muốn thay.
-                  </p>
-                )}
-              </div>
 
-              <div>
-                <Label htmlFor="bank-solution-file" className="font-bold text-sm mb-1.5 block">
-                  Tệp lời giải (PDF hoặc ảnh, tuỳ chọn)
-                </Label>
-                <Input
+                <ExamBankFileField
                   id="bank-solution-file"
-                  ref={solutionFileRef}
-                  type="file"
-                  accept=".pdf,image/jpeg,image/png,image/webp"
-                  onChange={(e) => {
-                    const nextFile = e.target.files?.[0] ?? null;
+                  label="Tệp lời giải (tuỳ chọn)"
+                  file={solutionFile}
+                  inputRef={solutionFileRef}
+                  onSelectFile={(nextFile) => {
                     setSolutionFile(nextFile);
                     if (nextFile) setRemoveSolution(false);
                   }}
-                />
-                <UploadFilePreview
-                  file={solutionFile}
-                  label="tệp lời giải"
                   onClear={() => {
                     setSolutionFile(null);
                     if (solutionFileRef.current) solutionFileRef.current.value = "";
                   }}
+                  existingNote={
+                    editingPaper?.has_solution
+                      ? removeSolution
+                        ? "Sẽ xoá lời giải"
+                        : "Đang có tệp lời giải"
+                      : null
+                  }
+                  existingActionLabel={
+                    editingPaper?.has_solution
+                      ? removeSolution
+                        ? "Giữ lại"
+                        : "Xoá"
+                      : null
+                  }
+                  onExistingAction={() => setRemoveSolution((prev) => !prev)}
                 />
-                {editingPaper?.has_solution && !solutionFile && (
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-xs">
-                    <span className="text-bm-ink-muted">
-                      {removeSolution ? "Sẽ xoá lời giải hiện tại" : "Đang có tệp lời giải"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setRemoveSolution((prev) => !prev)}
-                      className="font-bold text-bm-red-dark underline"
-                    >
-                      {removeSolution ? "Giữ lại lời giải" : "Xoá lời giải"}
-                    </button>
-                  </div>
-                )}
               </div>
 
               <div className="sm:col-span-2 flex items-center justify-between rounded-ctl border border-bm-line bg-bm-surface px-3.5 py-2.5">
