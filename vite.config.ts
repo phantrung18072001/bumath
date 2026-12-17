@@ -57,8 +57,8 @@ export default defineConfig(({ mode }) => ({
             { name: "vendor-katex", test: /node_modules[\\/]katex/, priority: 50 },
             // heic2any (~1.3MB) — grading/submission pages only
             { name: "vendor-heic", test: /node_modules[\\/]heic2any/, priority: 50 },
-            // pdfjs-dist — lazy-loaded for Exam Bank quick view
-            { name: "vendor-pdfjs", test: /node_modules[\\/]pdfjs-dist/, priority: 50 },
+            // pdfjs-dist & @react-pdf-viewer — lazy-loaded for Exam Bank quick view
+            { name: "vendor-pdfjs", test: /node_modules[\\/](pdfjs-dist|@react-pdf-viewer)/, priority: 50 },
             // Framer Motion — animations
             { name: "vendor-motion", test: /node_modules[\\/]framer-motion/, priority: 40 },
             // DnD kit — admin drag-and-drop only

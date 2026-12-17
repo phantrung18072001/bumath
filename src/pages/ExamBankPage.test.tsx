@@ -11,6 +11,7 @@ import {
   fetchSavedExamPaperIds,
   filterExamBankPapers,
   getExamPaperSignedUrl,
+  getExamSolutionSignedUrl,
   toggleSavedExamPaper,
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
@@ -34,8 +35,21 @@ vi.mock("@/components/landing/Footer", () => ({
 }));
 
 vi.mock("@/components/exam-bank/PdfCanvasViewer", () => ({
-  default: ({ url, title }: { url: string; title: string }) => (
-    <div data-testid="pdf-canvas-viewer" data-url={url} aria-label={title} />
+  default: ({
+    url,
+    title,
+    allowDownloadAndPrint,
+  }: {
+    url: string;
+    title: string;
+    allowDownloadAndPrint?: boolean;
+  }) => (
+    <div
+      data-testid="pdf-canvas-viewer"
+      data-url={url}
+      data-allow-download={String(Boolean(allowDownloadAndPrint))}
+      aria-label={title}
+    />
   ),
 }));
 
@@ -243,5 +257,45 @@ describe("ExamBankPage (/kho-de)", () => {
         expect.objectContaining({ page: 2, pageSize: 10 }),
       );
     });
+  });
+
+  it("renders PDF exam and image solution tab cleanly for paid users after partial file update", async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      user: { id: "stu-1" },
+      profile: { id: "stu-1", role: "student", tuition_status: "paid_full" },
+    } as never);
+    vi.mocked(checkHasActiveTuition).mockResolvedValue(true);
+    vi.mocked(fetchExamBankPapersPaginated).mockResolvedValue({
+      data: [
+        {
+          ...PAPERS[0],
+          id: "paper-mixed",
+          exam_file_path: "1797479758161-a6apgs.pdf",
+          solution_file_path: "1797478078879-kc2g4v.png",
+          has_solution: true,
+        },
+      ],
+      total: 1,
+    });
+    vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/exam.pdf");
+    vi.mocked(getExamSolutionSignedUrl).mockResolvedValue("https://signed.example/solution.png");
+
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText(/THPT chuyên Khoa học Tự nhiên/);
+    await user.click(screen.getByRole("button", { name: /Xem nhanh/i }));
+
+    const pdfViewer = await screen.findByTestId("pdf-canvas-viewer");
+    expect(pdfViewer).toHaveAttribute("data-url", "https://signed.example/exam.pdf");
+    expect(pdfViewer).toHaveAttribute("data-allow-download", "true");
+
+    await user.click(screen.getByRole("tab", { name: /Lời giải chi tiết/i }));
+
+    await waitFor(() => {
+      expect(getExamSolutionSignedUrl).toHaveBeenCalledWith("1797478078879-kc2g4v.png");
+    });
+    const solImg = await screen.findByAltText(/Lời giải Đề thi thử/i);
+    expect(solImg).toHaveAttribute("src", "https://signed.example/solution.png");
   });
 });

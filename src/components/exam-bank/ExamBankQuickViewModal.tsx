@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Download, Lock, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Download, Lock, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -19,6 +19,7 @@ import {
   isExamBankImagePath,
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
+import { cn } from "@/lib/utils";
 
 export interface ExamBankQuickViewModalProps {
   paper: ExamBankPaper | null;
@@ -30,7 +31,6 @@ export interface ExamBankQuickViewModalProps {
   downloadingTarget?: "exam" | "solution" | null;
 }
 
-const ZOOM_STEPS = [85, 100, 125] as const;
 const PdfCanvasViewer = lazy(() => import("./PdfCanvasViewer"));
 
 export function ExamBankQuickViewModal({
@@ -43,8 +43,7 @@ export function ExamBankQuickViewModal({
   downloadingTarget,
 }: ExamBankQuickViewModalProps) {
   const [activeTab, setActiveTab] = useState<"exam" | "solution">("exam");
-  const [zoomIndex, setZoomIndex] = useState<number>(1);
-  const zoomPercent = ZOOM_STEPS[zoomIndex];
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
 
   const { data: examUrl, isLoading: examLoading, isError: examError } = useQuery({
     queryKey: ["exam-bank-paper-url", paper?.id, paper?.exam_file_path],
@@ -74,12 +73,14 @@ export function ExamBankQuickViewModal({
 
   const examIsImage = isExamBankImagePath(paper.exam_file_path);
   const solutionIsImage = isExamBankImagePath(paper.solution_file_path);
-  const sheetMaxWidthPx = Math.round((820 * zoomPercent) / 100);
+  const examImageFailed = Boolean(examUrl && failedImageUrl === examUrl);
+  const solutionImageFailed = Boolean(solutionUrl && failedImageUrl === solutionUrl);
   const canDownloadActiveTab =
     isPaid && (activeTab === "exam" || Boolean(paper.has_solution && paper.solution_file_path));
-  const showZoomPill =
-    (activeTab === "exam" && Boolean(examUrl) && !examError) ||
-    (activeTab === "solution" && isPaid && Boolean(solutionUrl) && !solutionError);
+
+  const isPdfViewport =
+    (activeTab === "exam" && !examIsImage && !examError) ||
+    (activeTab === "solution" && isPaid && !solutionIsImage && !solutionError);
 
   return (
     <Dialog
@@ -87,16 +88,21 @@ export function ExamBankQuickViewModal({
       onOpenChange={(nextOpen) => {
         if (!nextOpen) {
           setActiveTab("exam");
-          setZoomIndex(1);
+          setFailedImageUrl(null);
         }
         onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="max-w-5xl w-[94vw] max-h-[90vh] p-0 gap-0 overflow-hidden bg-bm-white border border-bm-line shadow-2xl rounded-2xl flex flex-col [&>button]:hidden">
+      <DialogContent
+        className={cn(
+          "max-w-5xl w-[94vw] p-0 gap-0 overflow-hidden bg-bm-white border border-bm-line shadow-2xl rounded-2xl flex flex-col [&>button]:hidden",
+          isPdfViewport ? "h-[90vh]" : "max-h-[90vh]",
+        )}
+      >
         <Tabs
           value={activeTab}
           onValueChange={(v) => setActiveTab(v as "exam" | "solution")}
-          className="flex-1 min-h-0 flex flex-col"
+          className={cn("flex flex-col", isPdfViewport && "flex-1 min-h-0")}
         >
           {/* Minimalist reader header */}
           <header className="px-5 pt-3.5 pb-0 border-b border-bm-line bg-bm-white shrink-0">
@@ -112,32 +118,6 @@ export function ExamBankQuickViewModal({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                {showZoomPill && (
-                  <div className="inline-flex items-center gap-0.5 rounded-lg border border-bm-line bg-bm-surface p-0.5">
-                    <button
-                      type="button"
-                      aria-label="Thu nhỏ đề"
-                      disabled={zoomIndex === 0}
-                      onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-bm-ink hover:bg-bm-white disabled:opacity-35 cursor-pointer transition-colors duration-150"
-                    >
-                      <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                    <span className="px-2 text-xs font-bold bm-tabular text-bm-ink select-none">
-                      {zoomPercent}%
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Phóng to đề"
-                      disabled={zoomIndex === ZOOM_STEPS.length - 1}
-                      onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-bm-ink hover:bg-bm-white disabled:opacity-35 cursor-pointer transition-colors duration-150"
-                    >
-                      <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-
                 {canDownloadActiveTab && (
                   <Button
                     type="button"
@@ -184,48 +164,65 @@ export function ExamBankQuickViewModal({
             )}
           </header>
 
-          {/* Airy document canvas */}
-          <div className="flex-1 min-h-0 bg-bm-surface overflow-auto p-4 sm:p-6">
-            <TabsContent value="exam" className="m-0">
-              <div
-                style={{ maxWidth: `${sheetMaxWidthPx}px` }}
-                className="mx-auto w-full transition-[max-width] duration-200"
-              >
-                {examLoading ? (
-                  <Skeleton className="w-full h-[70vh] rounded-xl bg-bm-white" />
-                ) : examError || !examUrl ? (
+          {/* Document viewport */}
+          <div
+            className={cn(
+              "bg-bm-surface",
+              isPdfViewport
+                ? "flex-1 min-h-0 overflow-hidden"
+                : "overflow-auto max-h-[calc(90vh-140px)] p-4 sm:p-6",
+            )}
+          >
+            <TabsContent value="exam" className={cn("m-0", !examIsImage && !examError && "h-full")}>
+              {examLoading ? (
+                <div className={cn(!examIsImage ? "p-4 sm:p-6 h-full" : "mx-auto max-w-4xl")}>
+                  <Skeleton className="w-full h-[65vh] rounded-xl bg-bm-white" />
+                </div>
+              ) : examError || !examUrl || (examIsImage && examImageFailed) ? (
+                <div className="mx-auto max-w-4xl p-4 sm:p-6">
                   <div className="rounded-xl border border-bm-line bg-bm-white p-10 text-center text-sm text-bm-red-dark">
                     Không tải được bản xem nhanh của đề thi. Vui lòng thử lại sau.
                   </div>
-                ) : examIsImage ? (
-                  <div className="bg-bm-white rounded-xl border border-bm-line/80 shadow-[0_2px_12px_rgba(42,26,14,0.06)] overflow-hidden">
-                    <img
-                      src={examUrl}
-                      alt={`Xem nhanh ${paper.title}`}
-                      draggable={false}
-                      onContextMenu={(e) => {
-                        if (!isPaid) e.preventDefault();
-                      }}
-                      className="block w-full h-auto select-none"
-                    />
-                  </div>
-                ) : (
-                  <Suspense fallback={<Skeleton className="w-full h-[70vh] rounded-xl bg-bm-white" />}>
-                    <PdfCanvasViewer
-                      url={examUrl}
-                      title={`Xem nhanh ${paper.title}`}
-                      zoomPercent={zoomPercent}
-                      allowContextMenu={isPaid}
-                    />
-                  </Suspense>
-                )}
-              </div>
+                </div>
+              ) : examIsImage ? (
+                <div className="mx-auto max-w-4xl bg-bm-white rounded-xl border border-bm-line/80 shadow-[0_2px_12px_rgba(42,26,14,0.06)] overflow-hidden">
+                  <img
+                    key={examUrl}
+                    src={examUrl}
+                    alt={`Xem nhanh ${paper.title}`}
+                    draggable={false}
+                    onError={() => setFailedImageUrl(examUrl)}
+                    onContextMenu={(e) => {
+                      if (!isPaid) e.preventDefault();
+                    }}
+                    className="block w-full h-auto select-none"
+                  />
+                </div>
+              ) : (
+                <Suspense
+                  fallback={
+                    <div className="p-4 sm:p-6 h-full">
+                      <Skeleton className="w-full h-full rounded-xl bg-bm-white" />
+                    </div>
+                  }
+                >
+                  <PdfCanvasViewer
+                    url={examUrl}
+                    title={`Xem nhanh ${paper.title}`}
+                    allowDownloadAndPrint={isPaid}
+                    allowContextMenu={isPaid}
+                  />
+                </Suspense>
+              )}
             </TabsContent>
 
             {paper.has_solution && (
-              <TabsContent value="solution" className="m-0">
+              <TabsContent
+                value="solution"
+                className={cn("m-0", isPaid && !solutionIsImage && !solutionError && "h-full")}
+              >
                 {!isPaid ? (
-                  <div className="mx-auto max-w-md my-10 rounded-2xl border border-bm-line bg-bm-white p-7 text-center shadow-sm flex flex-col items-center gap-3">
+                  <div className="mx-auto max-w-md my-6 rounded-2xl border border-bm-line bg-bm-white p-7 text-center shadow-sm flex flex-col items-center gap-3">
                     <Abu expression="focus" size={80} />
                     <h3 className="font-display text-lg font-extrabold text-bm-ink">
                       Lời giải chi tiết dành cho học viên đã đóng học phí
@@ -239,36 +236,41 @@ export function ExamBankQuickViewModal({
                       </Link>
                     </Button>
                   </div>
-                ) : (
-                  <div
-                    style={{ maxWidth: `${sheetMaxWidthPx}px` }}
-                    className="mx-auto w-full transition-[max-width] duration-200"
-                  >
-                    {solutionLoading ? (
-                      <Skeleton className="w-full h-[70vh] rounded-xl bg-bm-white" />
-                    ) : solutionError || !solutionUrl ? (
-                      <div className="rounded-xl border border-bm-line bg-bm-white p-10 text-center text-sm text-bm-red-dark">
-                        Không tải được tệp lời giải chi tiết. Vui lòng thử lại.
-                      </div>
-                    ) : solutionIsImage ? (
-                      <div className="bg-bm-white rounded-xl border border-bm-line/80 shadow-[0_2px_12px_rgba(42,26,14,0.06)] overflow-hidden">
-                        <img
-                          src={solutionUrl}
-                          alt={`Lời giải ${paper.title}`}
-                          className="block w-full h-auto"
-                        />
-                      </div>
-                    ) : (
-                      <Suspense fallback={<Skeleton className="w-full h-[70vh] rounded-xl bg-bm-white" />}>
-                        <PdfCanvasViewer
-                          url={solutionUrl}
-                          title={`Lời giải ${paper.title}`}
-                          zoomPercent={zoomPercent}
-                          allowContextMenu={isPaid}
-                        />
-                      </Suspense>
-                    )}
+                ) : solutionLoading ? (
+                  <div className={cn(!solutionIsImage ? "p-4 sm:p-6 h-full" : "mx-auto max-w-4xl")}>
+                    <Skeleton className="w-full h-[65vh] rounded-xl bg-bm-white" />
                   </div>
+                ) : solutionError || !solutionUrl || (solutionIsImage && solutionImageFailed) ? (
+                  <div className="mx-auto max-w-4xl p-4 sm:p-6">
+                    <div className="rounded-xl border border-bm-line bg-bm-white p-10 text-center text-sm text-bm-red-dark">
+                      Không tải được tệp lời giải chi tiết. Vui lòng thử lại.
+                    </div>
+                  </div>
+                ) : solutionIsImage ? (
+                  <div className="mx-auto max-w-4xl bg-bm-white rounded-xl border border-bm-line/80 shadow-[0_2px_12px_rgba(42,26,14,0.06)] overflow-hidden">
+                    <img
+                      key={solutionUrl}
+                      src={solutionUrl}
+                      alt={`Lời giải ${paper.title}`}
+                      onError={() => setFailedImageUrl(solutionUrl)}
+                      className="block w-full h-auto"
+                    />
+                  </div>
+                ) : (
+                  <Suspense
+                    fallback={
+                      <div className="p-4 sm:p-6 h-full">
+                        <Skeleton className="w-full h-full rounded-xl bg-bm-white" />
+                      </div>
+                    }
+                  >
+                    <PdfCanvasViewer
+                      url={solutionUrl}
+                      title={`Lời giải ${paper.title}`}
+                      allowDownloadAndPrint={isPaid}
+                      allowContextMenu={isPaid}
+                    />
+                  </Suspense>
                 )}
               </TabsContent>
             )}

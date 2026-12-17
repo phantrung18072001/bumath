@@ -379,6 +379,10 @@ export default function ExamBankAdminPage() {
     queryClient.invalidateQueries({ queryKey: ["exam-bank-admin"] });
     queryClient.invalidateQueries({ queryKey: ["exam-bank-papers"] });
     queryClient.invalidateQueries({ queryKey: ["exam-bank-new-count"] });
+    queryClient.invalidateQueries({ queryKey: ["exam-bank-paper-url"] });
+    queryClient.invalidateQueries({ queryKey: ["exam-bank-solution-url"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-exam-bank-paper-url"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-exam-bank-solution-url"] });
   }
 
   function resetForm() {

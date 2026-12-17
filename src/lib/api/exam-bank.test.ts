@@ -23,6 +23,7 @@ import {
   filterExamBankPapers,
   isNewExamPaper,
   toggleSavedExamPaper,
+  updateExamBankPaper,
   type ExamBankPaper,
 } from "./exam-bank";
 
@@ -149,5 +150,101 @@ describe("exam-bank helpers & API", () => {
     expect(ilike).toHaveBeenCalledWith("search_text", "%dak lak%");
     expect(range).toHaveBeenCalledWith(10, 19);
     expect(res).toEqual({ data: SAMPLE_PAPERS, total: 25 });
+  });
+
+  it("preserves solution_file_path when updating only examFile", async () => {
+    const uploadExam = vi.fn().mockResolvedValue({ error: null });
+    const removeExam = vi.fn().mockResolvedValue({ error: null });
+    const removeSolution = vi.fn().mockResolvedValue({ error: null });
+    mockStorageFrom.mockImplementation((bucket: string) =>
+      bucket === "exam-bank-papers"
+        ? { upload: uploadExam, remove: removeExam }
+        : { upload: vi.fn(), remove: removeSolution },
+    );
+
+    const updatedRow = {
+      ...SAMPLE_PAPERS[0],
+      exam_file_path: "new-exam.pdf",
+      solution_file_path: "old-sol.png",
+    };
+    const single = vi.fn().mockResolvedValue({ data: updatedRow, error: null });
+    const select = vi.fn().mockReturnValue({ single });
+    const eq = vi.fn().mockReturnValue({ select });
+    const update = vi.fn().mockReturnValue({ eq });
+    mockFrom.mockReturnValue({ update });
+
+    const file = new File(["pdf"], "new-exam.pdf", { type: "application/pdf" });
+    const result = await updateExamBankPaper("p1", {
+      title: SAMPLE_PAPERS[0].title,
+      school_name: SAMPLE_PAPERS[0].school_name,
+      province_code: "ha-noi",
+      province_name: "Hà Nội",
+      exam_year: 2027,
+      exam_type: "thi_thu",
+      is_published: true,
+      examFile: file,
+      solutionFile: null,
+      removeSolution: false,
+      previousExamFilePath: "old-exam.pdf",
+      previousSolutionFilePath: "old-sol.png",
+    });
+
+    expect(update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        solution_file_path: "old-sol.png",
+      }),
+    );
+    expect(removeExam).toHaveBeenCalledWith(["old-exam.pdf"]);
+    expect(removeSolution).not.toHaveBeenCalled();
+    expect(result.has_solution).toBe(true);
+    expect(result.solution_file_path).toBe("old-sol.png");
+  });
+
+  it("preserves exam_file_path when updating only solutionFile", async () => {
+    const removeExam = vi.fn().mockResolvedValue({ error: null });
+    const uploadSolution = vi.fn().mockResolvedValue({ error: null });
+    const removeSolution = vi.fn().mockResolvedValue({ error: null });
+    mockStorageFrom.mockImplementation((bucket: string) =>
+      bucket === "exam-bank-papers"
+        ? { upload: vi.fn(), remove: removeExam }
+        : { upload: uploadSolution, remove: removeSolution },
+    );
+
+    const updatedRow = {
+      ...SAMPLE_PAPERS[0],
+      exam_file_path: "old-exam.pdf",
+      solution_file_path: "new-sol.png",
+    };
+    const single = vi.fn().mockResolvedValue({ data: updatedRow, error: null });
+    const select = vi.fn().mockReturnValue({ single });
+    const eq = vi.fn().mockReturnValue({ select });
+    const update = vi.fn().mockReturnValue({ eq });
+    mockFrom.mockReturnValue({ update });
+
+    const solFile = new File(["img"], "new-sol.png", { type: "image/png" });
+    const result = await updateExamBankPaper("p1", {
+      title: SAMPLE_PAPERS[0].title,
+      school_name: SAMPLE_PAPERS[0].school_name,
+      province_code: "ha-noi",
+      province_name: "Hà Nội",
+      exam_year: 2027,
+      exam_type: "thi_thu",
+      is_published: true,
+      examFile: null,
+      solutionFile: solFile,
+      removeSolution: false,
+      previousExamFilePath: "old-exam.pdf",
+      previousSolutionFilePath: "old-sol.png",
+    });
+
+    expect(update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        exam_file_path: "old-exam.pdf",
+      }),
+    );
+    expect(removeSolution).toHaveBeenCalledWith(["old-sol.png"]);
+    expect(removeExam).not.toHaveBeenCalled();
+    expect(result.has_solution).toBe(true);
+    expect(result.exam_file_path).toBe("old-exam.pdf");
   });
 });

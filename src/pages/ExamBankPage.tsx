@@ -122,9 +122,13 @@ export default function ExamBankPage() {
       }),
   });
 
-  const filteredPapers = pageResult?.data ?? [];
+  const filteredPapers = useMemo(() => pageResult?.data ?? [], [pageResult?.data]);
   const totalCount = pageResult?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+  const activeQuickViewPaper = useMemo(() => {
+    if (!quickViewPaper) return null;
+    return filteredPapers.find((p) => p.id === quickViewPaper.id) ?? quickViewPaper;
+  }, [filteredPapers, quickViewPaper]);
 
   const toggleSaveMutation = useMutation({
     mutationFn: ({ paperId, currentlySaved }: { paperId: string; currentlySaved: boolean }) =>
@@ -460,8 +464,8 @@ export default function ExamBankPage() {
       )}
 
       <ExamBankQuickViewModal
-        paper={quickViewPaper}
-        open={Boolean(quickViewPaper)}
+        paper={activeQuickViewPaper}
+        open={Boolean(activeQuickViewPaper)}
         onOpenChange={(open) => {
           if (!open) setQuickViewPaper(null);
         }}
@@ -469,7 +473,7 @@ export default function ExamBankPage() {
         isAuthenticated={isAuthenticated}
         onDownloadPdf={(p, target) => triggerDownload(p, target)}
         downloadingTarget={
-          downloadingKey?.startsWith(`${quickViewPaper?.id}:`)
+          downloadingKey?.startsWith(`${activeQuickViewPaper?.id}:`)
             ? (downloadingKey.split(":")[1] as "exam" | "solution")
             : null
         }
