@@ -47,6 +47,12 @@ vi.mock('@/components/admin/CourseFormDialog', () => ({
     open ? <div data-testid="course-dialog" /> : null,
 }))
 
+vi.mock('@/lib/api/schools', () => ({
+  fetchAdminSchoolSuggestions: vi.fn().mockResolvedValue([]),
+  fetchAdminSchools: vi.fn().mockResolvedValue([]),
+  fetchAdminProvinces: vi.fn().mockResolvedValue([]),
+}))
+
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 
 // --- Helpers ---
