@@ -9,6 +9,8 @@ import {
   createExamBankPaper,
   deleteExamBankPaper,
   fetchAdminExamBankPapersPaginated,
+  getExamPaperSignedUrl,
+  getExamSolutionSignedUrl,
   toggleExamBankPaperPublished,
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
@@ -22,6 +24,8 @@ vi.mock("@/lib/api/exam-bank", async (importOriginal) => {
   return {
     ...actual,
     fetchAdminExamBankPapersPaginated: vi.fn(),
+    getExamPaperSignedUrl: vi.fn(),
+    getExamSolutionSignedUrl: vi.fn(),
     createExamBankPaper: vi.fn(),
     updateExamBankPaper: vi.fn(),
     toggleExamBankPaperPublished: vi.fn(),
@@ -82,6 +86,8 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
       data: INITIAL_PAPERS,
       total: INITIAL_PAPERS.length,
     });
+    vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/hn-2026.pdf");
+    vi.mocked(getExamSolutionSignedUrl).mockResolvedValue("https://signed.example/hn-2026-sol.pdf");
     vi.mocked(createExamBankPaper).mockResolvedValue(INITIAL_PAPERS[0]);
     vi.mocked(toggleExamBankPaperPublished).mockResolvedValue();
     vi.mocked(deleteExamBankPaper).mockResolvedValue();
@@ -174,4 +180,29 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
       );
     });
   }, 15000);
+
+  it("loads and previews existing exam and solution files when editing", async () => {
+    vi.mocked(fetchAdminExamBankPapersPaginated).mockResolvedValue({
+      data: [
+        {
+          ...INITIAL_PAPERS[0],
+          exam_file_path: "hn-2026.png",
+        },
+      ],
+      total: 1,
+    });
+    vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/hn-2026.png");
+
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText("Đề chuyên Toán Hà Nội 2026");
+    await user.click(screen.getByRole("button", { name: /^Sửa$/i }));
+
+    const existingImg = await screen.findByAltText(/Xem trước Tệp đề thi/i);
+    expect(existingImg).toHaveAttribute("src", "https://signed.example/hn-2026.png");
+    expect(
+      await screen.findByTitle(/Xem trước Tệp lời giải/i),
+    ).toHaveAttribute("src", "https://signed.example/hn-2026-sol.pdf");
+  });
 });

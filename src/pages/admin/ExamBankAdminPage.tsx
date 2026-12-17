@@ -47,6 +47,8 @@ import {
   createExamBankPaper,
   deleteExamBankPaper,
   fetchAdminExamBankPapersPaginated,
+  getExamPaperSignedUrl,
+  getExamSolutionSignedUrl,
   isAllowedExamBankFile,
   isExamBankImagePath,
   isNewExamPaper,
@@ -71,6 +73,10 @@ function ExamBankFileField({
   inputRef,
   onSelectFile,
   onClear,
+  existingUrl,
+  existingLoading,
+  existingIsImage,
+  existingName,
   existingNote,
   existingActionLabel,
   onExistingAction,
@@ -82,6 +88,10 @@ function ExamBankFileField({
   inputRef: RefObject<HTMLInputElement>;
   onSelectFile: (file: File | null) => void;
   onClear: () => void;
+  existingUrl?: string | null;
+  existingLoading?: boolean;
+  existingIsImage?: boolean;
+  existingName?: string | null;
   existingNote?: string | null;
   existingActionLabel?: string | null;
   onExistingAction?: () => void;
@@ -101,7 +111,12 @@ function ExamBankFileField({
     };
   }, [file]);
 
-  const isImage = file ? file.type.startsWith("image/") || isExamBankImagePath(file.name) : false;
+  const activePreviewUrl = file ? objectUrl : (existingUrl ?? null);
+  const isImage = file
+    ? file.type.startsWith("image/") || isExamBankImagePath(file.name)
+    : Boolean(existingIsImage);
+  const displayName = file ? file.name : (existingName ?? existingNote ?? "Tệp hiện tại");
+  const showPreviewCard = Boolean(file || existingUrl);
 
   return (
     <div className="space-y-1.5">
@@ -118,7 +133,9 @@ function ExamBankFileField({
         onChange={(e) => onSelectFile(e.target.files?.[0] ?? null)}
       />
 
-      {!file ? (
+      {!file && existingLoading ? (
+        <Skeleton className="h-[196px] w-full rounded-card" />
+      ) : !showPreviewCard ? (
         <div
           role="button"
           tabIndex={0}
@@ -174,16 +191,16 @@ function ExamBankFileField({
       ) : (
         <div className="rounded-card border-2 border-bm-ink bg-bm-white overflow-hidden shadow-hard-s">
           <div className="h-44 bg-bm-surface flex items-center justify-center p-2">
-            {objectUrl ? (
+            {activePreviewUrl ? (
               isImage ? (
                 <img
-                  src={objectUrl}
+                  src={activePreviewUrl}
                   alt={`Xem trước ${label}`}
                   className="max-h-full max-w-full object-contain rounded-ctl"
                 />
               ) : (
                 <iframe
-                  src={objectUrl}
+                  src={activePreviewUrl}
                   title={`Xem trước ${label}`}
                   className="h-full w-full rounded-ctl border border-bm-line bg-bm-white"
                 />
@@ -192,7 +209,7 @@ function ExamBankFileField({
               <div className="flex flex-col items-center gap-1 text-xs text-bm-ink-muted">
                 <FileText className="h-6 w-6" aria-hidden="true" />
                 <span className="truncate max-w-[220px] font-semibold text-bm-ink">
-                  {file.name}
+                  {displayName}
                 </span>
               </div>
             )}
@@ -204,17 +221,24 @@ function ExamBankFileField({
                 <Badge variant={isImage ? "orange" : "gray"} className="shrink-0">
                   {isImage ? "Ảnh" : "PDF"}
                 </Badge>
-                <span className="font-semibold text-bm-ink truncate">{file.name}</span>
+                {!file && existingUrl && (
+                  <Badge variant="outline" className="shrink-0">
+                    Hiện tại
+                  </Badge>
+                )}
+                <span className="font-semibold text-bm-ink truncate">{displayName}</span>
               </div>
-              <span className="text-bm-ink-muted shrink-0 bm-tabular">
-                {formatFileSize(file.size)}
-              </span>
+              {file && (
+                <span className="text-bm-ink-muted shrink-0 bm-tabular">
+                  {formatFileSize(file.size)}
+                </span>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-end gap-3 text-xs pt-0.5">
-              {objectUrl && (
+              {activePreviewUrl && (
                 <a
-                  href={objectUrl}
+                  href={activePreviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-bold text-bm-orange-dark hover:underline"
@@ -231,14 +255,28 @@ function ExamBankFileField({
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Đổi tệp
               </button>
-              <button
-                type="button"
-                onClick={onClear}
-                className="inline-flex items-center gap-0.5 font-bold text-bm-red-dark hover:underline"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-                Bỏ chọn
-              </button>
+              {file ? (
+                <button
+                  type="button"
+                  onClick={onClear}
+                  className="inline-flex items-center gap-0.5 font-bold text-bm-red-dark hover:underline"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  Bỏ chọn
+                </button>
+              ) : (
+                existingActionLabel &&
+                onExistingAction && (
+                  <button
+                    type="button"
+                    onClick={onExistingAction}
+                    className="inline-flex items-center gap-0.5 font-bold text-bm-red-dark hover:underline"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    {existingActionLabel}
+                  </button>
+                )
+              )}
             </div>
           </div>
         </div>
@@ -313,6 +351,29 @@ export default function ExamBankAdminPage() {
   const filtered = pageResult?.data ?? [];
   const totalCount = pageResult?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+
+  const { data: existingExamUrl, isLoading: existingExamLoading } = useQuery({
+    queryKey: ["admin-exam-bank-paper-url", editingPaper?.id, editingPaper?.exam_file_path],
+    enabled: Boolean(dialogOpen && editingPaper?.exam_file_path && !examFile),
+    staleTime: 30 * 60_000,
+    queryFn: () => getExamPaperSignedUrl(editingPaper!.exam_file_path),
+  });
+
+  const { data: existingSolutionUrl, isLoading: existingSolutionLoading } = useQuery({
+    queryKey: [
+      "admin-exam-bank-solution-url",
+      editingPaper?.id,
+      editingPaper?.solution_file_path,
+    ],
+    enabled: Boolean(
+      dialogOpen &&
+        editingPaper?.solution_file_path &&
+        !solutionFile &&
+        !removeSolution,
+    ),
+    staleTime: 30 * 60_000,
+    queryFn: () => getExamSolutionSignedUrl(editingPaper!.solution_file_path!),
+  });
 
   function invalidateExamBank() {
     queryClient.invalidateQueries({ queryKey: ["exam-bank-admin"] });
@@ -778,6 +839,10 @@ export default function ExamBankAdminPage() {
                     setExamFile(null);
                     if (examFileRef.current) examFileRef.current.value = "";
                   }}
+                  existingUrl={editingPaper ? existingExamUrl : null}
+                  existingLoading={Boolean(editingPaper && !examFile && existingExamLoading)}
+                  existingIsImage={isExamBankImagePath(editingPaper?.exam_file_path)}
+                  existingName={editingPaper?.exam_file_path}
                   existingNote={editingPaper ? "Đang giữ tệp đề hiện tại" : null}
                 />
 
@@ -794,6 +859,17 @@ export default function ExamBankAdminPage() {
                     setSolutionFile(null);
                     if (solutionFileRef.current) solutionFileRef.current.value = "";
                   }}
+                  existingUrl={
+                    editingPaper?.has_solution && !removeSolution ? existingSolutionUrl : null
+                  }
+                  existingLoading={Boolean(
+                    editingPaper?.has_solution &&
+                      !solutionFile &&
+                      !removeSolution &&
+                      existingSolutionLoading,
+                  )}
+                  existingIsImage={isExamBankImagePath(editingPaper?.solution_file_path)}
+                  existingName={editingPaper?.solution_file_path}
                   existingNote={
                     editingPaper?.has_solution
                       ? removeSolution
@@ -805,7 +881,7 @@ export default function ExamBankAdminPage() {
                     editingPaper?.has_solution
                       ? removeSolution
                         ? "Giữ lại"
-                        : "Xoá"
+                        : "Xoá lời giải"
                       : null
                   }
                   onExistingAction={() => setRemoveSolution((prev) => !prev)}
