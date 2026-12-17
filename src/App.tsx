@@ -44,6 +44,9 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const ThanhToan = lazy(() => import("./pages/ThanhToan"));
 const HuongDan = lazy(() => import("./pages/HuongDan"));
 const TaiLieuPage = lazy(() => import("./pages/TaiLieuPage"));
+const ExamBankPage = lazy(() => import("./pages/ExamBankPage"));
+const ExamBankAdminPage = lazy(() => import("./pages/admin/ExamBankAdminPage"));
+const ThresholdsAdminPage = lazy(() => import("./pages/admin/ThresholdsAdminPage"));
 const UiShowcasePage = import.meta.env.DEV ? lazy(() => import("./pages/dev/UiShowcasePage")) : null;
 
 function RouteSeo() {
@@ -98,11 +101,11 @@ const App = () => (
             <Route path="/quan-tri/de-thi/:sessionId" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><BoundedRoute><ExamSessionDetailPage /></BoundedRoute></AdminLayout></ProtectedRoute>} />
             <Route path="/quan-tri/cham-thi" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><ComingSoonPage title="Chấm thi thử" description="Cổng chấm bài thi thử tự luận sẽ được mở ở giai đoạn tiếp theo." backTo="/quan-tri/de-thi" backLabel="Xem đợt thi" /></AdminLayout></ProtectedRoute>} />
             <Route path="/quan-tri/hoi-dap" element={<ProtectedRoute allowedRoles={['admin', 'teacher']}><AdminLayout><ComingSoonPage title="Hỏi đáp chờ trả lời" description="Hàng chờ giải đáp câu hỏi học sinh sẽ được mở ở giai đoạn tiếp theo." backTo="/quan-tri/de-thi" backLabel="Xem đợt thi" /></AdminLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/kho-de" element={<ProtectedRoute requiredRole="admin"><AdminLayout><ComingSoonPage title="Quản lý kho đề" description="Công cụ đăng đề thi đặc sắc nhanh đang được hoàn thiện." backTo="/quan-tri/khoa-hoc" backLabel="Về khoá học" /></AdminLayout></ProtectedRoute>} />
-            <Route path="/quan-tri/nguong-mau" element={<ProtectedRoute requiredRole="admin"><AdminLayout><ComingSoonPage title="Ngưỡng màu và mẫu câu" description="Cấu hình 4 mức ngưỡng tỉ lệ đỗ và lời nhắn đang được hoàn thiện." backTo="/quan-tri/nguoi-dung" backLabel="Về học viên" /></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/kho-de" element={<ProtectedRoute requiredRole="admin"><AdminLayout><BoundedRoute><ExamBankAdminPage /></BoundedRoute></AdminLayout></ProtectedRoute>} />
+            <Route path="/quan-tri/nguong-mau" element={<ProtectedRoute requiredRole="admin"><AdminLayout><BoundedRoute><ThresholdsAdminPage /></BoundedRoute></AdminLayout></ProtectedRoute>} />
 
             <Route path="/trang-chu" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Trang chủ BuMath-X" description="Trang chủ 4 ô và chọn trường mục tiêu sẽ ra mắt ở giai đoạn tiếp theo." backTo="/khoa-hoc" backLabel="Vào khoá học của tôi" /></StudentLayout></ProtectedRoute>} />
-            <Route path="/kho-de" element={<StudentLayout><ComingSoonPage title="Các đề thi đặc sắc trên cả nước" description="Kho đề thi vào 10 chọn lọc đang được cập nhật." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout>} />
+            <Route path="/kho-de" element={<BoundedRoute><ExamBankPage /></BoundedRoute>} />
             <Route path="/muc-tieu" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Mục tiêu và kết quả" description="Theo dõi tiến độ học và tỉ lệ đỗ mục tiêu sẽ sớm mở." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout></ProtectedRoute>} />
             <Route path="/cau-hoi" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Câu hỏi của tôi" description="Danh sách mọi câu hỏi bạn gửi dưới video bài giảng sẽ hiển thị tại đây." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout></ProtectedRoute>} />
             <Route path="/de-thi" element={<ProtectedRoute><MockExamsPage /></ProtectedRoute>} />

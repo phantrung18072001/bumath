@@ -40,6 +40,14 @@
     "priority": "0.8"
   },
   {
+    "path": "/kho-de",
+    "title": "Kho Đề Thi Đặc Sắc Vào Lớp 10 Trên Cả Nước | BuMath-X",
+    "description": "Tổng hợp đề thi thử, đề thi vào lớp 10 Chuyên Toán, Toán điều kiện và học sinh giỏi từ các trường trọng điểm trên cả nước.",
+    "image": "/bumathx.png",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  {
     "path": "/danh-muc",
     "title": "Danh Mục Khóa Học Toán — Lớp 7, 8, 9 & Chuyên | BuMath",
     "description": "Khám phá toàn bộ khóa học Toán tại BuMath dành cho học sinh lớp 7, 8, 9 và ôn thi chuyên Toán. Học thử miễn phí ngay hôm nay.",

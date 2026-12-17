@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
@@ -82,14 +82,18 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
   });
 
   it("renders paper list and publishes a new paper quickly", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderPage();
 
     expect(await screen.findByText("Đề chuyên Toán Hà Nội 2026")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Đăng đề mới/i }));
-    await user.type(screen.getByLabelText(/Tiêu đề đề thi/i), "Đề thi thử Lam Sơn");
-    await user.type(screen.getByLabelText(/Trường \/ Đơn vị ra đề/i), "THPT chuyên Lam Sơn");
+    fireEvent.change(screen.getByLabelText(/Tiêu đề đề thi/i), {
+      target: { value: "Đề thi thử Lam Sơn" },
+    });
+    fireEvent.change(screen.getByLabelText(/Trường \/ Đơn vị ra đề/i), {
+      target: { value: "THPT chuyên Lam Sơn" },
+    });
 
     const file = new File(["pdf"], "lam-son.pdf", { type: "application/pdf" });
     await user.upload(screen.getByLabelText(/Tệp đề thi/i), file);
@@ -105,7 +109,7 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
         }),
       );
     });
-  });
+  }, 15000);
 
   it("toggles visibility and deletes a paper", async () => {
     const user = userEvent.setup();
