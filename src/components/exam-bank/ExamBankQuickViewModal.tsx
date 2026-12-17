@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Download, FileText, Lock, ZoomIn, ZoomOut } from "lucide-react";
+import { Download, Lock, X, ZoomIn, ZoomOut } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -80,7 +78,9 @@ export function ExamBankQuickViewModal({
       ? examUrl
       : `${examUrl}#toolbar=0&navpanes=0`
     : null;
-  const viewerHeightPx = Math.round((560 * zoomPercent) / 100);
+  const sheetMaxWidthPx = Math.round((820 * zoomPercent) / 100);
+  const canDownloadActiveTab =
+    isPaid && (activeTab === "exam" || Boolean(paper.has_solution && paper.solution_file_path));
 
   return (
     <Dialog
@@ -93,91 +93,106 @@ export function ExamBankQuickViewModal({
         onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="max-w-4xl max-h-[92vh] flex flex-col bg-bm-surface border-2 border-bm-ink rounded-card p-4 sm:p-6 gap-4">
-        <DialogHeader className="text-left space-y-2">
-          <div className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-bm-line text-xs font-semibold text-bm-ink-muted">
-              <span>{paper.school_name} • {paper.province_name}</span>
-              <span className="bm-tabular">Kỳ thi năm {paper.exam_year}</span>
-            </div>
-            <DialogTitle className="mt-2 font-serif text-xl sm:text-2xl font-bold text-bm-ink leading-snug">
-              {paper.title}
-            </DialogTitle>
-            <DialogDescription className="sr-only">
-              {paper.school_name}, {paper.province_name}, năm {paper.exam_year}
-            </DialogDescription>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-bm-ink-muted">
-              <Badge variant="orange">{EXAM_BANK_TYPE_LABELS[paper.exam_type]}</Badge>
-              {paper.has_solution && <Badge variant="gray">Có lời giải chi tiết</Badge>}
-            </div>
-          </div>
-        </DialogHeader>
-
+      <DialogContent className="max-w-5xl w-[95vw] h-[90vh] p-0 gap-0 overflow-hidden bg-bm-white border-2 border-bm-ink rounded-card flex flex-col [&>button]:hidden">
         <Tabs
           value={activeTab}
           onValueChange={(v) => setActiveTab(v as "exam" | "solution")}
           className="flex-1 min-h-0 flex flex-col"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <TabsList className="bg-bm-white border-2 border-bm-ink p-1 rounded-ctl h-auto">
-              <TabsTrigger
-                value="exam"
-                className="min-h-[40px] px-3 text-sm font-bold data-[state=active]:bg-bm-orange data-[state=active]:text-bm-ink"
-              >
-                <FileText className="h-4 w-4 mr-1.5" aria-hidden="true" />
-                Đề thi
-              </TabsTrigger>
-              {paper.has_solution && (
+          {/* Slim minimalist reader toolbar */}
+          <header className="px-4 py-2.5 border-b border-bm-line bg-bm-white flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+            <div className="min-w-0 flex-1">
+              <DialogTitle className="font-display text-sm sm:text-base font-bold text-bm-ink truncate">
+                {paper.title}
+              </DialogTitle>
+              <DialogDescription className="text-xs text-bm-ink-muted truncate">
+                {paper.school_name} • {paper.province_name} • {paper.exam_year} •{" "}
+                {EXAM_BANK_TYPE_LABELS[paper.exam_type]}
+              </DialogDescription>
+            </div>
+
+            {paper.has_solution && (
+              <TabsList className="bg-bm-surface border border-bm-line rounded-lg p-0.5 h-10 shrink-0">
+                <TabsTrigger
+                  value="exam"
+                  className="h-8 px-3 text-xs sm:text-sm font-semibold rounded-md data-[state=active]:bg-bm-white data-[state=active]:text-bm-ink data-[state=active]:shadow-sm"
+                >
+                  Đề thi
+                </TabsTrigger>
                 <TabsTrigger
                   value="solution"
-                  className="min-h-[40px] px-3 text-sm font-bold data-[state=active]:bg-bm-orange data-[state=active]:text-bm-ink"
+                  className="h-8 px-3 text-xs sm:text-sm font-semibold rounded-md data-[state=active]:bg-bm-white data-[state=active]:text-bm-ink data-[state=active]:shadow-sm"
                 >
-                  {!isPaid && <Lock className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />}
+                  {!isPaid && <Lock className="h-3.5 w-3.5 mr-1.5 text-bm-orange-dark" aria-hidden="true" />}
                   Lời giải chi tiết
                 </TabsTrigger>
-              )}
-            </TabsList>
-
-            <div className="flex items-center gap-1.5">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-label="Thu nhỏ đề"
-                disabled={zoomIndex === 0}
-                onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
-              >
-                <ZoomOut className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <span className="text-xs font-bold px-2 bm-tabular text-bm-ink">{zoomPercent}%</span>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-label="Phóng to đề"
-                disabled={zoomIndex === ZOOM_STEPS.length - 1}
-                onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
-              >
-                <ZoomIn className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          <TabsContent value="exam" className="mt-3 flex-1 min-h-0 overflow-y-auto">
-            {!isPaid && (
-              <p className="mb-2.5 rounded-ctl border border-bm-orange-dark bg-bm-orange-light px-3 py-2 text-xs font-semibold text-bm-ink">
-                Bạn đang xem đề ở chế độ đọc nhanh trên trang. Học viên đã đóng học phí được tải PDF và xem lời giải chi tiết.
-              </p>
+              </TabsList>
             )}
-            <div className="rounded-card border-2 border-bm-ink bg-bm-white p-2 shadow-hard-s">
-              {examLoading ? (
-                <Skeleton className="w-full h-[460px] rounded-ctl" />
-              ) : examError || !embedExamUrl ? (
-                <div className="p-8 text-center text-sm text-bm-red-dark">
-                  Không tải được bản xem nhanh của đề thi. Vui lòng thử lại sau.
-                </div>
-              ) : examIsImage ? (
-                <div className="overflow-auto max-h-[60vh] rounded-ctl bg-bm-surface p-2">
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div className="inline-flex items-center rounded-lg border border-bm-line bg-bm-surface p-0.5">
+                <button
+                  type="button"
+                  aria-label="Thu nhỏ đề"
+                  disabled={zoomIndex === 0}
+                  onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md text-bm-ink hover:bg-bm-white disabled:opacity-40"
+                >
+                  <ZoomOut className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <span className="px-2 text-xs font-bold bm-tabular text-bm-ink">
+                  {zoomPercent}%
+                </span>
+                <button
+                  type="button"
+                  aria-label="Phóng to đề"
+                  disabled={zoomIndex === ZOOM_STEPS.length - 1}
+                  onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md text-bm-ink hover:bg-bm-white disabled:opacity-40"
+                >
+                  <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {canDownloadActiveTab && (
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => onDownloadPdf?.(paper, activeTab)}
+                  disabled={downloadingTarget === activeTab}
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">
+                    {downloadingTarget === activeTab ? "Đang tải..." : "Tải xuống"}
+                  </span>
+                </Button>
+              )}
+
+              <button
+                type="button"
+                aria-label="Đóng"
+                onClick={() => onOpenChange(false)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-bm-line bg-bm-white text-bm-ink hover:bg-bm-surface"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </header>
+
+          {/* Unified minimalist paper canvas */}
+          <div className="flex-1 min-h-0 bg-bm-gray overflow-auto p-3 sm:p-6">
+            <TabsContent value="exam" className="m-0 h-full">
+              <div
+                style={{ maxWidth: `${sheetMaxWidthPx}px` }}
+                className="mx-auto w-full bg-bm-white rounded-md border border-bm-line shadow-sm overflow-hidden transition-[max-width]"
+              >
+                {examLoading ? (
+                  <Skeleton className="w-full h-[72vh]" />
+                ) : examError || !embedExamUrl ? (
+                  <div className="p-10 text-center text-sm text-bm-red-dark">
+                    Không tải được bản xem nhanh của đề thi. Vui lòng thử lại sau.
+                  </div>
+                ) : examIsImage ? (
                   <img
                     src={embedExamUrl}
                     alt={`Xem nhanh ${paper.title}`}
@@ -185,117 +200,80 @@ export function ExamBankQuickViewModal({
                     onContextMenu={(e) => {
                       if (!isPaid) e.preventDefault();
                     }}
-                    style={{ width: `${zoomPercent}%` }}
-                    className="mx-auto max-w-none h-auto rounded-ctl select-none"
+                    className="block w-full h-auto select-none"
                   />
-                </div>
-              ) : (
-                <iframe
-                  title={`Xem nhanh ${paper.title}`}
-                  src={embedExamUrl}
-                  style={{ height: `${viewerHeightPx}px` }}
-                  className="w-full rounded-ctl bg-bm-white"
-                />
-              )}
-            </div>
-          </TabsContent>
+                ) : (
+                  <iframe
+                    title={`Xem nhanh ${paper.title}`}
+                    src={embedExamUrl}
+                    className="block w-full h-[74vh] bg-bm-white"
+                  />
+                )}
+              </div>
+            </TabsContent>
 
-          {paper.has_solution && (
-            <TabsContent value="solution" className="mt-3 flex-1 min-h-0 overflow-y-auto">
-              {!isPaid ? (
-                <div className="rounded-card border-2 border-bm-ink bg-bm-white p-6 text-center shadow-hard-s flex flex-col items-center gap-3">
-                  <Abu expression="focus" size={88} />
-                  <h3 className="font-display text-xl font-extrabold text-bm-ink">
-                    Lời giải chi tiết dành cho học viên đã đóng học phí
-                  </h3>
-                  <p className="text-sm text-bm-ink-muted max-w-md">
-                    Tài khoản đã đóng học phí (đợt 1 trong hạn hoặc đủ 2 đợt) mới được xem lời giải chi tiết và tải PDF đề thi.
-                  </p>
-                  <Button asChild>
-                    <Link to={isAuthenticated ? "/thanh-toan" : "/dang-ky"}>
-                      {isAuthenticated ? "Xem học phí & mở khoá" : "Đăng ký học ngay"}
-                    </Link>
-                  </Button>
-                </div>
-              ) : (
-                <div className="rounded-card border-2 border-bm-ink bg-bm-white p-2 shadow-hard-s">
-                  {solutionLoading ? (
-                    <Skeleton className="w-full h-[460px] rounded-ctl" />
-                  ) : solutionError || !solutionUrl ? (
-                    <div className="p-8 text-center text-sm text-bm-red-dark">
-                      Không tải được tệp lời giải chi tiết. Vui lòng thử lại.
-                    </div>
-                  ) : solutionIsImage ? (
-                    <div className="overflow-auto max-h-[60vh] rounded-ctl bg-bm-surface p-2">
+            {paper.has_solution && (
+              <TabsContent value="solution" className="m-0 h-full">
+                {!isPaid ? (
+                  <div className="mx-auto max-w-md my-8 rounded-card border-2 border-bm-ink bg-bm-white p-6 text-center shadow-hard-s flex flex-col items-center gap-3">
+                    <Abu expression="focus" size={80} />
+                    <h3 className="font-display text-lg font-extrabold text-bm-ink">
+                      Lời giải chi tiết dành cho học viên đã đóng học phí
+                    </h3>
+                    <p className="text-sm text-bm-ink-muted">
+                      Tài khoản đã đóng học phí (đợt 1 trong hạn hoặc đủ 2 đợt) mới được xem lời giải chi tiết và tải tệp đề thi.
+                    </p>
+                    <Button asChild>
+                      <Link to={isAuthenticated ? "/thanh-toan" : "/dang-ky"}>
+                        {isAuthenticated ? "Xem học phí & mở khoá" : "Đăng ký học ngay"}
+                      </Link>
+                    </Button>
+                  </div>
+                ) : (
+                  <div
+                    style={{ maxWidth: `${sheetMaxWidthPx}px` }}
+                    className="mx-auto w-full bg-bm-white rounded-md border border-bm-line shadow-sm overflow-hidden transition-[max-width]"
+                  >
+                    {solutionLoading ? (
+                      <Skeleton className="w-full h-[72vh]" />
+                    ) : solutionError || !solutionUrl ? (
+                      <div className="p-10 text-center text-sm text-bm-red-dark">
+                        Không tải được tệp lời giải chi tiết. Vui lòng thử lại.
+                      </div>
+                    ) : solutionIsImage ? (
                       <img
                         src={solutionUrl}
                         alt={`Lời giải ${paper.title}`}
-                        style={{ width: `${zoomPercent}%` }}
-                        className="mx-auto max-w-none h-auto rounded-ctl"
+                        className="block w-full h-auto"
                       />
-                    </div>
-                  ) : (
-                    <iframe
-                      title={`Lời giải ${paper.title}`}
-                      src={solutionUrl}
-                      style={{ height: `${viewerHeightPx}px` }}
-                      className="w-full rounded-ctl bg-bm-white"
-                    />
-                  )}
-                </div>
-              )}
-            </TabsContent>
-          )}
+                    ) : (
+                      <iframe
+                        title={`Lời giải ${paper.title}`}
+                        src={solutionUrl}
+                        className="block w-full h-[74vh] bg-bm-white"
+                      />
+                    )}
+                  </div>
+                )}
+              </TabsContent>
+            )}
+          </div>
         </Tabs>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-bm-line">
-          {isPaid ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                onClick={() => onDownloadPdf?.(paper, "exam")}
-                disabled={downloadingTarget === "exam"}
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                {downloadingTarget === "exam"
-                  ? "Đang tải đề..."
-                  : examIsImage
-                    ? "Tải ảnh đề"
-                    : "Tải đề PDF"}
-              </Button>
-              {paper.has_solution && paper.solution_file_path && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => onDownloadPdf?.(paper, "solution")}
-                  disabled={downloadingTarget === "solution"}
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  {downloadingTarget === "solution"
-                    ? "Đang tải lời giải..."
-                    : solutionIsImage
-                      ? "Tải ảnh lời giải"
-                      : "Tải lời giải PDF"}
-                </Button>
-              )}
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-bm-ink-muted">
-              <Lock className="h-4 w-4 text-bm-orange-dark shrink-0" aria-hidden="true" />
-              <span>Tải PDF và lời giải chỉ mở cho học viên đã đóng học phí.</span>
-              <Link
-                to={isAuthenticated ? "/thanh-toan" : "/dang-ky"}
-                className="font-bold text-bm-orange-dark underline"
-              >
-                {isAuthenticated ? "Đóng học phí" : "Đăng ký ngay"}
-              </Link>
-            </div>
-          )}
-
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Đóng
-          </Button>
-        </div>
+        {!isPaid && (
+          <footer className="px-4 py-2 border-t border-bm-line bg-bm-surface flex flex-wrap items-center justify-between gap-2 text-xs text-bm-ink-muted shrink-0">
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="h-3.5 w-3.5 text-bm-orange-dark shrink-0" aria-hidden="true" />
+              Chế độ xem trên trang — học viên đã đóng học phí được tải tệp &amp; xem lời giải chi tiết.
+            </span>
+            <Link
+              to={isAuthenticated ? "/thanh-toan" : "/dang-ky"}
+              className="font-bold text-bm-orange-dark hover:underline"
+            >
+              {isAuthenticated ? "Xem học phí" : "Đăng ký ngay"}
+            </Link>
+          </footer>
+        )}
       </DialogContent>
     </Dialog>
   );
