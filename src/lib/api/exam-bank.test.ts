@@ -1,0 +1,118 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const { mockRpc, mockFrom, mockStorageFrom } = vi.hoisted(() => ({
+  mockRpc: vi.fn(),
+  mockFrom: vi.fn(),
+  mockStorageFrom: vi.fn(),
+}));
+
+vi.mock("@/lib/supabase", () => ({
+  supabase: {
+    rpc: mockRpc,
+    from: mockFrom,
+    storage: {
+      from: mockStorageFrom,
+    },
+  },
+}));
+
+import {
+  checkHasActiveTuition,
+  countNewExamBankPapers,
+  filterExamBankPapers,
+  isNewExamPaper,
+  toggleSavedExamPaper,
+  type ExamBankPaper,
+} from "./exam-bank";
+
+const SAMPLE_PAPERS: ExamBankPaper[] = [
+  {
+    id: "p1",
+    title: "Đề thi thử vào lớp 10 chuyên Toán, vòng 1, năm 2027",
+    school_name: "THPT chuyên Khoa học Tự nhiên",
+    province_code: "ha-noi",
+    province_name: "Hà Nội",
+    exam_year: 2027,
+    exam_type: "thi_thu",
+    exam_file_path: "17000-khtn.pdf",
+    solution_file_path: "17000-khtn-sol.pdf",
+    has_solution: true,
+    is_published: true,
+    created_at: "2026-12-15T10:00:00.000Z",
+    updated_at: "2026-12-15T10:00:00.000Z",
+  },
+  {
+    id: "p2",
+    title: "Đề tuyển sinh lớp 10 chuyên Toán, năm 2026",
+    school_name: "Phổ thông Năng khiếu – ĐHQG TP.HCM",
+    province_code: "tp-ho-chi-minh",
+    province_name: "TP. Hồ Chí Minh",
+    exam_year: 2026,
+    exam_type: "chuyen_toan",
+    exam_file_path: "16000-ptnk.pdf",
+    solution_file_path: null,
+    has_solution: false,
+    is_published: true,
+    created_at: "2026-12-01T10:00:00.000Z",
+    updated_at: "2026-12-01T10:00:00.000Z",
+  },
+];
+
+describe("exam-bank helpers & API", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("marks papers within 7 days as new", () => {
+    const now = new Date("2026-12-17T09:00:00.000Z").getTime();
+    expect(isNewExamPaper("2026-12-15T10:00:00.000Z", now)).toBe(true);
+    expect(isNewExamPaper("2026-12-01T10:00:00.000Z", now)).toBe(false);
+  });
+
+  it("filters papers with accent-insensitive query, province, exam type, and saved state", () => {
+    expect(
+      filterExamBankPapers(SAMPLE_PAPERS, { query: "khoa hoc tu nhien" }).map((p) => p.id),
+    ).toEqual(["p1"]);
+
+    expect(
+      filterExamBankPapers(SAMPLE_PAPERS, { provinceCode: "tp-ho-chi-minh" }).map((p) => p.id),
+    ).toEqual(["p2"]);
+
+    expect(
+      filterExamBankPapers(SAMPLE_PAPERS, { examType: "chuyen_toan" }).map((p) => p.id),
+    ).toEqual(["p2"]);
+
+    expect(
+      filterExamBankPapers(SAMPLE_PAPERS, {
+        savedOnly: true,
+        savedIds: new Set(["p2"]),
+      }).map((p) => p.id),
+    ).toEqual(["p2"]);
+  });
+
+  it("counts new papers via count_new_exam_bank_papers RPC", async () => {
+    mockRpc.mockResolvedValue({ data: 3, error: null });
+    await expect(countNewExamBankPapers()).resolves.toBe(3);
+    expect(mockRpc).toHaveBeenCalledWith("count_new_exam_bank_papers");
+  });
+
+  it("returns false from checkHasActiveTuition when RPC errors", async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: "unauthorized" } });
+    await expect(checkHasActiveTuition()).resolves.toBe(false);
+  });
+
+  it("inserts or deletes saved_exam_papers when toggling save", async () => {
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    mockFrom.mockReturnValue({ insert });
+    await expect(toggleSavedExamPaper("u1", "p1", false)).resolves.toBe(true);
+    expect(insert).toHaveBeenCalledWith({ user_id: "u1", paper_id: "p1" });
+
+    const eq2 = vi.fn().mockResolvedValue({ error: null });
+    const eq1 = vi.fn().mockReturnValue({ eq: eq2 });
+    const del = vi.fn().mockReturnValue({ eq: eq1 });
+    mockFrom.mockReturnValue({ delete: del });
+    await expect(toggleSavedExamPaper("u1", "p1", true)).resolves.toBe(false);
+    expect(eq1).toHaveBeenCalledWith("user_id", "u1");
+    expect(eq2).toHaveBeenCalledWith("paper_id", "p1");
+  });
+});

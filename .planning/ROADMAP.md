@@ -148,7 +148,7 @@ Plans:
   5. Quản trị sửa 4 mức ngưỡng (<50, 50–65, 65–80, ≥80) gồm màu, nhãn, sticker và mẫu câu thông báo; giá trị đã lưu đọc lại đúng
 **Plans**: 4 plans
 Plans:
-- [ ] 26-01-PLAN.md — DB migration (`tuition_status`, `exam_bank_papers`, `score_thresholds`, Storage RLS), 34 provinces & APIs
+- [x] 26-01-PLAN.md — DB migration (`tuition_status`, `exam_bank_papers`, `score_thresholds`, Storage RLS), 34 provinces & APIs
 - [ ] 26-02-PLAN.md — `/kho-de` ExamBankPage, paper-frame Quick View modal, live 7-day new-paper badge
 - [ ] 26-03-PLAN.md — `/quan-tri/kho-de` quick-publish CRUD & `/quan-tri/nguong-mau` 4-tier config
 - [ ] 26-04-PLAN.md — App.tsx & SEO wiring, ci:local + audits, 26-VERIFICATION.md & 26-UAT.md
