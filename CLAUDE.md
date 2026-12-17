@@ -12,6 +12,7 @@ Guidance for coding agents working in **BuMath-X (BuMath LMS v4.0)** — Vietnam
 5. **Subagent & Session Hygiene:** Subagent summaries must stay concise (changed files, pass/fail, blockers — no raw log dumps). Target **1 Phase per conversation** (use `/compact` or a fresh chat at phase boundaries).
 6. **Always-on Caveman (full):** Respond terse per caveman skill (default full). Drop filler/pleasantries/articles; preserve user's language (Vietnamese/English); keep code, symbols, commands, commits, and errors exact. Auto-Clarity for destructive ops, security warnings, or ambiguous steps. Disable only on "stop caveman" or "normal mode".
 7. **Ponytail YAGNI Discipline:** Reuse existing helpers/components; write minimum code needed without unrequested abstractions or new deps; never skip validation, RLS, security, or a11y.
+8. **Open-Source Research First:** For unfamiliar or complex features, research existing open-source projects on GitHub before implementing. Compare their approaches, architecture, licenses, and trade-offs. Choose the most suitable solution for the current project instead of reinventing the wheel.
 
 ## Commands
 
