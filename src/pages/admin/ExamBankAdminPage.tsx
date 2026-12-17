@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { BmSearchInput } from "@/components/shared/BmSearchInput";
 import { BmEmptyState } from "@/components/shared/BmEmptyState";
+import { ProvinceCombobox } from "@/components/shared/ProvinceCombobox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,7 +37,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { VIETNAM_PROVINCES, getProvinceByCode } from "@/lib/constants/provinces";
+import { getProvinceByCode } from "@/lib/constants/provinces";
 import {
   EXAM_BANK_TYPES,
   EXAM_BANK_TYPE_LABELS,
@@ -275,19 +276,12 @@ export default function ExamBankAdminPage() {
           <Label htmlFor="admin-bank-province" className="text-xs font-bold text-bm-ink-muted mb-1 block">
             Tỉnh, thành
           </Label>
-          <Select value={filterProvince} onValueChange={setFilterProvince}>
-            <SelectTrigger id="admin-bank-province" className="min-h-[44px]">
-              <SelectValue placeholder="Cả nước" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Cả nước</SelectItem>
-              {VIETNAM_PROVINCES.map((p) => (
-                <SelectItem key={p.code} value={p.code}>
-                  {p.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <ProvinceCombobox
+            id="admin-bank-province"
+            value={filterProvince}
+            onChange={setFilterProvince}
+            includeAllOption
+          />
         </div>
 
         <div>
@@ -473,18 +467,11 @@ export default function ExamBankAdminPage() {
                 <Label htmlFor="bank-province" className="font-bold text-sm mb-1.5 block">
                   Tỉnh, thành <span className="text-bm-red">*</span>
                 </Label>
-                <Select value={provinceCode} onValueChange={setProvinceCode}>
-                  <SelectTrigger id="bank-province" className="min-h-[44px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {VIETNAM_PROVINCES.map((p) => (
-                      <SelectItem key={p.code} value={p.code}>
-                        {p.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <ProvinceCombobox
+                  id="bank-province"
+                  value={provinceCode}
+                  onChange={setProvinceCode}
+                />
               </div>
 
               <div>

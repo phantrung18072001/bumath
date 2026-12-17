@@ -9,6 +9,7 @@ import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import { BmSearchInput } from "@/components/shared/BmSearchInput";
 import { BmEmptyState, EMPTY_COPY } from "@/components/shared/BmEmptyState";
+import { ProvinceCombobox } from "@/components/shared/ProvinceCombobox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,7 +30,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Abu } from "@/components/shared/Abu";
 import { ExamBankQuickViewModal } from "@/components/exam-bank/ExamBankQuickViewModal";
-import { VIETNAM_PROVINCES } from "@/lib/constants/provinces";
 import {
   EXAM_BANK_TYPES,
   EXAM_BANK_TYPE_LABELS,
@@ -206,19 +206,12 @@ export default function ExamBankPage() {
             <label htmlFor="exam-bank-province" className="block text-xs font-bold text-bm-ink-muted mb-1">
               Tỉnh, thành
             </label>
-            <Select value={provinceCode} onValueChange={setProvinceCode}>
-              <SelectTrigger id="exam-bank-province" className="min-h-[44px]">
-                <SelectValue placeholder="Cả nước" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Cả nước</SelectItem>
-                {VIETNAM_PROVINCES.map((p) => (
-                  <SelectItem key={p.code} value={p.code}>
-                    {p.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <ProvinceCombobox
+              id="exam-bank-province"
+              value={provinceCode}
+              onChange={setProvinceCode}
+              includeAllOption
+            />
           </div>
 
           <div>
