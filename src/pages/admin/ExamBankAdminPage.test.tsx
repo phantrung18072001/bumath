@@ -15,6 +15,12 @@ import {
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
 
+const mockConvertImagesToPdfFile = vi.fn();
+
+vi.mock("@/lib/pdf/images-to-pdf", () => ({
+  convertImagesToPdfFile: (...args: unknown[]) => mockConvertImagesToPdfFile(...args),
+}));
+
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: vi.fn(),
 }));
@@ -141,11 +147,14 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
     });
   });
 
-  it("accepts image files (PNG/JPG/WebP) and shows inline upload preview", async () => {
+  it("accepts multiple image files, previews them, and merges into a single PDF on upload", async () => {
     const createObjectUrlSpy = vi.fn().mockReturnValue("blob:preview-khtn");
     const revokeObjectUrlSpy = vi.fn();
     URL.createObjectURL = createObjectUrlSpy;
     URL.revokeObjectURL = revokeObjectUrlSpy;
+
+    const mergedPdf = new File(["%PDF-1.4"], "de-anh-chuyen-khtn.pdf", { type: "application/pdf" });
+    mockConvertImagesToPdfFile.mockResolvedValue(mergedPdf);
 
     const user = userEvent.setup({ delay: null });
     renderPage();
@@ -160,22 +169,25 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
       target: { value: "THPT chuyên KHTN" },
     });
 
-    const imgFile = new File(["img"], "khtn.png", { type: "image/png" });
-    await user.upload(screen.getByLabelText(/Tệp đề thi/i), imgFile);
+    const img1 = new File(["img1"], "khtn-1.png", { type: "image/png" });
+    const img2 = new File(["img2"], "khtn-2.jpg", { type: "image/jpeg" });
+    await user.upload(screen.getByLabelText(/Tệp đề thi/i), [img1, img2]);
 
-    expect(await screen.findByAltText(/Xem trước tệp đề thi/i)).toHaveAttribute(
+    expect(await screen.findByAltText(/Xem trước Tệp đề thi/i)).toHaveAttribute(
       "src",
       "blob:preview-khtn",
     );
+    expect(screen.getByText(/2 ảnh → sẽ gộp thành PDF/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Bỏ chọn/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Đăng đề ngay/i }));
 
     await waitFor(() => {
+      expect(mockConvertImagesToPdfFile).toHaveBeenCalledWith([img1, img2], "Đề ảnh chuyên KHTN");
       expect(createExamBankPaper).toHaveBeenCalledWith(
         expect.objectContaining({
           title: "Đề ảnh chuyên KHTN",
-          examFile: imgFile,
+          examFile: mergedPdf,
         }),
       );
     });

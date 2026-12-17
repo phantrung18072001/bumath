@@ -471,12 +471,6 @@ export default function ExamBankPage() {
         }}
         isPaid={isPaid}
         isAuthenticated={isAuthenticated}
-        onDownloadPdf={(p, target) => triggerDownload(p, target)}
-        downloadingTarget={
-          downloadingKey?.startsWith(`${activeQuickViewPaper?.id}:`)
-            ? (downloadingKey.split(":")[1] as "exam" | "solution")
-            : null
-        }
       />
 
       <Dialog

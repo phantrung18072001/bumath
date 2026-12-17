@@ -65,13 +65,39 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+function isImageFile(file: File): boolean {
+  return file.type.startsWith("image/") || isExamBankImagePath(file.name);
+}
+
+async function prepareUploadFile(files: File[], outputBaseName: string): Promise<File | null> {
+  if (files.length === 0) return null;
+  for (const file of files) {
+    if (!isAllowedExamBankFile(file) || file.size > MAX_FILE_BYTES) {
+      throw new Error("Chỉ chấp nhận tệp PDF hoặc ảnh (JPG, PNG, WebP), mỗi tệp tối đa 20MB.");
+    }
+  }
+  const hasImage = files.some(isImageFile);
+  const hasPdf = files.some((f) => !isImageFile(f));
+  if (hasImage && hasPdf) {
+    throw new Error("Chỉ chọn 1 tệp PDF hoặc các tệp ảnh (không trộn lẫn PDF và ảnh).");
+  }
+  if (!hasImage) {
+    if (files.length > 1) {
+      throw new Error("Mỗi mục chỉ chọn 1 tệp PDF.");
+    }
+    return files[0];
+  }
+  const { convertImagesToPdfFile } = await import("@/lib/pdf/images-to-pdf");
+  return convertImagesToPdfFile(files, outputBaseName);
+}
+
 function ExamBankFileField({
   id,
   label,
   required,
-  file,
+  files,
   inputRef,
-  onSelectFile,
+  onSelectFiles,
   onClear,
   existingUrl,
   existingLoading,
@@ -84,9 +110,9 @@ function ExamBankFileField({
   id: string;
   label: string;
   required?: boolean;
-  file: File | null;
+  files: File[];
   inputRef: RefObject<HTMLInputElement>;
-  onSelectFile: (file: File | null) => void;
+  onSelectFiles: (files: File[]) => void;
   onClear: () => void;
   existingUrl?: string | null;
   existingLoading?: boolean;
@@ -96,27 +122,48 @@ function ExamBankFileField({
   existingActionLabel?: string | null;
   onExistingAction?: () => void;
 }) {
-  const [objectUrl, setObjectUrl] = useState<string | null>(null);
+  const [objectUrls, setObjectUrls] = useState<string[]>([]);
+  const [previewIndex, setPreviewIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
-    if (!file || typeof URL.createObjectURL !== "function") {
-      setObjectUrl(null);
+    setPreviewIndex(0);
+    if (files.length === 0 || typeof URL.createObjectURL !== "function") {
+      setObjectUrls([]);
       return;
     }
-    const nextUrl = URL.createObjectURL(file);
-    setObjectUrl(nextUrl);
+    const urls = files.map((f) => URL.createObjectURL(f));
+    setObjectUrls(urls);
     return () => {
-      URL.revokeObjectURL(nextUrl);
+      urls.forEach((u) => URL.revokeObjectURL(u));
     };
-  }, [file]);
+  }, [files]);
 
-  const activePreviewUrl = file ? objectUrl : (existingUrl ?? null);
-  const isImage = file
-    ? file.type.startsWith("image/") || isExamBankImagePath(file.name)
-    : Boolean(existingIsImage);
-  const displayName = file ? file.name : (existingName ?? existingNote ?? "Tệp hiện tại");
-  const showPreviewCard = Boolean(file || existingUrl);
+  const firstFile = files[0] ?? null;
+  const safeIndex = Math.min(previewIndex, Math.max(0, objectUrls.length - 1));
+  const activePreviewUrl = firstFile ? (objectUrls[safeIndex] ?? null) : (existingUrl ?? null);
+  const isImage = firstFile ? isImageFile(firstFile) : Boolean(existingIsImage);
+  const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+  const displayName =
+    files.length > 1
+      ? `${files.length} ảnh → sẽ gộp thành PDF`
+      : firstFile
+        ? firstFile.name
+        : (existingName ?? existingNote ?? "Tệp hiện tại");
+  const showPreviewCard = Boolean(firstFile || existingUrl);
+
+  function handleIncomingFiles(fileList: FileList | null) {
+    const picked = Array.from(fileList ?? []);
+    if (picked.length === 0) return;
+    const hasImg = picked.some(isImageFile);
+    const hasPdf = picked.some((f) => !isImageFile(f));
+    if ((hasImg && hasPdf) || (hasPdf && picked.length > 1)) {
+      toast.error("Chỉ chọn 1 tệp PDF hoặc chọn 1–nhiều ảnh để gộp PDF.");
+      if (inputRef.current) inputRef.current.value = "";
+      return;
+    }
+    onSelectFiles(picked);
+  }
 
   return (
     <div className="space-y-1.5">
@@ -128,12 +175,13 @@ function ExamBankFileField({
         id={id}
         ref={inputRef}
         type="file"
+        multiple
         accept=".pdf,image/jpeg,image/png,image/webp"
         className="sr-only"
-        onChange={(e) => onSelectFile(e.target.files?.[0] ?? null)}
+        onChange={(e) => handleIncomingFiles(e.target.files)}
       />
 
-      {!file && existingLoading ? (
+      {!firstFile && existingLoading ? (
         <Skeleton className="h-[196px] w-full rounded-card" />
       ) : !showPreviewCard ? (
         <div
@@ -154,8 +202,7 @@ function ExamBankFileField({
           onDrop={(e) => {
             e.preventDefault();
             setIsDragging(false);
-            const dropped = e.dataTransfer.files?.[0] ?? null;
-            if (dropped) onSelectFile(dropped);
+            handleIncomingFiles(e.dataTransfer.files);
           }}
           className={`flex flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed p-5 text-center cursor-pointer transition-colors min-h-[140px] ${
             isDragging
@@ -168,7 +215,9 @@ function ExamBankFileField({
           </span>
           <div className="space-y-0.5">
             <p className="text-sm font-bold text-bm-ink">Chọn tệp hoặc kéo thả vào đây</p>
-            <p className="text-xs text-bm-ink-muted">PDF, JPG, PNG, WebP • tối đa 20MB</p>
+            <p className="text-xs text-bm-ink-muted">
+              PDF hoặc chọn 1–nhiều ảnh (tự gộp thành PDF) • tối đa 20MB
+            </p>
           </div>
           {existingNote && (
             <div
@@ -215,22 +264,42 @@ function ExamBankFileField({
             )}
           </div>
 
+          {files.length > 1 && isImage && (
+            <div className="flex items-center gap-1.5 overflow-x-auto border-t border-bm-line bg-bm-surface/60 px-2.5 py-1.5">
+              {objectUrls.map((thumbUrl, idx) => (
+                <button
+                  key={`${files[idx]?.name}-${idx}`}
+                  type="button"
+                  onClick={() => setPreviewIndex(idx)}
+                  aria-label={`Xem ảnh ${idx + 1}`}
+                  className={`h-9 w-9 shrink-0 overflow-hidden rounded border transition-colors ${
+                    idx === safeIndex
+                      ? "border-bm-orange-dark ring-1 ring-bm-orange-dark"
+                      : "border-bm-line opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  <img src={thumbUrl} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="border-t border-bm-line bg-bm-white px-3 py-2 space-y-1.5">
             <div className="flex items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-1.5 min-w-0">
                 <Badge variant={isImage ? "orange" : "gray"} className="shrink-0">
-                  {isImage ? "Ảnh" : "PDF"}
+                  {isImage ? "Ảnh → PDF" : "PDF"}
                 </Badge>
-                {!file && existingUrl && (
+                {!firstFile && existingUrl && (
                   <Badge variant="outline" className="shrink-0">
                     Hiện tại
                   </Badge>
                 )}
                 <span className="font-semibold text-bm-ink truncate">{displayName}</span>
               </div>
-              {file && (
+              {firstFile && (
                 <span className="text-bm-ink-muted shrink-0 bm-tabular">
-                  {formatFileSize(file.size)}
+                  {formatFileSize(totalBytes)}
                 </span>
               )}
             </div>
@@ -255,7 +324,7 @@ function ExamBankFileField({
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Đổi tệp
               </button>
-              {file ? (
+              {firstFile ? (
                 <button
                   type="button"
                   onClick={onClear}
@@ -316,8 +385,8 @@ export default function ExamBankAdminPage() {
   const [examYear, setExamYear] = useState<number>(new Date().getFullYear());
   const [examType, setExamType] = useState<ExamBankType>("chuyen_toan");
   const [isPublished, setIsPublished] = useState(true);
-  const [examFile, setExamFile] = useState<File | null>(null);
-  const [solutionFile, setSolutionFile] = useState<File | null>(null);
+  const [examFiles, setExamFiles] = useState<File[]>([]);
+  const [solutionFiles, setSolutionFiles] = useState<File[]>([]);
   const [removeSolution, setRemoveSolution] = useState(false);
 
   useEffect(() => {
@@ -354,7 +423,7 @@ export default function ExamBankAdminPage() {
 
   const { data: existingExamUrl, isLoading: existingExamLoading } = useQuery({
     queryKey: ["admin-exam-bank-paper-url", editingPaper?.id, editingPaper?.exam_file_path],
-    enabled: Boolean(dialogOpen && editingPaper?.exam_file_path && !examFile),
+    enabled: Boolean(dialogOpen && editingPaper?.exam_file_path && examFiles.length === 0),
     staleTime: 30 * 60_000,
     queryFn: () => getExamPaperSignedUrl(editingPaper!.exam_file_path),
   });
@@ -368,7 +437,7 @@ export default function ExamBankAdminPage() {
     enabled: Boolean(
       dialogOpen &&
         editingPaper?.solution_file_path &&
-        !solutionFile &&
+        solutionFiles.length === 0 &&
         !removeSolution,
     ),
     staleTime: 30 * 60_000,
@@ -393,8 +462,8 @@ export default function ExamBankAdminPage() {
     setExamYear(new Date().getFullYear());
     setExamType("chuyen_toan");
     setIsPublished(true);
-    setExamFile(null);
-    setSolutionFile(null);
+    setExamFiles([]);
+    setSolutionFiles([]);
     setRemoveSolution(false);
     if (examFileRef.current) examFileRef.current.value = "";
     if (solutionFileRef.current) solutionFileRef.current.value = "";
@@ -413,8 +482,8 @@ export default function ExamBankAdminPage() {
     setExamYear(paper.exam_year);
     setExamType(paper.exam_type);
     setIsPublished(paper.is_published);
-    setExamFile(null);
-    setSolutionFile(null);
+    setExamFiles([]);
+    setSolutionFiles([]);
     setRemoveSolution(false);
     if (examFileRef.current) examFileRef.current.value = "";
     if (solutionFileRef.current) solutionFileRef.current.value = "";
@@ -425,15 +494,11 @@ export default function ExamBankAdminPage() {
     mutationFn: async () => {
       const province = getProvinceByCode(provinceCode);
       if (!province) throw new Error("Vui lòng chọn tỉnh, thành hợp lệ.");
-      if (examFile && (!isAllowedExamBankFile(examFile) || examFile.size > MAX_FILE_BYTES)) {
-        throw new Error("Chỉ chấp nhận tệp PDF hoặc ảnh (JPG, PNG, WebP), tối đa 20MB.");
-      }
-      if (
-        solutionFile &&
-        (!isAllowedExamBankFile(solutionFile) || solutionFile.size > MAX_FILE_BYTES)
-      ) {
-        throw new Error("Chỉ chấp nhận tệp PDF hoặc ảnh (JPG, PNG, WebP), tối đa 20MB.");
-      }
+      const preparedExamFile = await prepareUploadFile(examFiles, title || "de-thi");
+      const preparedSolutionFile = await prepareUploadFile(
+        solutionFiles,
+        `${title || "de-thi"}-loi-giai`,
+      );
 
       if (editingPaper) {
         return updateExamBankPaper(editingPaper.id, {
@@ -444,16 +509,16 @@ export default function ExamBankAdminPage() {
           exam_year: examYear,
           exam_type: examType,
           is_published: isPublished,
-          examFile,
-          solutionFile,
+          examFile: preparedExamFile,
+          solutionFile: preparedSolutionFile,
           removeSolution,
           previousExamFilePath: editingPaper.exam_file_path,
           previousSolutionFilePath: editingPaper.solution_file_path,
         });
       }
 
-      if (!examFile) {
-        throw new Error("Vui lòng chọn tệp PDF đề thi.");
+      if (!preparedExamFile) {
+        throw new Error("Vui lòng chọn tệp PDF hoặc ảnh đề thi.");
       }
 
       return createExamBankPaper({
@@ -464,8 +529,8 @@ export default function ExamBankAdminPage() {
         exam_year: examYear,
         exam_type: examType,
         is_published: isPublished,
-        examFile,
-        solutionFile,
+        examFile: preparedExamFile,
+        solutionFile: preparedSolutionFile,
         createdBy: user?.id ?? null,
       });
     },
@@ -510,8 +575,8 @@ export default function ExamBankAdminPage() {
       toast.error("Vui lòng nhập đầy đủ tiêu đề và tên trường.");
       return;
     }
-    if (!editingPaper && !examFile) {
-      toast.error("Vui lòng chọn tệp PDF đề thi.");
+    if (!editingPaper && examFiles.length === 0) {
+      toast.error("Vui lòng chọn tệp PDF hoặc ảnh đề thi.");
       return;
     }
     saveMutation.mutate();
@@ -836,15 +901,15 @@ export default function ExamBankAdminPage() {
                   id="bank-exam-file"
                   label="Tệp đề thi (PDF hoặc ảnh)"
                   required={!editingPaper}
-                  file={examFile}
+                  files={examFiles}
                   inputRef={examFileRef}
-                  onSelectFile={setExamFile}
+                  onSelectFiles={setExamFiles}
                   onClear={() => {
-                    setExamFile(null);
+                    setExamFiles([]);
                     if (examFileRef.current) examFileRef.current.value = "";
                   }}
                   existingUrl={editingPaper ? existingExamUrl : null}
-                  existingLoading={Boolean(editingPaper && !examFile && existingExamLoading)}
+                  existingLoading={Boolean(editingPaper && examFiles.length === 0 && existingExamLoading)}
                   existingIsImage={isExamBankImagePath(editingPaper?.exam_file_path)}
                   existingName={editingPaper?.exam_file_path}
                   existingNote={editingPaper ? "Đang giữ tệp đề hiện tại" : null}
@@ -853,14 +918,14 @@ export default function ExamBankAdminPage() {
                 <ExamBankFileField
                   id="bank-solution-file"
                   label="Tệp lời giải (tuỳ chọn)"
-                  file={solutionFile}
+                  files={solutionFiles}
                   inputRef={solutionFileRef}
-                  onSelectFile={(nextFile) => {
-                    setSolutionFile(nextFile);
-                    if (nextFile) setRemoveSolution(false);
+                  onSelectFiles={(nextFiles) => {
+                    setSolutionFiles(nextFiles);
+                    if (nextFiles.length > 0) setRemoveSolution(false);
                   }}
                   onClear={() => {
-                    setSolutionFile(null);
+                    setSolutionFiles([]);
                     if (solutionFileRef.current) solutionFileRef.current.value = "";
                   }}
                   existingUrl={
@@ -868,7 +933,7 @@ export default function ExamBankAdminPage() {
                   }
                   existingLoading={Boolean(
                     editingPaper?.has_solution &&
-                      !solutionFile &&
+                      solutionFiles.length === 0 &&
                       !removeSolution &&
                       existingSolutionLoading,
                   )}

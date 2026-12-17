@@ -38,15 +38,21 @@ vi.mock("@/components/exam-bank/PdfCanvasViewer", () => ({
   default: ({
     url,
     title,
+    isImage,
+    downloadFileName,
     allowDownloadAndPrint,
   }: {
     url: string;
     title: string;
+    isImage?: boolean;
+    downloadFileName?: string;
     allowDownloadAndPrint?: boolean;
   }) => (
     <div
       data-testid="pdf-canvas-viewer"
       data-url={url}
+      data-is-image={String(Boolean(isImage))}
+      data-download-name={downloadFileName ?? ""}
       data-allow-download={String(Boolean(allowDownloadAndPrint))}
       aria-label={title}
     />
@@ -214,7 +220,7 @@ describe("ExamBankPage (/kho-de)", () => {
     });
   });
 
-  it("renders Quick View as an image when exam_file_path is an image", async () => {
+  it("renders Quick View inside unified PDF viewer when exam_file_path is a legacy image", async () => {
     vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
     vi.mocked(fetchExamBankPapersPaginated).mockResolvedValue({
       data: [
@@ -235,8 +241,10 @@ describe("ExamBankPage (/kho-de)", () => {
     await screen.findByText(/THPT chuyên Khoa học Tự nhiên/);
     await user.click(screen.getByRole("button", { name: /Xem nhanh/i }));
 
-    const img = await screen.findByAltText(/Xem nhanh Đề thi thử/i);
-    expect(img).toHaveAttribute("src", "https://signed.example/khtn-page1.png");
+    const viewer = await screen.findByTestId("pdf-canvas-viewer");
+    expect(viewer).toHaveAttribute("data-url", "https://signed.example/khtn-page1.png");
+    expect(viewer).toHaveAttribute("data-is-image", "true");
+    expect(viewer).toHaveAttribute("data-allow-download", "false");
   });
 
   it("requests page 2 via BmPagination when total exceeds page size", async () => {
@@ -295,7 +303,13 @@ describe("ExamBankPage (/kho-de)", () => {
     await waitFor(() => {
       expect(getExamSolutionSignedUrl).toHaveBeenCalledWith("1797478078879-kc2g4v.png");
     });
-    const solImg = await screen.findByAltText(/Lời giải Đề thi thử/i);
-    expect(solImg).toHaveAttribute("src", "https://signed.example/solution.png");
+    const solViewer = await screen.findByTestId("pdf-canvas-viewer");
+    expect(solViewer).toHaveAttribute("data-url", "https://signed.example/solution.png");
+    expect(solViewer).toHaveAttribute("data-is-image", "true");
+    expect(solViewer).toHaveAttribute("data-allow-download", "true");
+    expect(solViewer).toHaveAttribute(
+      "data-download-name",
+      "de-thi-thu-vao-lop-10-chuyen-toan-vong-1-nam-2027-loi-giai.pdf",
+    );
   });
 });

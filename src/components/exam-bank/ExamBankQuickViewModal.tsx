@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Download, Lock, X } from "lucide-react";
+import { Lock, X } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -19,6 +19,7 @@ import {
   isExamBankImagePath,
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
+import { slugify } from "@/lib/slugify";
 import { cn } from "@/lib/utils";
 
 export interface ExamBankQuickViewModalProps {
@@ -27,8 +28,6 @@ export interface ExamBankQuickViewModalProps {
   onOpenChange: (open: boolean) => void;
   isPaid: boolean;
   isAuthenticated: boolean;
-  onDownloadPdf?: (paper: ExamBankPaper, target: "exam" | "solution") => void;
-  downloadingTarget?: "exam" | "solution" | null;
 }
 
 const PdfCanvasViewer = lazy(() => import("./PdfCanvasViewer"));
@@ -39,11 +38,8 @@ export function ExamBankQuickViewModal({
   onOpenChange,
   isPaid,
   isAuthenticated,
-  onDownloadPdf,
-  downloadingTarget,
 }: ExamBankQuickViewModalProps) {
   const [activeTab, setActiveTab] = useState<"exam" | "solution">("exam");
-  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
 
   const { data: examUrl, isLoading: examLoading, isError: examError } = useQuery({
     queryKey: ["exam-bank-paper-url", paper?.id, paper?.exam_file_path],
@@ -73,14 +69,10 @@ export function ExamBankQuickViewModal({
 
   const examIsImage = isExamBankImagePath(paper.exam_file_path);
   const solutionIsImage = isExamBankImagePath(paper.solution_file_path);
-  const examImageFailed = Boolean(examUrl && failedImageUrl === examUrl);
-  const solutionImageFailed = Boolean(solutionUrl && failedImageUrl === solutionUrl);
-  const canDownloadActiveTab =
-    isPaid && (activeTab === "exam" || Boolean(paper.has_solution && paper.solution_file_path));
-
-  const isPdfViewport =
-    (activeTab === "exam" && !examIsImage && !examError) ||
-    (activeTab === "solution" && isPaid && !solutionIsImage && !solutionError);
+  const baseSlug = slugify(paper.title) || "de-thi";
+  const isDocumentViewport =
+    (activeTab === "exam" && !examError) ||
+    (activeTab === "solution" && isPaid && !solutionError);
 
   return (
     <Dialog
@@ -88,7 +80,6 @@ export function ExamBankQuickViewModal({
       onOpenChange={(nextOpen) => {
         if (!nextOpen) {
           setActiveTab("exam");
-          setFailedImageUrl(null);
         }
         onOpenChange(nextOpen);
       }}
@@ -96,13 +87,13 @@ export function ExamBankQuickViewModal({
       <DialogContent
         className={cn(
           "max-w-5xl w-[94vw] p-0 gap-0 overflow-hidden bg-bm-white border border-bm-line shadow-2xl rounded-2xl flex flex-col [&>button]:hidden",
-          isPdfViewport ? "h-[90vh]" : "max-h-[90vh]",
+          isDocumentViewport ? "h-[90vh]" : "max-h-[90vh]",
         )}
       >
         <Tabs
           value={activeTab}
           onValueChange={(v) => setActiveTab(v as "exam" | "solution")}
-          className={cn("flex flex-col", isPdfViewport && "flex-1 min-h-0")}
+          className={cn("flex flex-col", isDocumentViewport && "flex-1 min-h-0")}
         >
           {/* Minimalist reader header */}
           <header className="px-5 pt-3.5 pb-0 border-b border-bm-line bg-bm-white shrink-0">
@@ -117,32 +108,14 @@ export function ExamBankQuickViewModal({
                 </DialogDescription>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                {canDownloadActiveTab && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => onDownloadPdf?.(paper, activeTab)}
-                    disabled={downloadingTarget === activeTab}
-                    className="min-h-[36px] h-9 rounded-lg border border-bm-line shadow-none hover:bg-bm-surface text-xs font-semibold cursor-pointer transition-colors duration-150"
-                  >
-                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span className="hidden sm:inline">
-                      {downloadingTarget === activeTab ? "Đang tải..." : "Tải xuống"}
-                    </span>
-                  </Button>
-                )}
-
-                <button
-                  type="button"
-                  aria-label="Đóng"
-                  onClick={() => onOpenChange(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-bm-ink-muted hover:text-bm-ink hover:bg-bm-gray cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+              <button
+                type="button"
+                aria-label="Đóng"
+                onClick={() => onOpenChange(false)}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-bm-ink-muted hover:text-bm-ink hover:bg-bm-gray cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
             {paper.has_solution && (
@@ -168,35 +141,21 @@ export function ExamBankQuickViewModal({
           <div
             className={cn(
               "bg-bm-surface",
-              isPdfViewport
+              isDocumentViewport
                 ? "flex-1 min-h-0 overflow-hidden"
                 : "overflow-auto max-h-[calc(90vh-140px)] p-4 sm:p-6",
             )}
           >
-            <TabsContent value="exam" className={cn("m-0", !examIsImage && !examError && "h-full")}>
+            <TabsContent value="exam" className={cn("m-0", !examError && "h-full")}>
               {examLoading ? (
-                <div className={cn(!examIsImage ? "p-4 sm:p-6 h-full" : "mx-auto max-w-4xl")}>
-                  <Skeleton className="w-full h-[65vh] rounded-xl bg-bm-white" />
+                <div className="p-4 sm:p-6 h-full">
+                  <Skeleton className="w-full h-full rounded-xl bg-bm-white" />
                 </div>
-              ) : examError || !examUrl || (examIsImage && examImageFailed) ? (
+              ) : examError || !examUrl ? (
                 <div className="mx-auto max-w-4xl p-4 sm:p-6">
                   <div className="rounded-xl border border-bm-line bg-bm-white p-10 text-center text-sm text-bm-red-dark">
                     Không tải được bản xem nhanh của đề thi. Vui lòng thử lại sau.
                   </div>
-                </div>
-              ) : examIsImage ? (
-                <div className="mx-auto max-w-4xl bg-bm-white rounded-xl border border-bm-line/80 shadow-[0_2px_12px_rgba(42,26,14,0.06)] overflow-hidden">
-                  <img
-                    key={examUrl}
-                    src={examUrl}
-                    alt={`Xem nhanh ${paper.title}`}
-                    draggable={false}
-                    onError={() => setFailedImageUrl(examUrl)}
-                    onContextMenu={(e) => {
-                      if (!isPaid) e.preventDefault();
-                    }}
-                    className="block w-full h-auto select-none"
-                  />
                 </div>
               ) : (
                 <Suspense
@@ -209,6 +168,8 @@ export function ExamBankQuickViewModal({
                   <PdfCanvasViewer
                     url={examUrl}
                     title={`Xem nhanh ${paper.title}`}
+                    isImage={examIsImage}
+                    downloadFileName={`${baseSlug}.pdf`}
                     allowDownloadAndPrint={isPaid}
                     allowContextMenu={isPaid}
                   />
@@ -219,7 +180,7 @@ export function ExamBankQuickViewModal({
             {paper.has_solution && (
               <TabsContent
                 value="solution"
-                className={cn("m-0", isPaid && !solutionIsImage && !solutionError && "h-full")}
+                className={cn("m-0", isPaid && !solutionError && "h-full")}
               >
                 {!isPaid ? (
                   <div className="mx-auto max-w-md my-6 rounded-2xl border border-bm-line bg-bm-white p-7 text-center shadow-sm flex flex-col items-center gap-3">
@@ -237,24 +198,14 @@ export function ExamBankQuickViewModal({
                     </Button>
                   </div>
                 ) : solutionLoading ? (
-                  <div className={cn(!solutionIsImage ? "p-4 sm:p-6 h-full" : "mx-auto max-w-4xl")}>
-                    <Skeleton className="w-full h-[65vh] rounded-xl bg-bm-white" />
+                  <div className="p-4 sm:p-6 h-full">
+                    <Skeleton className="w-full h-full rounded-xl bg-bm-white" />
                   </div>
-                ) : solutionError || !solutionUrl || (solutionIsImage && solutionImageFailed) ? (
+                ) : solutionError || !solutionUrl ? (
                   <div className="mx-auto max-w-4xl p-4 sm:p-6">
                     <div className="rounded-xl border border-bm-line bg-bm-white p-10 text-center text-sm text-bm-red-dark">
                       Không tải được tệp lời giải chi tiết. Vui lòng thử lại.
                     </div>
-                  </div>
-                ) : solutionIsImage ? (
-                  <div className="mx-auto max-w-4xl bg-bm-white rounded-xl border border-bm-line/80 shadow-[0_2px_12px_rgba(42,26,14,0.06)] overflow-hidden">
-                    <img
-                      key={solutionUrl}
-                      src={solutionUrl}
-                      alt={`Lời giải ${paper.title}`}
-                      onError={() => setFailedImageUrl(solutionUrl)}
-                      className="block w-full h-auto"
-                    />
                   </div>
                 ) : (
                   <Suspense
@@ -267,6 +218,8 @@ export function ExamBankQuickViewModal({
                     <PdfCanvasViewer
                       url={solutionUrl}
                       title={`Lời giải ${paper.title}`}
+                      isImage={solutionIsImage}
+                      downloadFileName={`${baseSlug}-loi-giai.pdf`}
                       allowDownloadAndPrint={isPaid}
                       allowContextMenu={isPaid}
                     />
