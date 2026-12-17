@@ -92,7 +92,7 @@ export function ExamBankQuickViewModal({
         onOpenChange(nextOpen);
       }}
     >
-      <DialogContent className="max-w-5xl w-[94vw] h-[90vh] p-0 gap-0 overflow-hidden bg-bm-white border border-bm-line shadow-2xl rounded-2xl flex flex-col [&>button]:hidden">
+      <DialogContent className="max-w-5xl w-[94vw] max-h-[90vh] p-0 gap-0 overflow-hidden bg-bm-white border border-bm-line shadow-2xl rounded-2xl flex flex-col [&>button]:hidden">
         <Tabs
           value={activeTab}
           onValueChange={(v) => setActiveTab(v as "exam" | "solution")}
@@ -112,6 +112,32 @@ export function ExamBankQuickViewModal({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                {showZoomPill && (
+                  <div className="inline-flex items-center gap-0.5 rounded-lg border border-bm-line bg-bm-surface p-0.5">
+                    <button
+                      type="button"
+                      aria-label="Thu nhỏ đề"
+                      disabled={zoomIndex === 0}
+                      onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-bm-ink hover:bg-bm-white disabled:opacity-35 cursor-pointer transition-colors duration-150"
+                    >
+                      <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                    <span className="px-2 text-xs font-bold bm-tabular text-bm-ink select-none">
+                      {zoomPercent}%
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Phóng to đề"
+                      disabled={zoomIndex === ZOOM_STEPS.length - 1}
+                      onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-bm-ink hover:bg-bm-white disabled:opacity-35 cursor-pointer transition-colors duration-150"
+                    >
+                      <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+
                 {canDownloadActiveTab && (
                   <Button
                     type="button"
@@ -159,7 +185,7 @@ export function ExamBankQuickViewModal({
           </header>
 
           {/* Airy document canvas */}
-          <div className="relative flex-1 min-h-0 bg-bm-surface overflow-auto px-4 sm:px-8 py-6">
+          <div className="flex-1 min-h-0 bg-bm-surface overflow-auto p-4 sm:p-6">
             <TabsContent value="exam" className="m-0">
               <div
                 style={{ maxWidth: `${sheetMaxWidthPx}px` }}
@@ -245,34 +271,6 @@ export function ExamBankQuickViewModal({
                   </div>
                 )}
               </TabsContent>
-            )}
-
-            {showZoomPill && (
-              <div className="sticky bottom-3 mt-5 flex justify-center pointer-events-none">
-                <div className="pointer-events-auto inline-flex items-center gap-0.5 rounded-full bg-bm-white/95 backdrop-blur-sm border border-bm-line shadow-md px-1.5 py-1">
-                  <button
-                    type="button"
-                    aria-label="Thu nhỏ đề"
-                    disabled={zoomIndex === 0}
-                    onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-bm-ink hover:bg-bm-surface disabled:opacity-35 cursor-pointer transition-colors duration-150"
-                  >
-                    <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <span className="px-2.5 text-xs font-bold bm-tabular text-bm-ink select-none">
-                    {zoomPercent}%
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Phóng to đề"
-                    disabled={zoomIndex === ZOOM_STEPS.length - 1}
-                    onClick={() => setZoomIndex((i) => Math.min(ZOOM_STEPS.length - 1, i + 1))}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-bm-ink hover:bg-bm-surface disabled:opacity-35 cursor-pointer transition-colors duration-150"
-                  >
-                    <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
             )}
           </div>
         </Tabs>
