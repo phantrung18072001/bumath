@@ -30,6 +30,7 @@ export type InternalNavGroup = {
 
 const STUDENT_SHELL_PREFIXES = [
   "/trang-chu",
+  "/chon-truong",
   "/khoa-hoc",
   "/kho-de",
   "/muc-tieu",

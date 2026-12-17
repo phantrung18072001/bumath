@@ -1,9 +1,11 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { BookOpen, ArrowUpRight, Search } from 'lucide-react'
+import { BookOpen, ArrowUpRight, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { getUserEnrollmentsPaginated } from '@/lib/api/enrollments'
+import { fetchLinkedCourseIdsByFilter } from '@/lib/api/schools'
+import type { CourseTrack } from '@/lib/api/courses'
 import { fetchChapters } from '@/lib/api/chapters'
 import { fetchLessonsForStudent } from '@/lib/api/lessons'
 import { getLessonProgress, getCourseProgress } from '@/lib/api/lesson-progress'
@@ -20,6 +22,11 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value'
 
 export default function CoursesPage() {
   const { profile } = useAuth()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const schoolSlugParam = searchParams.get('school')
+  const provinceCodeParam = searchParams.get('province')
+  const trackParam = searchParams.get('track') as CourseTrack | null
+  const hasTargetFilter = Boolean(schoolSlugParam || provinceCodeParam)
   const [searchInput, setSearchInput] = useState('')
   const debouncedSearch = useDebouncedValue(searchInput, 450)
   const loadMoreRef = useRef<HTMLDivElement | null>(null)
@@ -49,11 +56,28 @@ export default function CoursesPage() {
     enabled: !!profile?.id,
   })
 
-  const enrollments = useMemo(
-    () => (enrollmentPages?.pages.flatMap((page) => page.data) ?? []).filter((enrollment) => enrollment.course != null),
-    [enrollmentPages],
-  )
-  const totalCount = enrollmentPages?.pages[0]?.total ?? 0
+  const { data: targetFilter } = useQuery({
+    queryKey: ['target-course-filter', schoolSlugParam, provinceCodeParam, trackParam],
+    queryFn: () =>
+      fetchLinkedCourseIdsByFilter({
+        schoolSlug: schoolSlugParam,
+        provinceCode: provinceCodeParam,
+        track: trackParam,
+      }),
+    enabled: hasTargetFilter,
+    staleTime: 60_000,
+  })
+
+  const enrollments = useMemo(() => {
+    const base = (enrollmentPages?.pages.flatMap((page) => page.data) ?? []).filter(
+      (enrollment) => enrollment.course != null,
+    )
+    if (!hasTargetFilter || !targetFilter) return base
+    const allowed = new Set(targetFilter.courseIds)
+    return base.filter((e) => allowed.has(e.course_id))
+  }, [enrollmentPages, hasTargetFilter, targetFilter])
+  const totalCount =
+    hasTargetFilter && targetFilter ? enrollments.length : (enrollmentPages?.pages[0]?.total ?? 0)
 
   const {
     data: progressMap,
@@ -106,6 +130,19 @@ export default function CoursesPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">Khóa học của tôi</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">Lộ trình đang học</h1>
           <p className="mt-2 text-sm text-slate-600">Danh sách các khóa học bạn đã đăng ký tại BuMath.</p>
+          {hasTargetFilter && targetFilter && (
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-bm-ink bg-bm-orange-soft px-3.5 py-1.5 text-xs font-semibold text-bm-ink">
+              <span>Đang lọc theo: {targetFilter.label}</span>
+              <button
+                type="button"
+                aria-label="Xoá bộ lọc trường hoặc tỉnh"
+                onClick={() => setSearchParams({}, { replace: true })}
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full hover:bg-bm-white/60 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </section>
 
         <section className="mt-5 rounded-2xl border border-slate-200 bg-white/90 p-4 backdrop-blur-sm md:p-5">
