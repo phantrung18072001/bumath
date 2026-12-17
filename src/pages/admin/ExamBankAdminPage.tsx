@@ -8,6 +8,7 @@ import { BmSearchInput } from "@/components/shared/BmSearchInput";
 import { BmEmptyState } from "@/components/shared/BmEmptyState";
 import { BmPagination } from "@/components/shared/BmPagination";
 import { ProvinceCombobox } from "@/components/shared/ProvinceCombobox";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -452,10 +453,10 @@ export default function ExamBankAdminPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <header className="rounded-card border-2 border-bm-ink bg-bm-white p-5 shadow-hard-s flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-bm-ink">
+    <div className="space-y-4">
+      <header className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-0.5">
+          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-bm-ink">
             Quản lý kho đề thi đặc sắc
           </h1>
           <p className="text-sm text-bm-ink-muted">
@@ -469,7 +470,7 @@ export default function ExamBankAdminPage() {
         </Button>
       </header>
 
-      <section className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 items-end">
+      <section className="rounded-card border border-bm-line bg-bm-white p-3 grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-2.5 items-end">
         <div>
           <span className="block text-xs font-bold text-bm-ink-muted mb-1">Tìm kiếm</span>
           <BmSearchInput
@@ -562,72 +563,100 @@ export default function ExamBankAdminPage() {
         />
       ) : (
         <>
-          <div className="space-y-3">
+          <div className="space-y-2">
             {filtered.map((paper) => (
             <article
               key={paper.id}
-              className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              className="rounded-card border border-bm-line hover:border-bm-ink bg-bm-white px-3.5 py-2.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
             >
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  {isNewExamPaper(paper.created_at) && <Badge variant="ink">Mới</Badge>}
-                  <Badge variant={paper.is_published ? "green" : "gray"}>
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {isNewExamPaper(paper.created_at) && (
+                    <Badge variant="ink" className="text-[11px] px-2 py-0">
+                      Mới
+                    </Badge>
+                  )}
+                  <Badge
+                    variant={paper.is_published ? "green" : "gray"}
+                    className="text-[11px] px-2 py-0"
+                  >
                     {paper.is_published ? "Đang hiện" : "Đang ẩn"}
                   </Badge>
-                  <h2 className="font-display text-lg font-extrabold text-bm-ink">
+                  <h2 className="font-display text-[15px] font-bold text-bm-ink leading-snug">
                     {paper.title}
                   </h2>
                 </div>
 
-                <p className="text-sm text-bm-ink-muted">
-                  {paper.school_name} • {paper.province_name} • Năm {paper.exam_year} • Thêm ngày{" "}
-                  {formatDateVi(paper.created_at)}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge variant="orange">{EXAM_BANK_TYPE_LABELS[paper.exam_type]}</Badge>
-                  <Badge variant={paper.has_solution ? "yellow" : "outline"}>
-                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                    {paper.has_solution ? "Có lời giải chi tiết" : "Chưa có lời giải"}
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-bm-ink-muted">
+                  <span>
+                    {paper.school_name} • {paper.province_name} • Năm {paper.exam_year} •{" "}
+                    {formatDateVi(paper.created_at)}
+                  </span>
+                  <Badge variant="orange" className="text-[11px] px-2 py-0">
+                    {EXAM_BANK_TYPE_LABELS[paper.exam_type]}
+                  </Badge>
+                  <Badge
+                    variant={paper.has_solution ? "yellow" : "outline"}
+                    className="text-[11px] px-2 py-0"
+                  >
+                    <FileText className="h-3 w-3" aria-hidden="true" />
+                    {paper.has_solution ? "Có lời giải" : "Chưa có lời giải"}
                   </Badge>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() =>
-                    togglePublishMutation.mutate({ id: paper.id, next: !paper.is_published })
-                  }
-                  disabled={togglePublishMutation.isPending}
-                >
-                  {paper.is_published ? (
-                    <>
-                      <EyeOff className="h-4 w-4" aria-hidden="true" />
-                      Ẩn đề
-                    </>
-                  ) : (
-                    <>
-                      <Eye className="h-4 w-4" aria-hidden="true" />
-                      Hiện đề
-                    </>
-                  )}
-                </Button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label={paper.is_published ? "Ẩn đề" : "Hiện đề"}
+                      onClick={() =>
+                        togglePublishMutation.mutate({ id: paper.id, next: !paper.is_published })
+                      }
+                      disabled={togglePublishMutation.isPending}
+                    >
+                      {paper.is_published ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>{paper.is_published ? "Ẩn đề" : "Hiện đề"}</TooltipContent>
+                </Tooltip>
 
-                <Button type="button" variant="outline" onClick={() => openEditDialog(paper)}>
-                  <Pencil className="h-4 w-4" aria-hidden="true" />
-                  Sửa
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Sửa"
+                      onClick={() => openEditDialog(paper)}
+                    >
+                      <Pencil className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Chỉnh sửa</TooltipContent>
+                </Tooltip>
 
-                <Button
-                  type="button"
-                  variant="destructive"
-                  onClick={() => setDeletingPaper(paper)}
-                >
-                  <Trash2 className="h-4 w-4" aria-hidden="true" />
-                  Xoá
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="icon"
+                      aria-label="Xoá"
+                      onClick={() => setDeletingPaper(paper)}
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Xoá đề</TooltipContent>
+                </Tooltip>
               </div>
             </article>
           ))}

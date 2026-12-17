@@ -12,6 +12,7 @@ import { BmSearchInput } from "@/components/shared/BmSearchInput";
 import { BmEmptyState, EMPTY_COPY } from "@/components/shared/BmEmptyState";
 import { BmPagination } from "@/components/shared/BmPagination";
 import { ProvinceCombobox } from "@/components/shared/ProvinceCombobox";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -202,12 +203,12 @@ export default function ExamBankPage() {
   }
 
   const content = (
-    <div className="space-y-5">
-      <section className="space-y-1.5">
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-bm-ink">
+    <div className="space-y-3.5">
+      <section className="space-y-0.5">
+        <h1 className="font-display text-xl sm:text-2xl font-extrabold text-bm-ink">
           Các đề thi đặc sắc trên cả nước
         </h1>
-        <p className="text-sm sm:text-base text-bm-ink-muted">
+        <p className="text-sm text-bm-ink-muted">
           Trường nào vừa thi có đề hay là được thêm vào đây. Đề thêm trong 7 ngày gần nhất mang nhãn{" "}
           <strong className="text-bm-ink">Mới</strong>.
         </p>
@@ -216,9 +217,9 @@ export default function ExamBankPage() {
       {/* Filter bar matching Figure 20 */}
       <section
         aria-label="Bộ lọc kho đề"
-        className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s space-y-3"
+        className="rounded-card border border-bm-line bg-bm-white p-3 space-y-2.5"
       >
-        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-3 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-2.5 items-end">
           <div>
             <span className="block text-xs font-bold text-bm-ink-muted mb-1">
               Tìm không dấu theo trường hoặc tên đề
@@ -268,12 +269,12 @@ export default function ExamBankPage() {
         </div>
 
         {isAuthenticated && (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <button
               type="button"
               onClick={() => setSavedOnly(false)}
               className={cn(
-                "min-h-[44px] px-4 rounded-full border-2 text-sm font-bold transition-colors",
+                "min-h-[36px] px-3.5 rounded-full border text-xs font-bold transition-colors",
                 !savedOnly
                   ? "border-bm-ink bg-bm-ink text-bm-white"
                   : "border-bm-line bg-bm-surface text-bm-ink hover:bg-bm-orange-light",
@@ -285,7 +286,7 @@ export default function ExamBankPage() {
               type="button"
               onClick={() => setSavedOnly(true)}
               className={cn(
-                "min-h-[44px] px-4 rounded-full border-2 text-sm font-bold transition-colors",
+                "min-h-[36px] px-3.5 rounded-full border text-xs font-bold transition-colors",
                 savedOnly
                   ? "border-bm-ink bg-bm-ink text-bm-white"
                   : "border-bm-line bg-bm-surface text-bm-ink hover:bg-bm-orange-light",
@@ -341,77 +342,106 @@ export default function ExamBankPage() {
 
       {!isLoading && !isError && filteredPapers.length > 0 && (
         <>
-          <div className="space-y-3">
+          <div className="space-y-2">
             {filteredPapers.map((paper) => {
             const isNew = isNewExamPaper(paper.created_at);
             const isSaved = savedIds.has(paper.id);
             const isDownloading = downloadingKey === `${paper.id}:exam`;
+            const fileIsImage = isExamBankImagePath(paper.exam_file_path);
+            const downloadLabel = fileIsImage ? "Tải ảnh" : "Tải PDF";
+            const saveLabel = isSaved ? "Đã lưu" : "Lưu";
 
             return (
               <article
                 key={paper.id}
-                className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="rounded-card border border-bm-line hover:border-bm-ink bg-bm-white px-3.5 py-2.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
               >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {isNew && (
-                      <Badge variant="ink" data-testid="paper-new-badge">
+                      <Badge variant="ink" data-testid="paper-new-badge" className="text-[11px] px-2 py-0">
                         Mới
                       </Badge>
                     )}
-                    <h2 className="font-display text-lg font-extrabold text-bm-ink leading-snug">
+                    <h2 className="font-display text-[15px] font-bold text-bm-ink leading-snug">
                       {paper.title}
                     </h2>
                   </div>
 
-                  <p className="text-sm text-bm-ink-muted">
-                    {paper.school_name}, {paper.province_name}. Thêm ngày {formatDateVi(paper.created_at)}.
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    <Badge variant="orange">{EXAM_BANK_TYPE_LABELS[paper.exam_type]}</Badge>
-                    {paper.has_solution && <Badge variant="gray">Có lời giải chi tiết</Badge>}
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-bm-ink-muted">
+                    <span>
+                      {paper.school_name}, {paper.province_name} • {formatDateVi(paper.created_at)}
+                    </span>
+                    <Badge variant="orange" className="text-[11px] px-2 py-0">
+                      {EXAM_BANK_TYPE_LABELS[paper.exam_type]}
+                    </Badge>
+                    {paper.has_solution && (
+                      <Badge variant="gray" className="text-[11px] px-2 py-0">
+                        Có lời giải
+                      </Badge>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <Button type="button" onClick={() => setQuickViewPaper(paper)}>
-                    <Eye className="h-4 w-4" aria-hidden="true" />
-                    Xem nhanh
-                  </Button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        type="button"
+                        size="icon"
+                        aria-label="Xem nhanh"
+                        onClick={() => setQuickViewPaper(paper)}
+                      >
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Xem nhanh</TooltipContent>
+                  </Tooltip>
 
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => triggerDownload(paper, "exam")}
-                    disabled={isDownloading}
-                  >
-                    {isPaid ? (
-                      <Download className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Lock className="h-4 w-4 text-bm-orange-dark" aria-hidden="true" />
-                    )}
-                    {isDownloading
-                      ? "Đang tải..."
-                      : isExamBankImagePath(paper.exam_file_path)
-                        ? "Tải ảnh"
-                        : "Tải PDF"}
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        aria-label={downloadLabel}
+                        onClick={() => triggerDownload(paper, "exam")}
+                        disabled={isDownloading}
+                      >
+                        {isDownloading ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : isPaid ? (
+                          <Download className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Lock className="h-4 w-4 text-bm-orange-dark" aria-hidden="true" />
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {isPaid ? downloadLabel : "Đóng học phí để tải"}
+                    </TooltipContent>
+                  </Tooltip>
 
-                  <Button
-                    type="button"
-                    variant="outline"
-                    aria-pressed={isSaved}
-                    onClick={() => handleToggleSave(paper)}
-                    disabled={toggleSaveMutation.isPending}
-                  >
-                    {isSaved ? (
-                      <BookmarkCheck className="h-4 w-4 text-bm-orange-dark" aria-hidden="true" />
-                    ) : (
-                      <Bookmark className="h-4 w-4" aria-hidden="true" />
-                    )}
-                    {isSaved ? "Đã lưu" : "Lưu"}
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        aria-label={saveLabel}
+                        aria-pressed={isSaved}
+                        onClick={() => handleToggleSave(paper)}
+                        disabled={toggleSaveMutation.isPending}
+                      >
+                        {isSaved ? (
+                          <BookmarkCheck className="h-4 w-4 text-bm-orange-dark" aria-hidden="true" />
+                        ) : (
+                          <Bookmark className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>{isSaved ? "Bỏ lưu đề" : "Lưu đề"}</TooltipContent>
+                  </Tooltip>
                 </div>
               </article>
             );
