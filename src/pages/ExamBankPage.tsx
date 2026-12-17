@@ -222,7 +222,7 @@ export default function ExamBankPage() {
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-3 items-end">
           <div>
             <span className="block text-xs font-bold text-bm-ink-muted mb-1">
-              Tìm không dấu theo trường hoặc tên đề
+              Tìm trường hoặc tên đề
             </span>
             <BmSearchInput
               value={query}
