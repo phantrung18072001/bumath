@@ -1,0 +1,628 @@
+import { useMemo, useRef, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Eye, EyeOff, FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { BmSearchInput } from "@/components/shared/BmSearchInput";
+import { BmEmptyState } from "@/components/shared/BmEmptyState";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { VIETNAM_PROVINCES, getProvinceByCode } from "@/lib/constants/provinces";
+import {
+  EXAM_BANK_TYPES,
+  EXAM_BANK_TYPE_LABELS,
+  createExamBankPaper,
+  deleteExamBankPaper,
+  fetchAdminExamBankPapers,
+  filterExamBankPapers,
+  isNewExamPaper,
+  toggleExamBankPaperPublished,
+  updateExamBankPaper,
+  type ExamBankPaper,
+  type ExamBankType,
+} from "@/lib/api/exam-bank";
+
+const MAX_PDF_BYTES = 20 * 1024 * 1024;
+
+function isValidPdfFile(file: File): boolean {
+  return (
+    file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")
+  );
+}
+
+function formatDateVi(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+}
+
+export default function ExamBankAdminPage() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+
+  const examFileRef = useRef<HTMLInputElement>(null);
+  const solutionFileRef = useRef<HTMLInputElement>(null);
+
+  const [query, setQuery] = useState("");
+  const [filterProvince, setFilterProvince] = useState("all");
+  const [filterType, setFilterType] = useState<ExamBankType | "all">("all");
+  const [filterStatus, setFilterStatus] = useState<"all" | "published" | "hidden">("all");
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingPaper, setEditingPaper] = useState<ExamBankPaper | null>(null);
+  const [deletingPaper, setDeletingPaper] = useState<ExamBankPaper | null>(null);
+
+  const [title, setTitle] = useState("");
+  const [schoolName, setSchoolName] = useState("");
+  const [provinceCode, setProvinceCode] = useState("ha-noi");
+  const [examYear, setExamYear] = useState<number>(new Date().getFullYear());
+  const [examType, setExamType] = useState<ExamBankType>("chuyen_toan");
+  const [isPublished, setIsPublished] = useState(true);
+  const [examFile, setExamFile] = useState<File | null>(null);
+  const [solutionFile, setSolutionFile] = useState<File | null>(null);
+  const [removeSolution, setRemoveSolution] = useState(false);
+
+  const { data: papers = [], isLoading } = useQuery({
+    queryKey: ["exam-bank-admin"],
+    queryFn: fetchAdminExamBankPapers,
+  });
+
+  function invalidateExamBank() {
+    queryClient.invalidateQueries({ queryKey: ["exam-bank-admin"] });
+    queryClient.invalidateQueries({ queryKey: ["exam-bank-papers"] });
+    queryClient.invalidateQueries({ queryKey: ["exam-bank-new-count"] });
+  }
+
+  function resetForm() {
+    setEditingPaper(null);
+    setTitle("");
+    setSchoolName("");
+    setProvinceCode("ha-noi");
+    setExamYear(new Date().getFullYear());
+    setExamType("chuyen_toan");
+    setIsPublished(true);
+    setExamFile(null);
+    setSolutionFile(null);
+    setRemoveSolution(false);
+    if (examFileRef.current) examFileRef.current.value = "";
+    if (solutionFileRef.current) solutionFileRef.current.value = "";
+  }
+
+  function openCreateDialog() {
+    resetForm();
+    setDialogOpen(true);
+  }
+
+  function openEditDialog(paper: ExamBankPaper) {
+    setEditingPaper(paper);
+    setTitle(paper.title);
+    setSchoolName(paper.school_name);
+    setProvinceCode(paper.province_code);
+    setExamYear(paper.exam_year);
+    setExamType(paper.exam_type);
+    setIsPublished(paper.is_published);
+    setExamFile(null);
+    setSolutionFile(null);
+    setRemoveSolution(false);
+    if (examFileRef.current) examFileRef.current.value = "";
+    if (solutionFileRef.current) solutionFileRef.current.value = "";
+    setDialogOpen(true);
+  }
+
+  const saveMutation = useMutation({
+    mutationFn: async () => {
+      const province = getProvinceByCode(provinceCode);
+      if (!province) throw new Error("Vui lòng chọn tỉnh, thành hợp lệ.");
+      if (examFile && (!isValidPdfFile(examFile) || examFile.size > MAX_PDF_BYTES)) {
+        throw new Error("Tệp đề thi phải là PDF và tối đa 20MB.");
+      }
+      if (solutionFile && (!isValidPdfFile(solutionFile) || solutionFile.size > MAX_PDF_BYTES)) {
+        throw new Error("Tệp lời giải phải là PDF và tối đa 20MB.");
+      }
+
+      if (editingPaper) {
+        return updateExamBankPaper(editingPaper.id, {
+          title,
+          school_name: schoolName,
+          province_code: province.code,
+          province_name: province.name,
+          exam_year: examYear,
+          exam_type: examType,
+          is_published: isPublished,
+          examFile,
+          solutionFile,
+          removeSolution,
+          previousExamFilePath: editingPaper.exam_file_path,
+          previousSolutionFilePath: editingPaper.solution_file_path,
+        });
+      }
+
+      if (!examFile) {
+        throw new Error("Vui lòng chọn tệp PDF đề thi.");
+      }
+
+      return createExamBankPaper({
+        title,
+        school_name: schoolName,
+        province_code: province.code,
+        province_name: province.name,
+        exam_year: examYear,
+        exam_type: examType,
+        is_published: isPublished,
+        examFile,
+        solutionFile,
+        createdBy: user?.id ?? null,
+      });
+    },
+    onSuccess: () => {
+      toast.success(editingPaper ? "Đã cập nhật đề thi." : "Đã đăng đề thi mới!");
+      setDialogOpen(false);
+      resetForm();
+      invalidateExamBank();
+    },
+    onError: (err: Error) => {
+      toast.error(err.message || "Không thể lưu đề thi.");
+    },
+  });
+
+  const togglePublishMutation = useMutation({
+    mutationFn: ({ id, next }: { id: string; next: boolean }) =>
+      toggleExamBankPaperPublished(id, next),
+    onSuccess: (_data, vars) => {
+      toast.success(vars.next ? "Đã hiện đề lên Kho đề." : "Đã ẩn đề khỏi Kho đề.");
+      invalidateExamBank();
+    },
+    onError: () => {
+      toast.error("Không thể đổi trạng thái hiển thị.");
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (paper: ExamBankPaper) => deleteExamBankPaper(paper),
+    onSuccess: () => {
+      toast.success("Đã xoá đề thi.");
+      setDeletingPaper(null);
+      invalidateExamBank();
+    },
+    onError: () => {
+      toast.error("Không thể xoá đề thi.");
+    },
+  });
+
+  const filtered = useMemo(() => {
+    const base = filterExamBankPapers(papers, {
+      query,
+      provinceCode: filterProvince,
+      examType: filterType,
+    });
+    if (filterStatus === "published") return base.filter((p) => p.is_published);
+    if (filterStatus === "hidden") return base.filter((p) => !p.is_published);
+    return base;
+  }, [papers, query, filterProvince, filterType, filterStatus]);
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!title.trim() || !schoolName.trim()) {
+      toast.error("Vui lòng nhập đầy đủ tiêu đề và tên trường.");
+      return;
+    }
+    if (!editingPaper && !examFile) {
+      toast.error("Vui lòng chọn tệp PDF đề thi.");
+      return;
+    }
+    saveMutation.mutate();
+  }
+
+  return (
+    <div className="space-y-6">
+      <header className="rounded-card border-2 border-bm-ink bg-bm-white p-5 shadow-hard-s flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-bm-ink">
+            Quản lý kho đề thi đặc sắc
+          </h1>
+          <p className="text-sm text-bm-ink-muted">
+            Đăng nhanh đề thi vào 10, gắn tệp lời giải (chỉ mở cho học viên đã đóng học phí) và quản lý hiển thị.
+          </p>
+        </div>
+
+        <Button type="button" onClick={openCreateDialog} className="shrink-0">
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          Đăng đề mới
+        </Button>
+      </header>
+
+      <section className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 items-end">
+        <div>
+          <span className="block text-xs font-bold text-bm-ink-muted mb-1">Tìm kiếm</span>
+          <BmSearchInput
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery("")}
+            placeholder="Tìm theo tên đề, trường, tỉnh..."
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="admin-bank-province" className="text-xs font-bold text-bm-ink-muted mb-1 block">
+            Tỉnh, thành
+          </Label>
+          <Select value={filterProvince} onValueChange={setFilterProvince}>
+            <SelectTrigger id="admin-bank-province" className="min-h-[44px]">
+              <SelectValue placeholder="Cả nước" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Cả nước</SelectItem>
+              {VIETNAM_PROVINCES.map((p) => (
+                <SelectItem key={p.code} value={p.code}>
+                  {p.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div>
+          <Label htmlFor="admin-bank-type" className="text-xs font-bold text-bm-ink-muted mb-1 block">
+            Loại đề
+          </Label>
+          <Select
+            value={filterType}
+            onValueChange={(v) => setFilterType(v as ExamBankType | "all")}
+          >
+            <SelectTrigger id="admin-bank-type" className="min-h-[44px]">
+              <SelectValue placeholder="Tất cả" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tất cả</SelectItem>
+              {EXAM_BANK_TYPES.map((t) => (
+                <SelectItem key={t} value={t}>
+                  {EXAM_BANK_TYPE_LABELS[t]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div>
+          <Label htmlFor="admin-bank-status" className="text-xs font-bold text-bm-ink-muted mb-1 block">
+            Hiển thị
+          </Label>
+          <Select
+            value={filterStatus}
+            onValueChange={(v) => setFilterStatus(v as "all" | "published" | "hidden")}
+          >
+            <SelectTrigger id="admin-bank-status" className="min-h-[44px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tất cả</SelectItem>
+              <SelectItem value="published">Đang hiện</SelectItem>
+              <SelectItem value="hidden">Đang ẩn</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </section>
+
+      <p className="text-sm font-semibold text-bm-ink-muted bm-tabular">
+        {filtered.length} đề thi
+      </p>
+
+      {isLoading ? (
+        <div className="space-y-3">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 rounded-card" />
+          ))}
+        </div>
+      ) : filtered.length === 0 ? (
+        <BmEmptyState
+          expression="focus"
+          title="Chưa có đề nào phù hợp"
+          description="Bấm Đăng đề mới để thêm đề thi đặc sắc vào hệ thống."
+          actionLabel="Đăng đề mới"
+          onAction={openCreateDialog}
+        />
+      ) : (
+        <div className="space-y-3">
+          {filtered.map((paper) => (
+            <article
+              key={paper.id}
+              className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+            >
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  {isNewExamPaper(paper.created_at) && <Badge variant="ink">Mới</Badge>}
+                  <Badge variant={paper.is_published ? "green" : "gray"}>
+                    {paper.is_published ? "Đang hiện" : "Đang ẩn"}
+                  </Badge>
+                  <h2 className="font-display text-lg font-extrabold text-bm-ink">
+                    {paper.title}
+                  </h2>
+                </div>
+
+                <p className="text-sm text-bm-ink-muted">
+                  {paper.school_name} • {paper.province_name} • Năm {paper.exam_year} • Thêm ngày{" "}
+                  {formatDateVi(paper.created_at)}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge variant="orange">{EXAM_BANK_TYPE_LABELS[paper.exam_type]}</Badge>
+                  <Badge variant={paper.has_solution ? "yellow" : "outline"}>
+                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                    {paper.has_solution ? "Có lời giải chi tiết" : "Chưa có lời giải"}
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() =>
+                    togglePublishMutation.mutate({ id: paper.id, next: !paper.is_published })
+                  }
+                  disabled={togglePublishMutation.isPending}
+                >
+                  {paper.is_published ? (
+                    <>
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      Ẩn đề
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                      Hiện đề
+                    </>
+                  )}
+                </Button>
+
+                <Button type="button" variant="outline" onClick={() => openEditDialog(paper)}>
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                  Sửa
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => setDeletingPaper(paper)}
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  Xoá
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {/* Create / Edit Dialog */}
+      <Dialog
+        open={dialogOpen}
+        onOpenChange={(open) => {
+          setDialogOpen(open);
+          if (!open) resetForm();
+        }}
+      >
+        <DialogContent className="max-w-2xl bg-bm-white border-2 border-bm-ink rounded-card">
+          <DialogHeader>
+            <DialogTitle className="font-display text-xl font-extrabold text-bm-ink">
+              {editingPaper ? "Chỉnh sửa đề thi" : "Đăng đề thi đặc sắc mới"}
+            </DialogTitle>
+            <DialogDescription className="text-sm text-bm-ink-muted">
+              Điền thông tin đề và đính kèm PDF đề thi (cùng PDF lời giải nếu có) để xuất bản ngay.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
+                <Label htmlFor="bank-title" className="font-bold text-sm mb-1.5 block">
+                  Tiêu đề đề thi <span className="text-bm-red">*</span>
+                </Label>
+                <Input
+                  id="bank-title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Ví dụ: Đề thi thử vào lớp 10 chuyên Toán, vòng 1, năm 2027"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="bank-school" className="font-bold text-sm mb-1.5 block">
+                  Trường / Đơn vị ra đề <span className="text-bm-red">*</span>
+                </Label>
+                <Input
+                  id="bank-school"
+                  value={schoolName}
+                  onChange={(e) => setSchoolName(e.target.value)}
+                  placeholder="Ví dụ: THPT chuyên Khoa học Tự nhiên"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="bank-province" className="font-bold text-sm mb-1.5 block">
+                  Tỉnh, thành <span className="text-bm-red">*</span>
+                </Label>
+                <Select value={provinceCode} onValueChange={setProvinceCode}>
+                  <SelectTrigger id="bank-province" className="min-h-[44px]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {VIETNAM_PROVINCES.map((p) => (
+                      <SelectItem key={p.code} value={p.code}>
+                        {p.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="bank-year" className="font-bold text-sm mb-1.5 block">
+                  Năm thi <span className="text-bm-red">*</span>
+                </Label>
+                <Input
+                  id="bank-year"
+                  type="number"
+                  min={2010}
+                  max={2100}
+                  value={examYear}
+                  onChange={(e) => setExamYear(Number(e.target.value) || new Date().getFullYear())}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="bank-type" className="font-bold text-sm mb-1.5 block">
+                  Loại đề <span className="text-bm-red">*</span>
+                </Label>
+                <Select value={examType} onValueChange={(v) => setExamType(v as ExamBankType)}>
+                  <SelectTrigger id="bank-type" className="min-h-[44px]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {EXAM_BANK_TYPES.map((t) => (
+                      <SelectItem key={t} value={t}>
+                        {EXAM_BANK_TYPE_LABELS[t]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="bank-exam-file" className="font-bold text-sm mb-1.5 block">
+                  Tệp đề thi (PDF) {!editingPaper && <span className="text-bm-red">*</span>}
+                </Label>
+                <Input
+                  id="bank-exam-file"
+                  ref={examFileRef}
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  onChange={(e) => setExamFile(e.target.files?.[0] ?? null)}
+                />
+                {editingPaper && !examFile && (
+                  <p className="mt-1 text-xs text-bm-ink-muted">
+                    Đang giữ tệp đề hiện tại. Chọn tệp mới nếu muốn thay.
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="bank-solution-file" className="font-bold text-sm mb-1.5 block">
+                  Tệp lời giải (PDF, tuỳ chọn)
+                </Label>
+                <Input
+                  id="bank-solution-file"
+                  ref={solutionFileRef}
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  onChange={(e) => {
+                    const nextFile = e.target.files?.[0] ?? null;
+                    setSolutionFile(nextFile);
+                    if (nextFile) setRemoveSolution(false);
+                  }}
+                />
+                {editingPaper?.has_solution && !solutionFile && (
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-xs">
+                    <span className="text-bm-ink-muted">
+                      {removeSolution ? "Sẽ xoá lời giải hiện tại" : "Đang có tệp lời giải"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setRemoveSolution((prev) => !prev)}
+                      className="font-bold text-bm-red-dark underline"
+                    >
+                      {removeSolution ? "Giữ lại lời giải" : "Xoá lời giải"}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="sm:col-span-2 flex items-center justify-between rounded-ctl border border-bm-line bg-bm-surface px-3.5 py-2.5">
+                <div>
+                  <Label htmlFor="bank-published" className="font-bold text-sm text-bm-ink">
+                    Hiển thị công khai trên Kho đề
+                  </Label>
+                  <p className="text-xs text-bm-ink-muted">
+                    Tắt tuỳ chọn này nếu muốn lưu nháp hoặc tạm ẩn đề khỏi học sinh.
+                  </p>
+                </div>
+                <Switch
+                  id="bank-published"
+                  checked={isPublished}
+                  onCheckedChange={setIsPublished}
+                />
+              </div>
+            </div>
+
+            <DialogFooter className="gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                Huỷ
+              </Button>
+              <Button type="submit" disabled={saveMutation.isPending}>
+                {saveMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                {editingPaper ? "Lưu thay đổi" : "Đăng đề ngay"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog
+        open={Boolean(deletingPaper)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingPaper(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Xoá đề thi này?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Đề &quot;{deletingPaper?.title}&quot; và các tệp PDF liên quan sẽ bị xoá vĩnh viễn.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Huỷ</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground"
+              onClick={() => deletingPaper && deleteMutation.mutate(deletingPaper)}
+            >
+              Xoá vĩnh viễn
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
