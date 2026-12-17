@@ -33,6 +33,12 @@ vi.mock("@/components/landing/Footer", () => ({
   default: () => <footer data-testid="public-footer" />,
 }));
 
+vi.mock("@/components/exam-bank/PdfCanvasViewer", () => ({
+  default: ({ url, title }: { url: string; title: string }) => (
+    <div data-testid="pdf-canvas-viewer" data-url={url} aria-label={title} />
+  ),
+}));
+
 vi.mock("@/lib/api/exam-bank", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api/exam-bank")>();
   return {
