@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Eye, EyeOff, FileText, Loader2, Pencil, Plus, RefreshCw, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { BmSearchInput } from "@/components/shared/BmSearchInput";
 import { BmEmptyState } from "@/components/shared/BmEmptyState";
+import { BmPagination } from "@/components/shared/BmPagination";
 import { ProvinceCombobox } from "@/components/shared/ProvinceCombobox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,8 +45,7 @@ import {
   EXAM_BANK_TYPE_LABELS,
   createExamBankPaper,
   deleteExamBankPaper,
-  fetchAdminExamBankPapers,
-  filterExamBankPapers,
+  fetchAdminExamBankPapersPaginated,
   isAllowedExamBankFile,
   isExamBankImagePath,
   isNewExamPaper,
@@ -259,9 +260,12 @@ export default function ExamBankAdminPage() {
   const solutionFileRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 300);
   const [filterProvince, setFilterProvince] = useState("all");
   const [filterType, setFilterType] = useState<ExamBankType | "all">("all");
   const [filterStatus, setFilterStatus] = useState<"all" | "published" | "hidden">("all");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(15);
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingPaper, setEditingPaper] = useState<ExamBankPaper | null>(null);
@@ -277,10 +281,37 @@ export default function ExamBankAdminPage() {
   const [solutionFile, setSolutionFile] = useState<File | null>(null);
   const [removeSolution, setRemoveSolution] = useState(false);
 
-  const { data: papers = [], isLoading } = useQuery({
-    queryKey: ["exam-bank-admin"],
-    queryFn: fetchAdminExamBankPapers,
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedQuery, filterProvince, filterType, filterStatus, pageSize]);
+
+  const { data: pageResult, isLoading, isFetching } = useQuery({
+    queryKey: [
+      "exam-bank-admin",
+      {
+        page,
+        pageSize,
+        query: debouncedQuery,
+        provinceCode: filterProvince,
+        examType: filterType,
+        status: filterStatus,
+      },
+    ],
+    placeholderData: keepPreviousData,
+    queryFn: () =>
+      fetchAdminExamBankPapersPaginated({
+        page,
+        pageSize,
+        query: debouncedQuery,
+        provinceCode: filterProvince,
+        examType: filterType,
+        status: filterStatus,
+      }),
   });
+
+  const filtered = pageResult?.data ?? [];
+  const totalCount = pageResult?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
 
   function invalidateExamBank() {
     queryClient.invalidateQueries({ queryKey: ["exam-bank-admin"] });
@@ -407,17 +438,6 @@ export default function ExamBankAdminPage() {
     },
   });
 
-  const filtered = useMemo(() => {
-    const base = filterExamBankPapers(papers, {
-      query,
-      provinceCode: filterProvince,
-      examType: filterType,
-    });
-    if (filterStatus === "published") return base.filter((p) => p.is_published);
-    if (filterStatus === "hidden") return base.filter((p) => !p.is_published);
-    return base;
-  }, [papers, query, filterProvince, filterType, filterStatus]);
-
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!title.trim() || !schoolName.trim()) {
@@ -514,9 +534,17 @@ export default function ExamBankAdminPage() {
         </div>
       </section>
 
-      <p className="text-sm font-semibold text-bm-ink-muted bm-tabular">
-        {filtered.length} đề thi
-      </p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-sm font-semibold text-bm-ink-muted bm-tabular">
+          {totalCount} đề thi
+        </p>
+        {isFetching && !isLoading && (
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-bm-ink-muted">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            Đang cập nhật...
+          </span>
+        )}
+      </div>
 
       {isLoading ? (
         <div className="space-y-3">
@@ -533,8 +561,9 @@ export default function ExamBankAdminPage() {
           onAction={openCreateDialog}
         />
       ) : (
-        <div className="space-y-3">
-          {filtered.map((paper) => (
+        <>
+          <div className="space-y-3">
+            {filtered.map((paper) => (
             <article
               key={paper.id}
               className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s flex flex-col lg:flex-row lg:items-center justify-between gap-4"
@@ -602,7 +631,19 @@ export default function ExamBankAdminPage() {
               </div>
             </article>
           ))}
-        </div>
+          </div>
+
+          <BmPagination
+            page={page}
+            totalPages={totalPages}
+            totalItems={totalCount}
+            itemLabel="đề"
+            pageSize={pageSize}
+            pageSizeOptions={[15, 30, 50]}
+            onPageChange={setPage}
+            onPageSizeChange={setPageSize}
+          />
+        </>
       )}
 
       {/* Create / Edit Dialog */}

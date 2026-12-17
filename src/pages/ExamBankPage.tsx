@@ -1,14 +1,16 @@
-import { useMemo, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Bookmark, BookmarkCheck, Download, Eye, Lock } from "lucide-react";
+import { Bookmark, BookmarkCheck, Download, Eye, Loader2, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import StudentLayout from "@/components/student/StudentLayout";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import { BmSearchInput } from "@/components/shared/BmSearchInput";
 import { BmEmptyState, EMPTY_COPY } from "@/components/shared/BmEmptyState";
+import { BmPagination } from "@/components/shared/BmPagination";
 import { ProvinceCombobox } from "@/components/shared/ProvinceCombobox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,9 +36,8 @@ import {
   EXAM_BANK_TYPES,
   EXAM_BANK_TYPE_LABELS,
   checkHasActiveTuition,
-  fetchExamBankPapers,
+  fetchExamBankPapersPaginated,
   fetchSavedExamPaperIds,
-  filterExamBankPapers,
   getExamBankFileExtension,
   getExamPaperSignedUrl,
   getExamSolutionSignedUrl,
@@ -46,6 +47,8 @@ import {
   type ExamBankPaper,
   type ExamBankType,
 } from "@/lib/api/exam-bank";
+
+const PAGE_SIZE = 10;
 import { slugify } from "@/lib/slugify";
 import { cn } from "@/lib/utils";
 
@@ -64,18 +67,19 @@ export default function ExamBankPage() {
   const isAuthenticated = Boolean(user);
 
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 300);
   const [provinceCode, setProvinceCode] = useState<string>("all");
   const [examType, setExamType] = useState<ExamBankType | "all">("all");
   const [savedOnly, setSavedOnly] = useState(false);
+  const [page, setPage] = useState(1);
 
   const [quickViewPaper, setQuickViewPaper] = useState<ExamBankPaper | null>(null);
   const [gateModalMode, setGateModalMode] = useState<"download" | "login-save" | null>(null);
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
 
-  const { data: papers = [], isLoading, isError } = useQuery({
-    queryKey: ["exam-bank-papers"],
-    queryFn: fetchExamBankPapers,
-  });
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedQuery, provinceCode, examType, savedOnly]);
 
   const { data: isPaid = false } = useQuery({
     queryKey: ["has-active-tuition", user?.id],
@@ -90,6 +94,36 @@ export default function ExamBankPage() {
   });
 
   const savedIds = useMemo(() => new Set(savedIdsList), [savedIdsList]);
+
+  const { data: pageResult, isLoading, isFetching, isError } = useQuery({
+    queryKey: [
+      "exam-bank-papers",
+      {
+        page,
+        pageSize: PAGE_SIZE,
+        query: debouncedQuery,
+        provinceCode,
+        examType,
+        savedOnly: isAuthenticated && savedOnly,
+        savedIdsKey: savedOnly ? savedIdsList.join(",") : "",
+      },
+    ],
+    placeholderData: keepPreviousData,
+    queryFn: () =>
+      fetchExamBankPapersPaginated({
+        page,
+        pageSize: PAGE_SIZE,
+        query: debouncedQuery,
+        provinceCode,
+        examType,
+        savedOnly: isAuthenticated && savedOnly,
+        savedIds: savedIdsList,
+      }),
+  });
+
+  const filteredPapers = pageResult?.data ?? [];
+  const totalCount = pageResult?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   const toggleSaveMutation = useMutation({
     mutationFn: ({ paperId, currentlySaved }: { paperId: string; currentlySaved: boolean }) =>
@@ -107,26 +141,15 @@ export default function ExamBankPage() {
     },
   });
 
-  const filteredPapers = useMemo(
-    () =>
-      filterExamBankPapers(papers, {
-        query,
-        provinceCode,
-        examType,
-        savedOnly: isAuthenticated && savedOnly,
-        savedIds,
-      }),
-    [papers, query, provinceCode, examType, isAuthenticated, savedOnly, savedIds],
-  );
-
   const hasFilters =
-    query.trim().length > 0 || provinceCode !== "all" || examType !== "all" || savedOnly;
+    debouncedQuery.trim().length > 0 || provinceCode !== "all" || examType !== "all" || savedOnly;
 
   function clearFilters() {
     setQuery("");
     setProvinceCode("all");
     setExamType("all");
     setSavedOnly(false);
+    setPage(1);
   }
 
   async function triggerDownload(paper: ExamBankPaper, target: "exam" | "solution" = "exam") {
@@ -256,7 +279,7 @@ export default function ExamBankPage() {
                   : "border-bm-line bg-bm-surface text-bm-ink hover:bg-bm-orange-light",
               )}
             >
-              Tất cả đề ({papers.length})
+              Tất cả đề
             </button>
             <button
               type="button"
@@ -274,9 +297,17 @@ export default function ExamBankPage() {
         )}
       </section>
 
-      <p className="text-sm font-semibold text-bm-ink-muted bm-tabular">
-        {filteredPapers.length} đề, mới nhất ở trên
-      </p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-sm font-semibold text-bm-ink-muted bm-tabular">
+          {totalCount} đề, mới nhất ở trên
+        </p>
+        {isFetching && !isLoading && (
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-bm-ink-muted">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            Đang cập nhật...
+          </span>
+        )}
+      </div>
 
       {isError && (
         <div className="rounded-card border-2 border-bm-red-dark bg-bm-red-light p-4 text-sm font-semibold text-bm-red-dark">
@@ -309,8 +340,9 @@ export default function ExamBankPage() {
       )}
 
       {!isLoading && !isError && filteredPapers.length > 0 && (
-        <div className="space-y-3">
-          {filteredPapers.map((paper) => {
+        <>
+          <div className="space-y-3">
+            {filteredPapers.map((paper) => {
             const isNew = isNewExamPaper(paper.created_at);
             const isSaved = savedIds.has(paper.id);
             const isDownloading = downloadingKey === `${paper.id}:exam`;
@@ -384,7 +416,16 @@ export default function ExamBankPage() {
               </article>
             );
           })}
-        </div>
+          </div>
+
+          <BmPagination
+            page={page}
+            totalPages={totalPages}
+            totalItems={totalCount}
+            itemLabel="đề"
+            onPageChange={setPage}
+          />
+        </>
       )}
 
       <ExamBankQuickViewModal

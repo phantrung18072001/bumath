@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase";
-import { matchesAccentInsensitive } from "@/lib/constants/provinces";
+import { matchesAccentInsensitive, normalizeVietnamese } from "@/lib/constants/provinces";
 
 export type ExamBankType = "chuyen_toan" | "toan_dieu_kien" | "thi_thu" | "hsg";
 
@@ -138,6 +138,135 @@ function buildStoragePath(file: File): string {
   const ext = file.name.split(".").pop()?.toLowerCase() || "pdf";
   const random = Math.random().toString(36).slice(2, 8);
   return `${Date.now()}-${random}.${ext}`;
+}
+
+export interface PaginatedExamBankResult {
+  data: ExamBankPaper[];
+  total: number;
+}
+
+function toIlikeTerm(rawQuery: string): string {
+  const normalized = normalizeVietnamese(rawQuery);
+  return normalized.replace(/[%_\\]/g, "\\$&");
+}
+
+export interface ExamBankPaginatedParams {
+  page: number;
+  pageSize: number;
+  query?: string;
+  provinceCode?: string;
+  examType?: ExamBankType | "all";
+  savedOnly?: boolean;
+  savedIds?: string[];
+}
+
+export interface AdminExamBankPaginatedParams {
+  page: number;
+  pageSize: number;
+  query?: string;
+  provinceCode?: string;
+  examType?: ExamBankType | "all";
+  status?: "all" | "published" | "hidden";
+}
+
+export async function fetchExamBankPapersPaginated(
+  params: ExamBankPaginatedParams,
+): Promise<PaginatedExamBankResult> {
+  const {
+    page,
+    pageSize,
+    query = "",
+    provinceCode = "all",
+    examType = "all",
+    savedOnly = false,
+    savedIds = [],
+  } = params;
+
+  if (savedOnly && savedIds.length === 0) {
+    return { data: [], total: 0 };
+  }
+
+  const from = Math.max(0, (page - 1) * pageSize);
+  const to = from + pageSize - 1;
+
+  let req = supabase
+    .from("exam_bank_papers_view")
+    .select(EXAM_BANK_VIEW_COLUMNS, { count: "exact" })
+    .eq("is_published", true);
+
+  if (provinceCode !== "all") {
+    req = req.eq("province_code", provinceCode);
+  }
+  if (examType !== "all") {
+    req = req.eq("exam_type", examType);
+  }
+  if (savedOnly) {
+    req = req.in("id", savedIds);
+  }
+  const term = toIlikeTerm(query);
+  if (term) {
+    req = req.ilike("search_text", `%${term}%`);
+  }
+
+  const { data, error, count } = await req
+    .order("created_at", { ascending: false })
+    .range(from, to);
+
+  if (error) throw error;
+  return {
+    data: (data ?? []) as ExamBankPaper[],
+    total: count ?? 0,
+  };
+}
+
+export async function fetchAdminExamBankPapersPaginated(
+  params: AdminExamBankPaginatedParams,
+): Promise<PaginatedExamBankResult> {
+  const {
+    page,
+    pageSize,
+    query = "",
+    provinceCode = "all",
+    examType = "all",
+    status = "all",
+  } = params;
+
+  const from = Math.max(0, (page - 1) * pageSize);
+  const to = from + pageSize - 1;
+
+  let req = supabase
+    .from("exam_bank_papers")
+    .select(EXAM_BANK_ADMIN_COLUMNS, { count: "exact" });
+
+  if (provinceCode !== "all") {
+    req = req.eq("province_code", provinceCode);
+  }
+  if (examType !== "all") {
+    req = req.eq("exam_type", examType);
+  }
+  if (status === "published") {
+    req = req.eq("is_published", true);
+  } else if (status === "hidden") {
+    req = req.eq("is_published", false);
+  }
+  const term = toIlikeTerm(query);
+  if (term) {
+    req = req.ilike("search_text", `%${term}%`);
+  }
+
+  const { data, error, count } = await req
+    .order("created_at", { ascending: false })
+    .range(from, to);
+
+  if (error) throw error;
+  const rows = ((data ?? []) as Array<Omit<ExamBankPaper, "has_solution">>).map((row) => ({
+    ...row,
+    has_solution: Boolean(row.solution_file_path && row.solution_file_path.length > 0),
+  }));
+  return {
+    data: rows,
+    total: count ?? 0,
+  };
 }
 
 export async function fetchExamBankPapers(): Promise<ExamBankPaper[]> {

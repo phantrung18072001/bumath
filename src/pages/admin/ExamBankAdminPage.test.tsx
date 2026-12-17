@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
   createExamBankPaper,
   deleteExamBankPaper,
-  fetchAdminExamBankPapers,
+  fetchAdminExamBankPapersPaginated,
   toggleExamBankPaperPublished,
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
@@ -20,7 +20,7 @@ vi.mock("@/lib/api/exam-bank", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api/exam-bank")>();
   return {
     ...actual,
-    fetchAdminExamBankPapers: vi.fn(),
+    fetchAdminExamBankPapersPaginated: vi.fn(),
     createExamBankPaper: vi.fn(),
     updateExamBankPaper: vi.fn(),
     toggleExamBankPaperPublished: vi.fn(),
@@ -75,7 +75,10 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
       user: { id: "admin-1" },
       profile: { id: "admin-1", role: "admin" },
     } as never);
-    vi.mocked(fetchAdminExamBankPapers).mockResolvedValue(INITIAL_PAPERS);
+    vi.mocked(fetchAdminExamBankPapersPaginated).mockResolvedValue({
+      data: INITIAL_PAPERS,
+      total: INITIAL_PAPERS.length,
+    });
     vi.mocked(createExamBankPaper).mockResolvedValue(INITIAL_PAPERS[0]);
     vi.mocked(toggleExamBankPaperPublished).mockResolvedValue();
     vi.mocked(deleteExamBankPaper).mockResolvedValue();

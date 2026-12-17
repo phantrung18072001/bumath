@@ -19,6 +19,7 @@ vi.mock("@/lib/supabase", () => ({
 import {
   checkHasActiveTuition,
   countNewExamBankPapers,
+  fetchExamBankPapersPaginated,
   filterExamBankPapers,
   isNewExamPaper,
   toggleSavedExamPaper,
@@ -114,5 +115,39 @@ describe("exam-bank helpers & API", () => {
     await expect(toggleSavedExamPaper("u1", "p1", true)).resolves.toBe(false);
     expect(eq1).toHaveBeenCalledWith("user_id", "u1");
     expect(eq2).toHaveBeenCalledWith("paper_id", "p1");
+  });
+
+  it("short-circuits savedOnly pagination when user has no saved IDs", async () => {
+    const result = await fetchExamBankPapersPaginated({
+      page: 1,
+      pageSize: 10,
+      savedOnly: true,
+      savedIds: [],
+    });
+    expect(result).toEqual({ data: [], total: 0 });
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
+
+  it("applies server-side range, filters, and normalized search_text ilike", async () => {
+    const range = vi.fn().mockResolvedValue({ data: SAMPLE_PAPERS, count: 25, error: null });
+    const order = vi.fn().mockReturnValue({ range });
+    const ilike = vi.fn().mockReturnValue({ order });
+    const eqType = vi.fn().mockReturnValue({ ilike });
+    const eqProvince = vi.fn().mockReturnValue({ eq: eqType });
+    const eqPublished = vi.fn().mockReturnValue({ eq: eqProvince });
+    const select = vi.fn().mockReturnValue({ eq: eqPublished });
+    mockFrom.mockReturnValue({ select });
+
+    const res = await fetchExamBankPapersPaginated({
+      page: 2,
+      pageSize: 10,
+      query: "Đắk Lắk",
+      provinceCode: "dak-lak",
+      examType: "chuyen_toan",
+    });
+
+    expect(ilike).toHaveBeenCalledWith("search_text", "%dak lak%");
+    expect(range).toHaveBeenCalledWith(10, 19);
+    expect(res).toEqual({ data: SAMPLE_PAPERS, total: 25 });
   });
 });

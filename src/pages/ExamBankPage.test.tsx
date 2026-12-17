@@ -6,8 +6,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   checkHasActiveTuition,
-  fetchExamBankPapers,
+  fetchExamBankPapersPaginated,
   fetchSavedExamPaperIds,
+  filterExamBankPapers,
   getExamPaperSignedUrl,
   toggleSavedExamPaper,
   type ExamBankPaper,
@@ -35,7 +36,7 @@ vi.mock("@/lib/api/exam-bank", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api/exam-bank")>();
   return {
     ...actual,
-    fetchExamBankPapers: vi.fn(),
+    fetchExamBankPapersPaginated: vi.fn(),
     checkHasActiveTuition: vi.fn(),
     fetchSavedExamPaperIds: vi.fn(),
     toggleSavedExamPaper: vi.fn(),
@@ -95,7 +96,20 @@ function renderPage() {
 describe("ExamBankPage (/kho-de)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(fetchExamBankPapers).mockResolvedValue(PAPERS);
+    vi.mocked(fetchExamBankPapersPaginated).mockImplementation(async (params) => {
+      const matched = filterExamBankPapers(PAPERS, {
+        query: params.query,
+        provinceCode: params.provinceCode,
+        examType: params.examType,
+        savedOnly: params.savedOnly,
+        savedIds: new Set(params.savedIds ?? []),
+      });
+      const start = (params.page - 1) * params.pageSize;
+      return {
+        data: matched.slice(start, start + params.pageSize),
+        total: matched.length,
+      };
+    });
     vi.mocked(checkHasActiveTuition).mockResolvedValue(false);
     vi.mocked(fetchSavedExamPaperIds).mockResolvedValue([]);
     vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/exam.pdf");
@@ -114,7 +128,9 @@ describe("ExamBankPage (/kho-de)", () => {
     const searchInput = screen.getByPlaceholderText("Tìm theo tên trường hoặc tên đề");
     await user.type(searchInput, "khoa hoc tu nhien");
 
-    expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
+    });
     expect(screen.queryByText(/Phổ thông Năng khiếu/)).not.toBeInTheDocument();
   });
 
@@ -170,19 +186,24 @@ describe("ExamBankPage (/kho-de)", () => {
     });
 
     await user.click(screen.getByRole("button", { name: /Đề đã lưu/i }));
-    expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
+    });
   });
 
   it("renders Quick View as an image when exam_file_path is an image", async () => {
     vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
-    vi.mocked(fetchExamBankPapers).mockResolvedValue([
-      {
-        ...PAPERS[0],
-        id: "paper-img",
-        exam_file_path: "khtn-page1.png",
-        has_solution: false,
-      },
-    ]);
+    vi.mocked(fetchExamBankPapersPaginated).mockResolvedValue({
+      data: [
+        {
+          ...PAPERS[0],
+          id: "paper-img",
+          exam_file_path: "khtn-page1.png",
+          has_solution: false,
+        },
+      ],
+      total: 1,
+    });
     vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/khtn-page1.png");
 
     const user = userEvent.setup();
@@ -193,5 +214,25 @@ describe("ExamBankPage (/kho-de)", () => {
 
     const img = await screen.findByAltText(/Xem nhanh Đề thi thử/i);
     expect(img).toHaveAttribute("src", "https://signed.example/khtn-page1.png");
+  });
+
+  it("requests page 2 via BmPagination when total exceeds page size", async () => {
+    vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
+    vi.mocked(fetchExamBankPapersPaginated).mockResolvedValue({
+      data: PAPERS,
+      total: 25,
+    });
+
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText(/25 đề, mới nhất ở trên/);
+    await user.click(screen.getByRole("button", { name: "Trang 2" }));
+
+    await waitFor(() => {
+      expect(fetchExamBankPapersPaginated).toHaveBeenCalledWith(
+        expect.objectContaining({ page: 2, pageSize: 10 }),
+      );
+    });
   });
 });
