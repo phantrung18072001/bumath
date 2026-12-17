@@ -1,8 +1,13 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Loader2, Plus, Pencil, Trash2, BookOpen, Globe, EyeOff, Search } from 'lucide-react'
 import { toast } from 'sonner'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import AdminSchoolsTab, { type SchoolPrefillFromSuggestion } from '@/components/admin/AdminSchoolsTab'
+import AdminProvincesTab from '@/components/admin/AdminProvincesTab'
+import AdminSchoolSuggestionsTab from '@/components/admin/AdminSchoolSuggestionsTab'
+import { fetchAdminSchoolSuggestions, type SchoolSuggestion } from '@/lib/api/schools'
 import {
   Table,
   TableBody,
@@ -54,7 +59,15 @@ function GradeBadge({ grade }: { grade: Course['target_grade'] }) {
 
 export default function CoursesPage() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const queryClient = useQueryClient()
+  const tabParam = searchParams.get('tab')
+  const activeTab =
+    tabParam === 'schools' || tabParam === 'provinces' || tabParam === 'suggestions'
+      ? tabParam
+      : 'courses'
+  const [prefillSuggestion, setPrefillSuggestion] =
+    useState<SchoolPrefillFromSuggestion | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingCourse, setEditingCourse] = useState<Course | null>(null)
   const [deletingCourse, setDeletingCourse] = useState<Course | null>(null)
@@ -139,20 +152,65 @@ export default function CoursesPage() {
     setCurrentPage(1)
   }
 
+  const { data: suggestionsList } = useQuery({
+    queryKey: ['admin', 'school-suggestions'],
+    queryFn: fetchAdminSchoolSuggestions,
+    staleTime: 60_000,
+  })
+  const pendingSuggestionsCount = (suggestionsList ?? []).filter(
+    (s) => s.status === 'pending',
+  ).length
+
+  function handleTabChange(nextTab: string) {
+    setSearchParams(nextTab === 'courses' ? {} : { tab: nextTab }, { replace: true })
+  }
+
+  function handleCreateSchoolFromSuggestion(suggestion: SchoolSuggestion) {
+    setPrefillSuggestion({
+      suggestionId: suggestion.id,
+      schoolName: suggestion.school_name,
+      provinceCode: suggestion.province_code,
+    })
+    handleTabChange('schools')
+  }
+
   const countCopy = isLoading ? '' : `${totalCount} khóa học`
 
   return (
     <div className="space-y-6">
       <AdminPageHeader
         title="Quản lý khóa học"
-        description="Danh sách khóa học với bộ lọc lớp, tìm kiếm và quản lý trạng thái công khai."
-        action={(
+        description="Quản lý khoá học, danh sách trường chuyên (điểm chuẩn mục tiêu), tỉnh/thành phố và đề xuất trường từ học sinh."
+        action={activeTab === 'courses' ? (
           <Button className={ADMIN_PAGE_HEADER_ACTION_BUTTON_CLASS} onClick={handleOpenCreate}>
             <Plus className="h-4 w-4 mr-1" />
             Tạo khóa học
           </Button>
-        )}
+        ) : undefined}
       />
+
+      <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
+        <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-xl border border-bm-line bg-bm-white p-1">
+          <TabsTrigger value="courses" className="min-h-10 px-4">
+            Khoá học
+          </TabsTrigger>
+          <TabsTrigger value="schools" className="min-h-10 px-4">
+            Trường chuyên
+          </TabsTrigger>
+          <TabsTrigger value="provinces" className="min-h-10 px-4">
+            Tỉnh, thành phố
+          </TabsTrigger>
+          <TabsTrigger value="suggestions" className="min-h-10 px-4">
+            Đề xuất từ học sinh
+            {pendingSuggestionsCount > 0 && (
+              <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-bm-orange px-1.5 text-xs font-bold text-bm-ink">
+                {pendingSuggestionsCount}
+              </span>
+            )}
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="courses" className="space-y-4">
 
       <AdminListCard
             filters={(
@@ -304,6 +362,25 @@ export default function CoursesPage() {
             </Table>
             </div>
           </AdminListCard>
+        </TabsContent>
+
+        <TabsContent value="schools">
+          <AdminSchoolsTab
+            prefillSuggestion={prefillSuggestion}
+            onPrefillConsumed={() => setPrefillSuggestion(null)}
+          />
+        </TabsContent>
+
+        <TabsContent value="provinces">
+          <AdminProvincesTab />
+        </TabsContent>
+
+        <TabsContent value="suggestions">
+          <AdminSchoolSuggestionsTab
+            onCreateSchoolFromSuggestion={handleCreateSchoolFromSuggestion}
+          />
+        </TabsContent>
+      </Tabs>
 
       <CourseFormDialog
         open={dialogOpen}

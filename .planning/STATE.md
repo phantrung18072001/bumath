@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: BuMath-X (Bản 2)
 status: ready_for_next_phase
-stopped_at: Completed Phase 26 (4/4 plans + 5/5 human UAT passed)
-last_updated: "2026-12-17T04:22:00.000Z"
+stopped_at: Completed Phase 27 (4/4 plans + 5/5 human UAT passed)
+last_updated: "2026-12-17T13:10:00.000Z"
 progress:
   total_phases: 10
-  completed_phases: 4
-  total_plans: 23
-  completed_plans: 23
+  completed_phases: 5
+  total_plans: 27
+  completed_plans: 27
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16 — start milestone v4.0)
 
 **Core value:** Học sinh có thể tự học theo tiến độ và nhận phản hồi cụ thể từ giảng viên trên từng bài làm
-**Current focus:** Phase 26 Complete — Ready for Phase 27 (Trang chủ và chọn trường)
+**Current focus:** Phase 27 Complete — Ready for Phase 28 (Học bài và mục tiêu)
 
 ## Current Position
 
-Phase: 26 (Kho đề thi đặc sắc và ngưỡng màu) — COMPLETE (4/4 plans; 5/5 UAT passed)
-Plan: 4 of 4 (xong: 26-01..26-04)
+Phase: 27 (Trang chủ và chọn trường) — COMPLETE (4/4 plans; 5/5 UAT passed)
+Plan: 4 of 4 (xong: 27-01..27-04)
 
 ## Performance Metrics
 
@@ -106,6 +106,7 @@ Recent decisions affecting current work: (see previous STATE.md content — all 
 - [Phase 24 UAT]: Brand set to `BuMath-X` (`BRAND_CONFIG`); English-only code/token rule enforced (`bm-*` tokens refactored). Deferred to Phase 25: distinct block separation on Landing `/` + `bm-grid-paper` Hero + `BuMath-X` landing header. Deferred to Phase 30: invalid `/de-thi/:sessionId` routes to 404 v2 instead of 400 Alert.
 - [Phase 25 UAT]: Dual Email/Phone login (`resolve_login_email` RPC + `@bumath.local` fallback), Resend SMTP recommended for prod password reset, `is_free_preview` guest playback inside `/khoa-hoc/:courseSlug`, light parent-consent checkbox + single shared phone on `/dang-ky`, pure grade-10 Landing `/` & `/gioi-thieu`, and `VITE_APPS_SCRIPT_ENDPOINT` / `ConsultationForm` removed (`7/7` UAT passed).
 - [Phase 26 UAT]: Searchable 34-province combobox (`ProvinceCombobox`), server-side accent-insensitive `pg_trgm` `search_text` + `BmPagination`, `@react-pdf-viewer/core` + `pdf-lib` multi-image-to-PDF unification, private `exam-bank-solutions` bucket gated by `has_active_tuition()`, and 4-tier WCAG-locked `score_thresholds` (`5/5` UAT passed).
+- [Phase 27 UAT]: 4-tile Student Home (`/trang-chu`) + School/Province Picker (`/chon-truong/:track`), DB `provinces` (34) + `schools` (22) + many-to-many `school_courses`/`province_courses` with smart-routing & national fallback, `set_student_target` RPC, 4-tab Admin `/quan-tri/khoa-hoc` with Popover+Command lazy-scroll `CourseMultiSelect`, shadcn pagination, and global `Checkbox` `rounded-[4px]` fix (`5/5` UAT passed).
 
 ### Pending Todos
 

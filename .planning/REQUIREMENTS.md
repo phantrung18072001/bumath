@@ -37,13 +37,13 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **BuMath-X (Bản 2)** chỉ ô
 
 ### Trang chủ và chọn trường (FR-01)
 
-- [ ] **HOME-01**: Dải chào: Abu vẫy tay, tên học sinh, trường mục tiêu, nút học tiếp đúng bài đang xem dở
-- [ ] **HOME-02**: 4 ô: ô 1 "Ôn thi Chuyên Toán từ A–Z" và ô 2 "Ôn thi Toán điều kiện, Toán thường" (nền cam kẻ ô) sang chọn trường của nội dung đó; ô 3 thi thử và ô 4 kho đề là lối tắt có trạng thái sống; cả ô là vùng bấm
-- [ ] **SCHOOL-01**: Ô nhập tên trường lọc ngay khi gõ, nhận không dấu và viết tắt ("ams", "khtn"), dưới 300ms; lọc theo miền
-- [ ] **SCHOOL-02**: Mỗi trường là một thẻ (tên, tỉnh thành, số video); bấm vào khoá của trường và đặt làm trường mục tiêu
-- [ ] **SCHOOL-03**: Không tìm thấy: Abu đeo kính + "Học khoá chung toàn quốc" và "Đề xuất thêm trường này" (lưu đề xuất cho quản trị)
-- [ ] **SCHOOL-04**: Nội dung 2 có công tắc "Toán điều kiện vào trường chuyên" (chọn trường) / "Toán thường theo tỉnh, thành" (chọn tỉnh)
-- [ ] **SCHOOL-05**: Dữ liệu tỉnh/thành (theo địa giới hiện hành) và trường lưu trong DB (seed 22 trường mẫu để dev/test), quản trị CRUD được đầy đủ để nạp danh sách thật sau bước clear data
+- [x] **HOME-01**: Dải chào: Abu vẫy tay, tên học sinh, trường mục tiêu, nút học tiếp đúng bài đang xem dở
+- [x] **HOME-02**: 4 ô: ô 1 "Ôn thi Chuyên Toán từ A–Z" và ô 2 "Ôn thi Toán điều kiện, Toán thường" (nền cam kẻ ô) sang chọn trường của nội dung đó; ô 3 thi thử và ô 4 kho đề là lối tắt có trạng thái sống; cả ô là vùng bấm
+- [x] **SCHOOL-01**: Ô nhập tên trường lọc ngay khi gõ, nhận không dấu và viết tắt ("ams", "khtn"), dưới 300ms; lọc theo miền
+- [x] **SCHOOL-02**: Mỗi trường là một thẻ (tên, tỉnh thành, số video); bấm vào khoá của trường và đặt làm trường mục tiêu
+- [x] **SCHOOL-03**: Không tìm thấy: Abu đeo kính + "Học khoá chung toàn quốc" và "Đề xuất thêm trường này" (lưu đề xuất cho quản trị)
+- [x] **SCHOOL-04**: Nội dung 2 có công tắc "Toán điều kiện vào trường chuyên" (chọn trường) / "Toán thường theo tỉnh, thành" (chọn tỉnh)
+- [x] **SCHOOL-05**: Dữ liệu tỉnh/thành (theo địa giới hiện hành) và trường lưu trong DB (seed 22 trường mẫu để dev/test), quản trị CRUD được đầy đủ để nạp danh sách thật sau bước clear data
 
 ### Học bài (FR-02)
 
@@ -79,7 +79,7 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **BuMath-X (Bản 2)** chỉ ô
 
 ### Quản trị
 
-- [ ] **ADM-01**: Trường và khoá học: quản lý trường/tỉnh (thêm ô tuỳ chọn **điểm mốc `m` riêng** trên từng trường, để trống mặc định `7,0`), gắn khoá với trường và nội dung (ô 1 / ô 2)
+- [x] **ADM-01**: Trường và khoá học: quản lý trường/tỉnh (thêm ô tuỳ chọn **điểm mốc `m` riêng** trên từng trường, để trống mặc định `7,0`), gắn khoá với trường và nội dung (ô 1 / ô 2)
 - [ ] **ADM-02**: Bài giảng trong khoá: thêm loại video (`Video dài` / `Video ngắn AI`, hỗ trợ `source_lesson_id`, `status`) và đánh dấu nửa đầu / nửa sau
 - [x] **ADM-03**: Ngưỡng màu và mẫu câu: sửa 4 mức (<50, 50–65, 65–80, ≥80), màu, nhãn, sticker, mẫu câu thông báo
 
@@ -165,14 +165,14 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 | BANK-03 | Phase 26 | Complete |
 | BANK-04 | Phase 26 | Complete |
 | ADM-03 | Phase 26 | Complete |
-| HOME-01 | Phase 27 | Pending |
-| HOME-02 | Phase 27 | Pending |
-| SCHOOL-01 | Phase 27 | Pending |
-| SCHOOL-02 | Phase 27 | Pending |
-| SCHOOL-03 | Phase 27 | Pending |
-| SCHOOL-04 | Phase 27 | Pending |
-| SCHOOL-05 | Phase 27 | Pending |
-| ADM-01 | Phase 27 | Pending |
+| HOME-01 | Phase 27 | Complete |
+| HOME-02 | Phase 27 | Complete |
+| SCHOOL-01 | Phase 27 | Complete |
+| SCHOOL-02 | Phase 27 | Complete |
+| SCHOOL-03 | Phase 27 | Complete |
+| SCHOOL-04 | Phase 27 | Complete |
+| SCHOOL-05 | Phase 27 | Complete |
+| ADM-01 | Phase 27 | Complete |
 | LEARN-01 | Phase 28 | Pending |
 | LEARN-02 | Phase 28 | Pending |
 | LEARN-03 | Phase 28 | Pending |

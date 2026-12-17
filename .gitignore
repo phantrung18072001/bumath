@@ -36,3 +36,7 @@ dist-ssr
 
 # Yarn 4 local install state
 .yarn/install-state.gz
+
+# Python bytecode cache
+__pycache__/
+*.pyc

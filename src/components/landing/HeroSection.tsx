@@ -53,8 +53,9 @@ export default function HeroSection() {
             </h1>
 
             <p className="mx-auto lg:mx-0 max-w-[520px] text-base sm:text-lg text-bm-ink-muted leading-relaxed">
-              Hai lộ trình rõ ràng cho mục tiêu vào <strong>Chuyên Toán</strong> và{" "}
-              <strong>Toán điều kiện, Toán thường</strong>. Xem video bài giảng, hỏi đáp trực tiếp
+              Lộ trình rõ ràng cho mục tiêu vào <strong>Chuyên Toán</strong>,{" "}
+              <strong>Toán điều kiện</strong> và <strong>Toán thường</strong>. Xem video bài giảng,
+              hỏi đáp trực tiếp
               dưới bài học và thi thử tự luận có phiếu báo điểm tỉ lệ đỗ.
             </p>
 

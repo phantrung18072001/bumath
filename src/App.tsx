@@ -35,6 +35,8 @@ const TaiLieuAdminPage = lazy(() => import("./pages/admin/TaiLieuAdminPage"));
 const StudentCoursesPage = lazy(() => import("./pages/student/CoursesPage"));
 const StudentCourseDetailPage = lazy(() => import("./pages/student/CourseDetailPage"));
 const StudentCataloguePage = lazy(() => import("./pages/student/CataloguePage"));
+const HomePage = lazy(() => import("./pages/student/HomePage"));
+const SchoolPickerPage = lazy(() => import("./pages/student/SchoolPickerPage"));
 const ProfilePage = lazy(() => import("./pages/student/ProfilePage"));
 const MockExamsPage = lazy(() => import("./pages/student/MockExamsPage"));
 const MockExamAttemptPage = lazy(() => import("./pages/student/MockExamAttemptPage"));
@@ -104,7 +106,8 @@ const App = () => (
             <Route path="/quan-tri/kho-de" element={<ProtectedRoute requiredRole="admin"><AdminLayout><BoundedRoute><ExamBankAdminPage /></BoundedRoute></AdminLayout></ProtectedRoute>} />
             <Route path="/quan-tri/nguong-mau" element={<ProtectedRoute requiredRole="admin"><AdminLayout><BoundedRoute><ThresholdsAdminPage /></BoundedRoute></AdminLayout></ProtectedRoute>} />
 
-            <Route path="/trang-chu" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Trang chủ BuMath-X" description="Trang chủ 4 ô và chọn trường mục tiêu sẽ ra mắt ở giai đoạn tiếp theo." backTo="/khoa-hoc" backLabel="Vào khoá học của tôi" /></StudentLayout></ProtectedRoute>} />
+            <Route path="/trang-chu" element={<ProtectedRoute><BoundedRoute><HomePage /></BoundedRoute></ProtectedRoute>} />
+            <Route path="/chon-truong/:track" element={<ProtectedRoute><BoundedRoute><SchoolPickerPage /></BoundedRoute></ProtectedRoute>} />
             <Route path="/kho-de" element={<BoundedRoute><ExamBankPage /></BoundedRoute>} />
             <Route path="/muc-tieu" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Mục tiêu và kết quả" description="Theo dõi tiến độ học và tỉ lệ đỗ mục tiêu sẽ sớm mở." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout></ProtectedRoute>} />
             <Route path="/cau-hoi" element={<ProtectedRoute><StudentLayout><ComingSoonPage title="Câu hỏi của tôi" description="Danh sách mọi câu hỏi bạn gửi dưới video bài giảng sẽ hiển thị tại đây." backTo="/khoa-hoc" backLabel="Về khoá học" /></StudentLayout></ProtectedRoute>} />

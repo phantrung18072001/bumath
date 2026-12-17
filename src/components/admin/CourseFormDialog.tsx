@@ -31,7 +31,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
-import { Course, insertCourse, updateCourse, uploadCourseThumbnail } from '@/lib/api/courses'
+import { Course, CourseTrack, insertCourse, updateCourse, uploadCourseThumbnail } from '@/lib/api/courses'
+import { Checkbox } from '@/components/ui/checkbox'
 
 const courseSchema = z.object({
   title: z.string().min(1, 'Tên khóa học không được để trống.'),
@@ -40,9 +41,18 @@ const courseSchema = z.object({
   target_grade: z.enum(['grade_7', 'grade_8', 'grade_9', 'advanced'], {
     required_error: 'Vui lòng chọn lớp mục tiêu.',
   }),
+  track: z.enum(['none', 'specialized', 'conditional', 'regular']).default('none'),
+  is_national_fallback: z.boolean().default(false),
 })
 
 type CourseFormValues = z.infer<typeof courseSchema>
+
+const TRACK_OPTIONS: { value: 'none' | CourseTrack; label: string }[] = [
+  { value: 'none', label: 'Chưa gắn nội dung ôn thi' },
+  { value: 'specialized', label: 'Chuyên Toán từ A–Z' },
+  { value: 'conditional', label: 'Toán điều kiện (trường chuyên)' },
+  { value: 'regular', label: 'Toán thường (theo tỉnh, thành phố)' },
+]
 
 const GRADE_OPTIONS: { value: Course['target_grade']; label: string }[] = [
   { value: 'grade_7', label: 'Lớp 7' },
@@ -72,7 +82,9 @@ export default function CourseFormDialog({
       title: '',
       description: '',
       thumbnail_url: '',
-      target_grade: 'grade_7',
+      target_grade: 'grade_9',
+      track: 'none',
+      is_national_fallback: false,
     },
   })
 
@@ -85,13 +97,17 @@ export default function CourseFormDialog({
           description: course.description ?? '',
           thumbnail_url: course.thumbnail_url ?? '',
           target_grade: course.target_grade,
+          track: course.track ?? 'none',
+          is_national_fallback: Boolean(course.is_national_fallback),
         })
       } else {
         form.reset({
           title: '',
           description: '',
           thumbnail_url: '',
-          target_grade: 'grade_7',
+          target_grade: 'grade_9',
+          track: 'none',
+          is_national_fallback: false,
         })
       }
     }
@@ -99,11 +115,14 @@ export default function CourseFormDialog({
 
   const mutation = useMutation({
     mutationFn: async (values: CourseFormValues) => {
+      const resolvedTrack: CourseTrack | null = values.track === 'none' ? null : values.track
       const payload = {
         title: values.title,
         description: values.description ?? null,
         thumbnail_url: values.thumbnail_url?.trim() || null,
         target_grade: values.target_grade,
+        track: resolvedTrack,
+        is_national_fallback: resolvedTrack ? values.is_national_fallback : false,
       }
       if (isEditing) {
         return updateCourse(course.id, payload)
@@ -233,6 +252,56 @@ export default function CourseFormDialog({
                 </FormItem>
               )}
             />
+
+            <FormField
+              control={form.control}
+              name="track"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nội dung ôn thi (BuMath-X)</FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="min-h-[48px]">
+                        <SelectValue placeholder="Chọn nội dung..." />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {TRACK_OPTIONS.map((opt) => (
+                        <SelectItem key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {form.watch('track') !== 'none' && (
+              <FormField
+                control={form.control}
+                name="is_national_fallback"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-lg border border-bm-line bg-bm-surface p-3">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={(checked) => field.onChange(Boolean(checked))}
+                      />
+                    </FormControl>
+                    <div className="space-y-0.5 leading-snug">
+                      <FormLabel className="cursor-pointer font-semibold">
+                        Đặt làm khoá chung toàn quốc
+                      </FormLabel>
+                      <p className="text-xs text-bm-ink-muted">
+                        Tự mở khi học sinh chọn trường/tỉnh chưa có khoá riêng hoặc bấm "Học khoá chung toàn quốc".
+                      </p>
+                    </div>
+                  </FormItem>
+                )}
+              />
+            )}
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={onClose} className={ADMIN_MODAL_FOOTER_BUTTON_CLASS}>
