@@ -1,6 +1,8 @@
 import { supabase } from '@/lib/supabase'
 import { slugify } from '@/lib/slugify'
 
+export type CourseTrack = 'specialized' | 'conditional' | 'regular'
+
 export interface Course {
   id: string
   title: string
@@ -8,13 +10,18 @@ export interface Course {
   description: string | null
   thumbnail_url?: string | null
   target_grade: 'grade_7' | 'grade_8' | 'grade_9' | 'advanced'
+  track?: CourseTrack | null
+  is_national_fallback?: boolean
   is_published: boolean
   is_outstanding?: boolean   // Phase 19: Tứ trụ specialist course flag (NAV-02, D-09)
   created_at: string
   updated_at: string
 }
 
-export type CourseInsert = Pick<Course, 'title' | 'description' | 'target_grade' | 'thumbnail_url'>
+export type CourseInsert = Pick<Course, 'title' | 'description' | 'target_grade' | 'thumbnail_url'> & {
+  track?: CourseTrack | null
+  is_national_fallback?: boolean
+}
 export type CourseUpdate = Partial<CourseInsert>
 
 const COURSE_THUMBNAIL_BUCKET = 'assignments'
