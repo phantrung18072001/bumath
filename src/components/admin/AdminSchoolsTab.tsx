@@ -40,14 +40,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AdminListCard, AdminListFilterRow } from "@/components/admin/AdminListCard";
-import { fetchCourses, type Course } from "@/lib/api/courses";
+import {
+  AdminListCard,
+  AdminListFilterRow,
+  AdminListPaginationFooter,
+} from "@/components/admin/AdminListCard";
+import CourseMultiSelect from "@/components/admin/CourseMultiSelect";
 import {
   deleteAdminSchool,
   fetchAdminProvinces,
   fetchAdminSchools,
   formatBenchmarkScore,
-  parseAliasesInput,
   saveAdminSchool,
   toggleSchoolActive,
   updateSchoolSuggestionStatus,
@@ -74,6 +77,8 @@ export default function AdminSchoolsTab({
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [regionFilter, setRegionFilter] = useState<RegionFilter>("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingSchool, setEditingSchool] = useState<AdminSchoolRow | null>(null);
   const [deletingSchool, setDeletingSchool] = useState<AdminSchoolRow | null>(null);
@@ -81,7 +86,6 @@ export default function AdminSchoolsTab({
 
   // Form state
   const [name, setName] = useState("");
-  const [aliasesRaw, setAliasesRaw] = useState("");
   const [provinceCode, setProvinceCode] = useState("ha-noi");
   const [benchmarkRaw, setBenchmarkRaw] = useState("");
   const [isActive, setIsActive] = useState(true);
@@ -98,17 +102,11 @@ export default function AdminSchoolsTab({
     queryFn: fetchAdminProvinces,
   });
 
-  const coursesQuery = useQuery({
-    queryKey: ["admin", "all-courses-for-linking"],
-    queryFn: fetchCourses,
-  });
-
   useEffect(() => {
     if (!prefillSuggestion) return;
     setEditingSchool(null);
     setLinkedSuggestionId(prefillSuggestion.suggestionId);
     setName(prefillSuggestion.schoolName);
-    setAliasesRaw("");
     setProvinceCode(prefillSuggestion.provinceCode || "ha-noi");
     setBenchmarkRaw("");
     setIsActive(true);
@@ -128,6 +126,13 @@ export default function AdminSchoolsTab({
     });
   }, [schoolsQuery.data, search, regionFilter]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredSchools.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedSchools = useMemo(
+    () => filteredSchools.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [filteredSchools, safePage, pageSize],
+  );
+
   const saveMutation = useMutation({
     mutationFn: async () => {
       const trimmedBenchmark = benchmarkRaw.trim().replace(",", ".");
@@ -135,7 +140,7 @@ export default function AdminSchoolsTab({
       if (trimmedBenchmark !== "") {
         const num = Number(trimmedBenchmark);
         if (Number.isNaN(num) || num < 0 || num > 10) {
-          throw new Error("Điểm mốc m phải nằm trong khoảng 0 đến 10.");
+          throw new Error("Điểm chuẩn mục tiêu phải nằm trong khoảng 0 đến 10.");
         }
         parsedBenchmark = num;
       }
@@ -143,7 +148,7 @@ export default function AdminSchoolsTab({
       const saved = await saveAdminSchool({
         id: editingSchool?.id,
         name,
-        short_aliases: parseAliasesInput(aliasesRaw),
+        short_aliases: editingSchool?.short_aliases ?? [],
         province_code: provinceCode,
         benchmark_score: parsedBenchmark,
         is_active: isActive,
@@ -199,7 +204,6 @@ export default function AdminSchoolsTab({
     setEditingSchool(null);
     setLinkedSuggestionId(null);
     setName("");
-    setAliasesRaw("");
     setProvinceCode(provincesQuery.data?.[0]?.code ?? "ha-noi");
     setBenchmarkRaw("");
     setIsActive(true);
@@ -212,7 +216,6 @@ export default function AdminSchoolsTab({
     setEditingSchool(school);
     setLinkedSuggestionId(null);
     setName(school.name);
-    setAliasesRaw((school.short_aliases ?? []).join(", "));
     setProvinceCode(school.province_code);
     setBenchmarkRaw(school.benchmark_score != null ? String(school.benchmark_score) : "");
     setIsActive(school.is_active);
@@ -221,27 +224,13 @@ export default function AdminSchoolsTab({
     setDialogOpen(true);
   }
 
-  function toggleCourseSelection(
-    courseId: string,
-    current: string[],
-    setter: (next: string[]) => void,
-  ) {
-    setter(
-      current.includes(courseId)
-        ? current.filter((id) => id !== courseId)
-        : [...current, courseId],
-    );
-  }
-
-  const allCourses: Course[] = coursesQuery.data ?? [];
-
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-bm-ink-muted">
-          Quản lý danh sách trường chuyên, từ khoá viết tắt, điểm mốc <strong>m</strong> (mặc định 7,0) và gắn khoá học cho Ô 1 / Ô 2.
+      <div className="flex items-center justify-between gap-4">
+        <p className="min-w-0 flex-1 text-sm text-bm-ink-muted">
+          Quản lý trường chuyên, điểm chuẩn mục tiêu (mặc định 7,0) và khoá học gắn kèm.
         </p>
-        <Button onClick={openCreate} className="min-h-11">
+        <Button onClick={openCreate} className="min-h-11 shrink-0">
           <Plus className="mr-1.5 h-4 w-4" />
           Thêm trường
         </Button>
@@ -254,14 +243,20 @@ export default function AdminSchoolsTab({
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bm-ink-muted" />
               <Input
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Tìm tên trường, viết tắt (ams, khtn) hoặc tỉnh..."
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder="Tìm tên trường hoặc tỉnh, thành phố..."
                 className="pl-9"
               />
             </div>
             <Select
               value={regionFilter}
-              onValueChange={(v) => setRegionFilter(v as RegionFilter)}
+              onValueChange={(v) => {
+                setRegionFilter(v as RegionFilter);
+                setCurrentPage(1);
+              }}
             >
               <SelectTrigger className="w-[160px]">
                 <SelectValue placeholder="Tất cả miền" />
@@ -276,7 +271,20 @@ export default function AdminSchoolsTab({
           </AdminListFilterRow>
         )}
         totalLabel={`${filteredSchools.length} trường`}
-        footer={null}
+        footer={(
+          <AdminListPaginationFooter
+            pageSize={pageSize}
+            onPageSizeChange={(v) => {
+              setPageSize(Number(v));
+              setCurrentPage(1);
+            }}
+            currentPage={safePage}
+            totalPages={totalPages}
+            onPrev={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            onNext={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+            onGoPage={setCurrentPage}
+          />
+        )}
       >
 
         {schoolsQuery.isLoading ? (
@@ -293,39 +301,34 @@ export default function AdminSchoolsTab({
             <TableHeader>
               <TableRow>
                 <TableHead>Trường</TableHead>
-                <TableHead>Tỉnh, thành</TableHead>
-                <TableHead>Mốc m</TableHead>
-                <TableHead>Khoá gắn</TableHead>
-                <TableHead>Trạng thái</TableHead>
-                <TableHead className="text-right">Thao tác</TableHead>
+                <TableHead className="whitespace-nowrap">Tỉnh, thành phố</TableHead>
+                <TableHead className="whitespace-nowrap">Mục tiêu</TableHead>
+                <TableHead className="whitespace-nowrap">Khoá học</TableHead>
+                <TableHead className="text-center whitespace-nowrap">Trạng thái</TableHead>
+                <TableHead className="text-right whitespace-nowrap">Thao tác</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredSchools.map((school) => (
+              {paginatedSchools.map((school) => (
                 <TableRow key={school.id}>
                   <TableCell>
                     <div className="font-semibold text-bm-ink">{school.name}</div>
-                    {school.short_aliases.length > 0 && (
-                      <div className="text-xs text-bm-ink-muted">
-                        Viết tắt: {school.short_aliases.join(", ")}
-                      </div>
-                    )}
                   </TableCell>
-                  <TableCell>{school.province_name}</TableCell>
-                  <TableCell>
-                    <span className="font-semibold">
-                      {formatBenchmarkScore(school.benchmark_score)}
-                    </span>
-                    {school.benchmark_score == null && (
-                      <span className="ml-1 text-xs text-bm-ink-muted">(mặc định)</span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-xs text-bm-ink-muted">
-                    Ô 1: {school.specialized_course_ids.length} · Ô 2:{" "}
-                    {school.conditional_course_ids.length}
+                  <TableCell className="whitespace-nowrap">{school.province_name}</TableCell>
+                  <TableCell className="whitespace-nowrap font-semibold">
+                    {formatBenchmarkScore(school.benchmark_score)}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={school.is_active ? "default" : "secondary"}>
+                    <div className="space-y-0.5 whitespace-nowrap text-xs text-bm-ink-muted">
+                      <div>Chuyên Toán: {school.specialized_course_ids.length}</div>
+                      <div>Toán ĐK: {school.conditional_course_ids.length}</div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-center whitespace-nowrap">
+                    <Badge
+                      variant={school.is_active ? "default" : "secondary"}
+                      className="whitespace-nowrap"
+                    >
                       {school.is_active ? "Đang hiện" : "Đã ẩn"}
                     </Badge>
                   </TableCell>
@@ -402,7 +405,7 @@ export default function AdminSchoolsTab({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="admin-school-province">Tỉnh, thành *</Label>
+                <Label htmlFor="admin-school-province">Tỉnh, thành phố *</Label>
                 <Select value={provinceCode} onValueChange={setProvinceCode}>
                   <SelectTrigger id="admin-school-province">
                     <SelectValue placeholder="Chọn tỉnh..." />
@@ -419,7 +422,7 @@ export default function AdminSchoolsTab({
 
               <div className="space-y-1.5">
                 <Label htmlFor="admin-school-benchmark">
-                  Điểm mốc m (để trống = 7,0)
+                  Điểm chuẩn mục tiêu
                 </Label>
                 <Input
                   id="admin-school-benchmark"
@@ -431,72 +434,27 @@ export default function AdminSchoolsTab({
                   onChange={(e) => setBenchmarkRaw(e.target.value)}
                   placeholder="7.0"
                 />
+                <p className="text-[11px] text-bm-ink-muted">
+                  Dùng làm mốc tính tỉ lệ đỗ khi chấm bài thi thử của học sinh chọn trường này.
+                </p>
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="admin-school-aliases">
-                Từ khoá viết tắt (phân cách bằng dấu phẩy)
-              </Label>
-              <Input
-                id="admin-school-aliases"
-                value={aliasesRaw}
-                onChange={(e) => setAliasesRaw(e.target.value)}
-                placeholder="ams, amsterdam, hna"
-              />
-            </div>
+            <CourseMultiSelect
+              id="admin-school-specialized-courses"
+              label="Khoá Chuyên Toán"
+              selectedIds={specializedCourseIds}
+              onChange={setSpecializedCourseIds}
+              placeholder="Tìm tên khoá Chuyên Toán..."
+            />
 
-            <div className="space-y-2 rounded-lg border border-bm-line p-3">
-              <Label className="font-semibold">
-                Gắn khoá Ô 1 — Chuyên Toán ({specializedCourseIds.length})
-              </Label>
-              <div className="max-h-36 space-y-1.5 overflow-y-auto pr-1">
-                {allCourses.map((c) => (
-                  <label
-                    key={c.id}
-                    className="flex cursor-pointer items-center gap-2 text-sm"
-                  >
-                    <Checkbox
-                      checked={specializedCourseIds.includes(c.id)}
-                      onCheckedChange={() =>
-                        toggleCourseSelection(
-                          c.id,
-                          specializedCourseIds,
-                          setSpecializedCourseIds,
-                        )
-                      }
-                    />
-                    <span className="truncate">{c.title}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2 rounded-lg border border-bm-line p-3">
-              <Label className="font-semibold">
-                Gắn khoá Ô 2 — Toán điều kiện ({conditionalCourseIds.length})
-              </Label>
-              <div className="max-h-36 space-y-1.5 overflow-y-auto pr-1">
-                {allCourses.map((c) => (
-                  <label
-                    key={c.id}
-                    className="flex cursor-pointer items-center gap-2 text-sm"
-                  >
-                    <Checkbox
-                      checked={conditionalCourseIds.includes(c.id)}
-                      onCheckedChange={() =>
-                        toggleCourseSelection(
-                          c.id,
-                          conditionalCourseIds,
-                          setConditionalCourseIds,
-                        )
-                      }
-                    />
-                    <span className="truncate">{c.title}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
+            <CourseMultiSelect
+              id="admin-school-conditional-courses"
+              label="Khoá Toán điều kiện"
+              selectedIds={conditionalCourseIds}
+              onChange={setConditionalCourseIds}
+              placeholder="Tìm tên khoá Toán điều kiện..."
+            />
 
             <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
               <Checkbox

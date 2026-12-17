@@ -571,6 +571,11 @@ export async function toggleProvinceActive(code: string, isActive: boolean): Pro
   if (error) throw error
 }
 
+export async function deleteAdminProvince(code: string): Promise<void> {
+  const { error } = await supabase.from('provinces').delete().eq('code', code)
+  if (error) throw error
+}
+
 export async function fetchAdminSchools(): Promise<AdminSchoolRow[]> {
   const [provincesRes, schoolsRes, linksRes] = await Promise.all([
     supabase

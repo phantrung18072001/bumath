@@ -13,8 +13,12 @@ globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserv
 const mockSaveAdminSchool = vi.fn().mockResolvedValue({ id: "s-new", name: "THPT chuyên Test" });
 
 vi.mock("@/lib/api/courses", () => ({
-  fetchCourses: vi.fn().mockResolvedValue([
-    { id: "c1", title: "Chuyên Toán Ams", slug: "chuyen-ams", target_grade: "advanced", is_published: true },
+  searchCoursesForLinking: vi.fn().mockResolvedValue({
+    data: [{ id: "c1", title: "Chuyên Toán Ams", slug: "chuyen-ams", track: "specialized" }],
+    hasMore: false,
+  }),
+  fetchCoursesByIds: vi.fn().mockResolvedValue([
+    { id: "c1", title: "Chuyên Toán Ams", slug: "chuyen-ams", track: "specialized" },
   ]),
 }));
 
@@ -66,10 +70,11 @@ describe("AdminSchoolsTab", () => {
     renderTab();
     expect(await screen.findByText("THPT chuyên Hà Nội – Amsterdam")).toBeInTheDocument();
     expect(screen.getByText("7,0")).toBeInTheDocument();
-    expect(screen.getByText(/Ô 1: 1 · Ô 2: 0/)).toBeInTheDocument();
+    expect(screen.getByText("Chuyên Toán: 1")).toBeInTheDocument();
+    expect(screen.getByText("Toán ĐK: 0")).toBeInTheDocument();
   });
 
-  it("creates a school with custom benchmark score and aliases", async () => {
+  it("creates a school with custom benchmark score", async () => {
     renderTab();
     await screen.findByText("THPT chuyên Hà Nội – Amsterdam");
 
@@ -77,11 +82,8 @@ describe("AdminSchoolsTab", () => {
     fireEvent.change(await screen.findByLabelText(/Tên trường/i), {
       target: { value: "THPT chuyên Chu Văn An" },
     });
-    fireEvent.change(screen.getByLabelText(/Điểm mốc m/i), {
+    fireEvent.change(screen.getByLabelText(/Điểm chuẩn mục tiêu/i), {
       target: { value: "7.5" },
-    });
-    fireEvent.change(screen.getByLabelText(/Từ khoá viết tắt/i), {
-      target: { value: "cva, chu van an" },
     });
 
     fireEvent.click(screen.getByText("Lưu trường"));
@@ -91,7 +93,6 @@ describe("AdminSchoolsTab", () => {
         expect.objectContaining({
           name: "THPT chuyên Chu Văn An",
           benchmark_score: 7.5,
-          short_aliases: ["cva", "chu van an"],
         }),
       );
     });

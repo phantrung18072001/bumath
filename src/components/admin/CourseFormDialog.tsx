@@ -48,10 +48,10 @@ const courseSchema = z.object({
 type CourseFormValues = z.infer<typeof courseSchema>
 
 const TRACK_OPTIONS: { value: 'none' | CourseTrack; label: string }[] = [
-  { value: 'none', label: 'Chưa gắn nội dung v2' },
-  { value: 'specialized', label: 'Ô 1 — Chuyên Toán từ A–Z' },
-  { value: 'conditional', label: 'Ô 2 — Toán điều kiện (trường chuyên)' },
-  { value: 'regular', label: 'Ô 2 — Toán thường (theo tỉnh, thành)' },
+  { value: 'none', label: 'Chưa gắn nội dung ôn thi' },
+  { value: 'specialized', label: 'Chuyên Toán từ A–Z' },
+  { value: 'conditional', label: 'Toán điều kiện (trường chuyên)' },
+  { value: 'regular', label: 'Toán thường (theo tỉnh, thành phố)' },
 ]
 
 const GRADE_OPTIONS: { value: Course['target_grade']; label: string }[] = [

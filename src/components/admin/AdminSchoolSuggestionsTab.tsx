@@ -1,3 +1,4 @@
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, PlusCircle, X } from "lucide-react";
 import { toast } from "sonner";
@@ -80,7 +81,7 @@ export default function AdminSchoolSuggestionsTab({
             <TableHeader>
               <TableRow>
                 <TableHead>Tên trường đề xuất</TableHead>
-                <TableHead>Tỉnh, thành</TableHead>
+                <TableHead>Tỉnh, thành phố</TableHead>
                 <TableHead>Ghi chú</TableHead>
                 <TableHead>Trạng thái</TableHead>
                 <TableHead className="text-right">Thao tác</TableHead>

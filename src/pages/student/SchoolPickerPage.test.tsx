@@ -149,7 +149,7 @@ describe("SchoolPickerPage", () => {
     expect(await screen.findByText("THPT chuyên Hà Nội – Amsterdam")).toBeInTheDocument();
     expect(screen.getByText("Trường mục tiêu của bạn")).toBeInTheDocument();
 
-    const searchInput = screen.getByPlaceholderText(/ams, khtn/i);
+    const searchInput = screen.getByPlaceholderText("Nhập tên trường");
     fireEvent.change(searchInput, { target: { value: "ams" } });
 
     expect(screen.getByText("1 kết quả")).toBeInTheDocument();
@@ -166,7 +166,7 @@ describe("SchoolPickerPage", () => {
     renderPicker("/chon-truong/chuyen-toan");
     await screen.findByText("THPT chuyên Hà Nội – Amsterdam");
 
-    fireEvent.change(screen.getByPlaceholderText(/ams, khtn/i), {
+    fireEvent.change(screen.getByPlaceholderText("Nhập tên trường"), {
       target: { value: "truong khong ton tai" },
     });
 
@@ -192,7 +192,7 @@ describe("SchoolPickerPage", () => {
     renderPicker("/chon-truong/toan-dieu-kien");
     expect(await screen.findByText("Ôn thi Toán điều kiện, Toán thường")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Toán thường theo tỉnh, thành" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Toán thường theo tỉnh, thành phố" }));
     expect(await screen.findByText("Hà Nội")).toBeInTheDocument();
 
     fireEvent.click(screen.getByText("Hà Nội"));

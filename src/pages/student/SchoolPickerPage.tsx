@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -215,7 +216,7 @@ export default function SchoolPickerPage() {
           </h1>
           <p className="text-sm text-bm-ink-muted bm-prose">
             {isTrack2
-              ? "Thi vào trường chuyên thì chọn trường để ôn bài Toán điều kiện. Thi vào lớp 10 không chuyên thì chọn tỉnh, thành."
+              ? "Thi vào trường chuyên thì chọn trường để ôn bài Toán điều kiện. Thi vào lớp 10 không chuyên thì chọn tỉnh, thành phố."
               : "Nhập tên trường chuyên bạn muốn thi rồi bấm vào trường đó để vào khoá video tương ứng."}
           </p>
         </header>
@@ -224,7 +225,7 @@ export default function SchoolPickerPage() {
         {isTrack2 && (
           <div
             role="tablist"
-            aria-label="Chọn theo trường chuyên hoặc theo tỉnh, thành"
+            aria-label="Chọn theo trường chuyên hoặc theo tỉnh, thành phố"
             className="inline-flex max-w-full flex-wrap gap-1 rounded-2xl border-2 border-bm-ink bg-bm-white p-1"
           >
             <button
@@ -259,7 +260,7 @@ export default function SchoolPickerPage() {
                   : "text-bm-ink hover:bg-bm-warm-gray",
               )}
             >
-              Toán thường theo tỉnh, thành
+              Toán thường theo tỉnh, thành phố
             </button>
           </div>
         )}
@@ -272,11 +273,11 @@ export default function SchoolPickerPage() {
           onClear={() => setSearchQuery("")}
           placeholder={
             activeMode === "school"
-              ? "Nhập tên trường. Ví dụ: ams, khtn, le hong phong"
-              : "Nhập tên tỉnh, thành. Ví dụ: ha noi, da nang, tp ho chi minh"
+              ? "Nhập tên trường"
+              : "Nhập tên tỉnh, thành phố"
           }
           aria-label={
-            activeMode === "school" ? "Tìm trường chuyên" : "Tìm tỉnh, thành"
+            activeMode === "school" ? "Tìm trường chuyên" : "Tìm tỉnh, thành phố"
           }
         />
 
@@ -350,10 +351,10 @@ export default function SchoolPickerPage() {
                         ? `, ${school.total_lessons} video`
                         : school.courses.length > 0
                           ? `, ${school.courses.length} khoá học`
-                          : ", Khoá chung toàn quốc"}
+                          : ""}
                     </div>
                     {isTarget && (
-                      <span className="mt-1 inline-flex items-center rounded-full bg-bm-green-soft px-2.5 py-0.5 text-xs font-semibold text-bm-green">
+                      <span className="mt-1.5 inline-flex items-center rounded-lg bg-bm-green-soft px-3 py-1 text-xs font-bold text-bm-green">
                         Trường mục tiêu của bạn
                       </span>
                     )}
@@ -406,10 +407,10 @@ export default function SchoolPickerPage() {
                         ? `, ${province.total_lessons} video`
                         : province.courses.length > 0
                           ? `, ${province.courses.length} khoá học`
-                          : ", Khoá chung toàn quốc"}
+                          : ""}
                     </div>
                     {isTarget && (
-                      <span className="mt-1 inline-flex items-center rounded-full bg-bm-green-soft px-2.5 py-0.5 text-xs font-semibold text-bm-green">
+                      <span className="mt-1.5 inline-flex items-center rounded-lg bg-bm-green-soft px-3 py-1 text-xs font-bold text-bm-green">
                         Tỉnh mục tiêu của bạn
                       </span>
                     )}
@@ -490,7 +491,7 @@ export default function SchoolPickerPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="suggest-school-province">Tỉnh, thành (tuỳ chọn)</Label>
+              <Label htmlFor="suggest-school-province">Tỉnh, thành phố (tuỳ chọn)</Label>
               <Input
                 id="suggest-school-province"
                 value={suggestProvince}

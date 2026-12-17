@@ -44,10 +44,10 @@ export function deriveTuitionPill(profile: Profile | null): {
 }
 
 const TUITION_TONE_CLASS = {
-  ok: "bg-bm-green-soft text-bm-green border-bm-green/30",
-  warn: "bg-bm-orange-soft text-bm-orange-dark border-bm-orange/40",
-  danger: "bg-bm-red-soft text-bm-red border-bm-red/40",
-  neutral: "bg-bm-warm-gray text-bm-ink-muted border-bm-line",
+  ok: "bg-bm-green-soft text-bm-green border-2 border-bm-green/60 shadow-hard-s bm-press",
+  warn: "bg-bm-orange-soft text-bm-ink border-2 border-bm-ink shadow-hard-s bm-press",
+  danger: "bg-bm-red-soft text-bm-red border-2 border-bm-red shadow-hard-s bm-press",
+  neutral: "bg-bm-orange-soft text-bm-ink border-2 border-bm-ink shadow-hard-s bm-press",
 } as const;
 
 export default function HomePage() {
@@ -161,7 +161,7 @@ export default function HomePage() {
                 <Link
                   to="/thanh-toan"
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold transition-opacity hover:opacity-90",
+                    "inline-flex min-h-11 items-center gap-2 rounded-2xl px-4 py-2 text-sm font-bold transition-transform",
                     TUITION_TONE_CLASS[tuitionPill.tone],
                   )}
                 >
@@ -206,13 +206,13 @@ export default function HomePage() {
             <BmTile
               variant="orange"
               title="Ôn thi Toán điều kiện, Toán thường"
-              description="Bài Toán chung khi thi chuyên và Toán vào lớp 10 theo tỉnh, thành."
+              description="Bài Toán chung khi thi chuyên và Toán vào lớp 10 theo tỉnh, thành phố."
               onClick={() => navigate("/chon-truong/toan-dieu-kien")}
               className="justify-between min-h-[196px]"
             >
               <div className="mt-4 flex items-center justify-between gap-3">
                 <span className="inline-flex items-center rounded-full border border-bm-ink/30 bg-bm-white px-3.5 py-1 text-xs font-bold text-bm-ink">
-                  Theo trường hoặc tỉnh, thành
+                  Theo trường hoặc tỉnh, thành phố
                 </span>
                 <span
                   aria-hidden="true"

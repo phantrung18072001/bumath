@@ -180,3 +180,54 @@ export async function fetchCoursesPaginated(
     total: count ?? 0,
   }
 }
+
+export interface CoursePickerOption {
+  id: string
+  title: string
+  slug: string
+  track?: CourseTrack | null
+}
+
+export interface CoursePickerPage {
+  data: CoursePickerOption[]
+  hasMore: boolean
+}
+
+export async function searchCoursesForLinking(
+  query: string,
+  page = 1,
+  pageSize = 20,
+): Promise<CoursePickerPage> {
+  const from = (page - 1) * pageSize
+  const to = from + pageSize
+
+  let req = supabase
+    .from('courses')
+    .select('id, title, slug, track')
+    .order('title', { ascending: true })
+    .range(from, to)
+
+  const trimmed = query.trim()
+  if (trimmed) {
+    req = req.ilike('title', `%${trimmed}%`)
+  }
+
+  const { data, error } = await req
+  if (error) throw error
+  const rows = (data ?? []) as CoursePickerOption[]
+  return {
+    data: rows.slice(0, pageSize),
+    hasMore: rows.length > pageSize,
+  }
+}
+
+export async function fetchCoursesByIds(ids: string[]): Promise<CoursePickerOption[]> {
+  if (ids.length === 0) return []
+  const { data, error } = await supabase
+    .from('courses')
+    .select('id, title, slug, track')
+    .in('id', ids)
+    .limit(100)
+  if (error) throw error
+  return (data ?? []) as CoursePickerOption[]
+}

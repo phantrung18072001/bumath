@@ -180,7 +180,7 @@ export default function CoursesPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Quản lý khóa học"
-        description="Quản lý khoá học, danh sách trường chuyên (mốc m), tỉnh/thành và đề xuất trường từ học sinh."
+        description="Quản lý khoá học, danh sách trường chuyên (điểm chuẩn mục tiêu), tỉnh/thành phố và đề xuất trường từ học sinh."
         action={activeTab === 'courses' ? (
           <Button className={ADMIN_PAGE_HEADER_ACTION_BUTTON_CLASS} onClick={handleOpenCreate}>
             <Plus className="h-4 w-4 mr-1" />
@@ -198,7 +198,7 @@ export default function CoursesPage() {
             Trường chuyên
           </TabsTrigger>
           <TabsTrigger value="provinces" className="min-h-10 px-4">
-            Tỉnh, thành
+            Tỉnh, thành phố
           </TabsTrigger>
           <TabsTrigger value="suggestions" className="min-h-10 px-4">
             Đề xuất từ học sinh
