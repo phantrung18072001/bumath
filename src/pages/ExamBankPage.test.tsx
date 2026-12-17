@@ -172,4 +172,26 @@ describe("ExamBankPage (/kho-de)", () => {
     await user.click(screen.getByRole("button", { name: /Đề đã lưu/i }));
     expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
   });
+
+  it("renders Quick View as an image when exam_file_path is an image", async () => {
+    vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
+    vi.mocked(fetchExamBankPapers).mockResolvedValue([
+      {
+        ...PAPERS[0],
+        id: "paper-img",
+        exam_file_path: "khtn-page1.png",
+        has_solution: false,
+      },
+    ]);
+    vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/khtn-page1.png");
+
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText(/THPT chuyên Khoa học Tự nhiên/);
+    await user.click(screen.getByRole("button", { name: /Xem nhanh/i }));
+
+    const img = await screen.findByAltText(/Xem nhanh Đề thi thử/i);
+    expect(img).toHaveAttribute("src", "https://signed.example/khtn-page1.png");
+  });
 });

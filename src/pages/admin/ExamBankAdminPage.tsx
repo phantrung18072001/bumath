@@ -45,6 +45,7 @@ import {
   deleteExamBankPaper,
   fetchAdminExamBankPapers,
   filterExamBankPapers,
+  isAllowedExamBankFile,
   isNewExamPaper,
   toggleExamBankPaperPublished,
   updateExamBankPaper,
@@ -52,13 +53,7 @@ import {
   type ExamBankType,
 } from "@/lib/api/exam-bank";
 
-const MAX_PDF_BYTES = 20 * 1024 * 1024;
-
-function isValidPdfFile(file: File): boolean {
-  return (
-    file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")
-  );
-}
+const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 function formatDateVi(iso: string): string {
   const d = new Date(iso);
@@ -143,11 +138,14 @@ export default function ExamBankAdminPage() {
     mutationFn: async () => {
       const province = getProvinceByCode(provinceCode);
       if (!province) throw new Error("Vui lòng chọn tỉnh, thành hợp lệ.");
-      if (examFile && (!isValidPdfFile(examFile) || examFile.size > MAX_PDF_BYTES)) {
-        throw new Error("Tệp đề thi phải là PDF và tối đa 20MB.");
+      if (examFile && (!isAllowedExamBankFile(examFile) || examFile.size > MAX_FILE_BYTES)) {
+        throw new Error("Chỉ chấp nhận tệp PDF hoặc ảnh (JPG, PNG, WebP), tối đa 20MB.");
       }
-      if (solutionFile && (!isValidPdfFile(solutionFile) || solutionFile.size > MAX_PDF_BYTES)) {
-        throw new Error("Tệp lời giải phải là PDF và tối đa 20MB.");
+      if (
+        solutionFile &&
+        (!isAllowedExamBankFile(solutionFile) || solutionFile.size > MAX_FILE_BYTES)
+      ) {
+        throw new Error("Chỉ chấp nhận tệp PDF hoặc ảnh (JPG, PNG, WebP), tối đa 20MB.");
       }
 
       if (editingPaper) {
@@ -509,13 +507,13 @@ export default function ExamBankAdminPage() {
 
               <div>
                 <Label htmlFor="bank-exam-file" className="font-bold text-sm mb-1.5 block">
-                  Tệp đề thi (PDF) {!editingPaper && <span className="text-bm-red">*</span>}
+                  Tệp đề thi (PDF hoặc ảnh) {!editingPaper && <span className="text-bm-red">*</span>}
                 </Label>
                 <Input
                   id="bank-exam-file"
                   ref={examFileRef}
                   type="file"
-                  accept=".pdf,application/pdf"
+                  accept=".pdf,image/jpeg,image/png,image/webp"
                   onChange={(e) => setExamFile(e.target.files?.[0] ?? null)}
                 />
                 {editingPaper && !examFile && (
@@ -527,13 +525,13 @@ export default function ExamBankAdminPage() {
 
               <div>
                 <Label htmlFor="bank-solution-file" className="font-bold text-sm mb-1.5 block">
-                  Tệp lời giải (PDF, tuỳ chọn)
+                  Tệp lời giải (PDF hoặc ảnh, tuỳ chọn)
                 </Label>
                 <Input
                   id="bank-solution-file"
                   ref={solutionFileRef}
                   type="file"
-                  accept=".pdf,application/pdf"
+                  accept=".pdf,image/jpeg,image/png,image/webp"
                   onChange={(e) => {
                     const nextFile = e.target.files?.[0] ?? null;
                     setSolutionFile(nextFile);

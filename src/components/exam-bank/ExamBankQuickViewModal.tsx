@@ -18,6 +18,7 @@ import {
   EXAM_BANK_TYPE_LABELS,
   getExamPaperSignedUrl,
   getExamSolutionSignedUrl,
+  isExamBankImagePath,
   type ExamBankPaper,
 } from "@/lib/api/exam-bank";
 
@@ -72,7 +73,13 @@ export function ExamBankQuickViewModal({
 
   if (!paper) return null;
 
-  const embedExamUrl = examUrl ? (isPaid ? examUrl : `${examUrl}#toolbar=0&navpanes=0`) : null;
+  const examIsImage = isExamBankImagePath(paper.exam_file_path);
+  const solutionIsImage = isExamBankImagePath(paper.solution_file_path);
+  const embedExamUrl = examUrl
+    ? isPaid || examIsImage
+      ? examUrl
+      : `${examUrl}#toolbar=0&navpanes=0`
+    : null;
   const viewerHeightPx = Math.round((560 * zoomPercent) / 100);
 
   return (
@@ -169,6 +176,19 @@ export function ExamBankQuickViewModal({
                 <div className="p-8 text-center text-sm text-bm-red-dark">
                   Không tải được bản xem nhanh của đề thi. Vui lòng thử lại sau.
                 </div>
+              ) : examIsImage ? (
+                <div className="overflow-auto max-h-[60vh] rounded-ctl bg-bm-surface p-2">
+                  <img
+                    src={embedExamUrl}
+                    alt={`Xem nhanh ${paper.title}`}
+                    draggable={false}
+                    onContextMenu={(e) => {
+                      if (!isPaid) e.preventDefault();
+                    }}
+                    style={{ width: `${zoomPercent}%` }}
+                    className="mx-auto max-w-none h-auto rounded-ctl select-none"
+                  />
+                </div>
               ) : (
                 <iframe
                   title={`Xem nhanh ${paper.title}`}
@@ -205,6 +225,15 @@ export function ExamBankQuickViewModal({
                     <div className="p-8 text-center text-sm text-bm-red-dark">
                       Không tải được tệp lời giải chi tiết. Vui lòng thử lại.
                     </div>
+                  ) : solutionIsImage ? (
+                    <div className="overflow-auto max-h-[60vh] rounded-ctl bg-bm-surface p-2">
+                      <img
+                        src={solutionUrl}
+                        alt={`Lời giải ${paper.title}`}
+                        style={{ width: `${zoomPercent}%` }}
+                        className="mx-auto max-w-none h-auto rounded-ctl"
+                      />
+                    </div>
                   ) : (
                     <iframe
                       title={`Lời giải ${paper.title}`}
@@ -228,7 +257,11 @@ export function ExamBankQuickViewModal({
                 disabled={downloadingTarget === "exam"}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                {downloadingTarget === "exam" ? "Đang tải đề..." : "Tải đề PDF"}
+                {downloadingTarget === "exam"
+                  ? "Đang tải đề..."
+                  : examIsImage
+                    ? "Tải ảnh đề"
+                    : "Tải đề PDF"}
               </Button>
               {paper.has_solution && paper.solution_file_path && (
                 <Button
@@ -238,7 +271,11 @@ export function ExamBankQuickViewModal({
                   disabled={downloadingTarget === "solution"}
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  {downloadingTarget === "solution" ? "Đang tải lời giải..." : "Tải lời giải PDF"}
+                  {downloadingTarget === "solution"
+                    ? "Đang tải lời giải..."
+                    : solutionIsImage
+                      ? "Tải ảnh lời giải"
+                      : "Tải lời giải PDF"}
                 </Button>
               )}
             </div>

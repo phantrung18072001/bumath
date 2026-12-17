@@ -128,4 +128,32 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
       expect(deleteExamBankPaper).toHaveBeenCalledWith(INITIAL_PAPERS[0]);
     });
   });
+
+  it("accepts image files (PNG/JPG/WebP) when publishing a paper", async () => {
+    const user = userEvent.setup({ delay: null });
+    renderPage();
+
+    await screen.findByText("Đề chuyên Toán Hà Nội 2026");
+
+    await user.click(screen.getByRole("button", { name: /Đăng đề mới/i }));
+    fireEvent.change(screen.getByLabelText(/Tiêu đề đề thi/i), {
+      target: { value: "Đề ảnh chuyên KHTN" },
+    });
+    fireEvent.change(screen.getByLabelText(/Trường \/ Đơn vị ra đề/i), {
+      target: { value: "THPT chuyên KHTN" },
+    });
+
+    const imgFile = new File(["img"], "khtn.png", { type: "image/png" });
+    await user.upload(screen.getByLabelText(/Tệp đề thi/i), imgFile);
+    await user.click(screen.getByRole("button", { name: /Đăng đề ngay/i }));
+
+    await waitFor(() => {
+      expect(createExamBankPaper).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: "Đề ảnh chuyên KHTN",
+          examFile: imgFile,
+        }),
+      );
+    });
+  }, 15000);
 });

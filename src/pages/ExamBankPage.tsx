@@ -37,8 +37,10 @@ import {
   fetchExamBankPapers,
   fetchSavedExamPaperIds,
   filterExamBankPapers,
+  getExamBankFileExtension,
   getExamPaperSignedUrl,
   getExamSolutionSignedUrl,
+  isExamBankImagePath,
   isNewExamPaper,
   toggleSavedExamPaper,
   type ExamBankPaper,
@@ -136,19 +138,24 @@ export default function ExamBankPage() {
     const key = `${paper.id}:${target}`;
     try {
       setDownloadingKey(key);
+      const filePath =
+        target === "solution" && paper.solution_file_path
+          ? paper.solution_file_path
+          : paper.exam_file_path;
       const signedUrl =
         target === "solution" && paper.solution_file_path
-          ? await getExamSolutionSignedUrl(paper.solution_file_path)
-          : await getExamPaperSignedUrl(paper.exam_file_path);
+          ? await getExamSolutionSignedUrl(filePath)
+          : await getExamPaperSignedUrl(filePath);
 
       const response = await fetch(signedUrl);
       if (!response.ok) throw new Error("download_failed");
       const blob = await response.blob();
       const objectUrl = URL.createObjectURL(blob);
       const suffix = target === "solution" ? "-loi-giai" : "";
+      const ext = getExamBankFileExtension(filePath);
       const link = document.createElement("a");
       link.href = objectUrl;
-      link.download = `${slugify(paper.title)}${suffix}.pdf`;
+      link.download = `${slugify(paper.title)}${suffix}.${ext}`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -352,7 +359,11 @@ export default function ExamBankPage() {
                     ) : (
                       <Lock className="h-4 w-4 text-bm-orange-dark" aria-hidden="true" />
                     )}
-                    {isDownloading ? "Đang tải..." : "Tải PDF"}
+                    {isDownloading
+                      ? "Đang tải..."
+                      : isExamBankImagePath(paper.exam_file_path)
+                        ? "Tải ảnh"
+                        : "Tải PDF"}
                   </Button>
 
                   <Button

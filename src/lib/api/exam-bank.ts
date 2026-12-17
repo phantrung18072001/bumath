@@ -64,6 +64,37 @@ export interface UpdateExamBankInput {
 const PAPERS_BUCKET = "exam-bank-papers";
 const SOLUTIONS_BUCKET = "exam-bank-solutions";
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const ALLOWED_EXAM_BANK_MIME_TYPES = new Set([
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+]);
+
+export function getExamBankFileExtension(filePath: string): string {
+  const clean = filePath.split("?")[0] ?? "";
+  const ext = clean.split(".").pop()?.toLowerCase();
+  return ext && ext.length <= 5 ? ext : "pdf";
+}
+
+export function isExamBankImagePath(filePath?: string | null): boolean {
+  if (!filePath) return false;
+  return /\.(png|jpe?g|webp)$/i.test(filePath.split("?")[0] ?? "");
+}
+
+export function isAllowedExamBankFile(file: File): boolean {
+  if (file.type && ALLOWED_EXAM_BANK_MIME_TYPES.has(file.type)) return true;
+  return /\.(pdf|png|jpe?g|webp)$/i.test(file.name);
+}
+
+function resolveContentType(file: File): string {
+  if (file.type) return file.type;
+  const ext = getExamBankFileExtension(file.name);
+  if (ext === "png") return "image/png";
+  if (ext === "webp") return "image/webp";
+  if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
+  return "application/pdf";
+}
 
 const EXAM_BANK_VIEW_COLUMNS =
   "id, title, school_name, province_code, province_name, exam_year, exam_type, exam_file_path, solution_file_path, has_solution, is_published, created_at, updated_at";
@@ -201,7 +232,7 @@ export async function createExamBankPaper(input: CreateExamBankInput): Promise<E
   const { error: examUploadError } = await supabase.storage
     .from(PAPERS_BUCKET)
     .upload(examPath, input.examFile, {
-      contentType: input.examFile.type || "application/pdf",
+      contentType: resolveContentType(input.examFile),
       upsert: false,
     });
   if (examUploadError) throw examUploadError;
@@ -212,7 +243,7 @@ export async function createExamBankPaper(input: CreateExamBankInput): Promise<E
     const { error: solUploadError } = await supabase.storage
       .from(SOLUTIONS_BUCKET)
       .upload(solutionPath, input.solutionFile, {
-        contentType: input.solutionFile.type || "application/pdf",
+        contentType: resolveContentType(input.solutionFile),
         upsert: false,
       });
     if (solUploadError) {
@@ -265,7 +296,7 @@ export async function updateExamBankPaper(
     const { error: uploadErr } = await supabase.storage
       .from(PAPERS_BUCKET)
       .upload(uploadedExamPath, input.examFile, {
-        contentType: input.examFile.type || "application/pdf",
+        contentType: resolveContentType(input.examFile),
         upsert: false,
       });
     if (uploadErr) throw uploadErr;
@@ -280,7 +311,7 @@ export async function updateExamBankPaper(
     const { error: uploadErr } = await supabase.storage
       .from(SOLUTIONS_BUCKET)
       .upload(uploadedSolutionPath, input.solutionFile, {
-        contentType: input.solutionFile.type || "application/pdf",
+        contentType: resolveContentType(input.solutionFile),
         upsert: false,
       });
     if (uploadErr) {
