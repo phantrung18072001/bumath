@@ -148,10 +148,10 @@ Plans:
   5. Quản trị sửa 4 mức ngưỡng (<50, 50–65, 65–80, ≥80) gồm màu, nhãn, sticker và mẫu câu thông báo; giá trị đã lưu đọc lại đúng
 **Plans**: 4 plans
 Plans:
-- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
-- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
-- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
-- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
+- [ ] 26-01-PLAN.md — DB migration (`tuition_status`, `exam_bank_papers`, `score_thresholds`, Storage RLS), 34 provinces & APIs
+- [ ] 26-02-PLAN.md — `/kho-de` ExamBankPage, paper-frame Quick View modal, live 7-day new-paper badge
+- [ ] 26-03-PLAN.md — `/quan-tri/kho-de` quick-publish CRUD & `/quan-tri/nguong-mau` 4-tier config
+- [ ] 26-04-PLAN.md — App.tsx & SEO wiring, ci:local + audits, 26-VERIFICATION.md & 26-UAT.md
 **UI hint**: yes
 
 ### Phase 27: Trang chủ và chọn trường
