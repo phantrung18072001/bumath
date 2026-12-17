@@ -1,0 +1,175 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter } from "react-router-dom";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  checkHasActiveTuition,
+  fetchExamBankPapers,
+  fetchSavedExamPaperIds,
+  getExamPaperSignedUrl,
+  toggleSavedExamPaper,
+  type ExamBankPaper,
+} from "@/lib/api/exam-bank";
+
+vi.mock("@/contexts/AuthContext", () => ({
+  useAuth: vi.fn(),
+}));
+
+vi.mock("@/components/student/StudentLayout", () => ({
+  default: ({ children }: { children: React.ReactNode }) => (
+    <div data-testid="student-layout">{children}</div>
+  ),
+}));
+
+vi.mock("@/components/landing/Header", () => ({
+  default: () => <header data-testid="public-header" />,
+}));
+
+vi.mock("@/components/landing/Footer", () => ({
+  default: () => <footer data-testid="public-footer" />,
+}));
+
+vi.mock("@/lib/api/exam-bank", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/exam-bank")>();
+  return {
+    ...actual,
+    fetchExamBankPapers: vi.fn(),
+    checkHasActiveTuition: vi.fn(),
+    fetchSavedExamPaperIds: vi.fn(),
+    toggleSavedExamPaper: vi.fn(),
+    getExamPaperSignedUrl: vi.fn(),
+    getExamSolutionSignedUrl: vi.fn(),
+  };
+});
+
+import ExamBankPage from "./ExamBankPage";
+
+const PAPERS: ExamBankPaper[] = [
+  {
+    id: "paper-1",
+    title: "Đề thi thử vào lớp 10 chuyên Toán, vòng 1, năm 2027",
+    school_name: "THPT chuyên Khoa học Tự nhiên",
+    province_code: "ha-noi",
+    province_name: "Hà Nội",
+    exam_year: 2027,
+    exam_type: "thi_thu",
+    exam_file_path: "khtn.pdf",
+    solution_file_path: null,
+    has_solution: true,
+    is_published: true,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: "paper-2",
+    title: "Đề tuyển sinh lớp 10 chuyên Toán, năm 2026",
+    school_name: "Phổ thông Năng khiếu",
+    province_code: "tp-ho-chi-minh",
+    province_name: "TP. Hồ Chí Minh",
+    exam_year: 2026,
+    exam_type: "chuyen_toan",
+    exam_file_path: "ptnk.pdf",
+    solution_file_path: null,
+    has_solution: false,
+    is_published: true,
+    created_at: "2026-01-10T00:00:00.000Z",
+    updated_at: "2026-01-10T00:00:00.000Z",
+  },
+];
+
+function renderPage() {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>
+        <ExamBankPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+describe("ExamBankPage (/kho-de)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(fetchExamBankPapers).mockResolvedValue(PAPERS);
+    vi.mocked(checkHasActiveTuition).mockResolvedValue(false);
+    vi.mocked(fetchSavedExamPaperIds).mockResolvedValue([]);
+    vi.mocked(getExamPaperSignedUrl).mockResolvedValue("https://signed.example/exam.pdf");
+    vi.mocked(toggleSavedExamPaper).mockResolvedValue(true);
+  });
+
+  it("renders public shell for guests, shows 7-day Mới badge, and filters accent-insensitively", async () => {
+    vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(screen.getByTestId("public-header")).toBeInTheDocument();
+    expect(await screen.findByText(/THPT chuyên Khoa học Tự nhiên/)).toBeInTheDocument();
+    expect(screen.getAllByTestId("paper-new-badge")).toHaveLength(1);
+
+    const searchInput = screen.getByPlaceholderText("Tìm theo tên trường hoặc tên đề");
+    await user.type(searchInput, "khoa hoc tu nhien");
+
+    expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
+    expect(screen.queryByText(/Phổ thông Năng khiếu/)).not.toBeInTheDocument();
+  });
+
+  it("blocks PDF download & shows upgrade prompt for guests / unpaid users", async () => {
+    vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText(/THPT chuyên Khoa học Tự nhiên/);
+    const downloadBtns = screen.getAllByRole("button", { name: /Tải PDF/i });
+    await user.click(downloadBtns[0]);
+
+    expect(await screen.findByText(/Mở khoá tải PDF & lời giải chi tiết/i)).toBeInTheDocument();
+    expect(getExamPaperSignedUrl).not.toHaveBeenCalled();
+  });
+
+  it("allows Quick View for guests while gating solution tab", async () => {
+    vi.mocked(useAuth).mockReturnValue({ user: null, profile: null } as never);
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText(/THPT chuyên Khoa học Tự nhiên/);
+    const quickViewBtns = screen.getAllByRole("button", { name: /Xem nhanh/i });
+    await user.click(quickViewBtns[0]);
+
+    await waitFor(() => {
+      expect(getExamPaperSignedUrl).toHaveBeenCalledWith("khtn.pdf");
+    });
+    await user.click(screen.getByRole("tab", { name: /Lời giải chi tiết/i }));
+    expect(
+      await screen.findByText(/Lời giải chi tiết dành cho học viên đã đóng học phí/i),
+    ).toBeInTheDocument();
+  });
+
+  it("allows paid signed-in students to save papers and filter saved list", async () => {
+    vi.mocked(useAuth).mockReturnValue({
+      user: { id: "stu-1" },
+      profile: { id: "stu-1", role: "student", tuition_status: "paid_full" },
+    } as never);
+    vi.mocked(checkHasActiveTuition).mockResolvedValue(true);
+
+    const user = userEvent.setup();
+    renderPage();
+
+    expect(screen.getByTestId("student-layout")).toBeInTheDocument();
+    await screen.findByText(/THPT chuyên Khoa học Tự nhiên/);
+
+    const saveBtns = screen.getAllByRole("button", { name: /^Lưu$/i });
+    await user.click(saveBtns[0]);
+
+    await waitFor(() => {
+      expect(toggleSavedExamPaper).toHaveBeenCalledWith("stu-1", "paper-1", false);
+    });
+
+    await user.click(screen.getByRole("button", { name: /Đề đã lưu/i }));
+    expect(screen.getByText(/1 đề, mới nhất ở trên/)).toBeInTheDocument();
+  });
+});
