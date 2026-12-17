@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Eye, EyeOff, FileText, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, FileText, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { BmSearchInput } from "@/components/shared/BmSearchInput";
@@ -46,6 +46,7 @@ import {
   fetchAdminExamBankPapers,
   filterExamBankPapers,
   isAllowedExamBankFile,
+  isExamBankImagePath,
   isNewExamPaper,
   toggleExamBankPaperPublished,
   updateExamBankPaper,
@@ -54,6 +55,85 @@ import {
 } from "@/lib/api/exam-bank";
 
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function UploadFilePreview({
+  file,
+  label,
+  onClear,
+}: {
+  file: File | null;
+  label: string;
+  onClear: () => void;
+}) {
+  const [objectUrl, setObjectUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!file || typeof URL.createObjectURL !== "function") {
+      setObjectUrl(null);
+      return;
+    }
+    const nextUrl = URL.createObjectURL(file);
+    setObjectUrl(nextUrl);
+    return () => {
+      URL.revokeObjectURL(nextUrl);
+    };
+  }, [file]);
+
+  if (!file) return null;
+
+  const isImage = file.type.startsWith("image/") || isExamBankImagePath(file.name);
+
+  return (
+    <div className="mt-2 rounded-ctl border border-bm-line bg-bm-surface p-2.5 space-y-2">
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="font-semibold text-bm-ink truncate">
+          {file.name} ({formatFileSize(file.size)})
+        </span>
+        <div className="flex items-center gap-2 shrink-0">
+          {objectUrl && (
+            <a
+              href={objectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-bold text-bm-orange-dark hover:underline"
+            >
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              Mở tab mới
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={onClear}
+            className="inline-flex items-center gap-0.5 font-bold text-bm-red-dark hover:underline"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            Bỏ chọn
+          </button>
+        </div>
+      </div>
+
+      {objectUrl &&
+        (isImage ? (
+          <img
+            src={objectUrl}
+            alt={`Xem trước ${label}`}
+            className="max-h-44 w-full object-contain rounded-ctl border border-bm-line bg-bm-white"
+          />
+        ) : (
+          <iframe
+            src={objectUrl}
+            title={`Xem trước ${label}`}
+            className="h-44 w-full rounded-ctl border border-bm-line bg-bm-white"
+          />
+        ))}
+    </div>
+  );
+}
 
 function formatDateVi(iso: string): string {
   const d = new Date(iso);
@@ -423,7 +503,7 @@ export default function ExamBankAdminPage() {
           if (!open) resetForm();
         }}
       >
-        <DialogContent className="max-w-2xl bg-bm-white border-2 border-bm-ink rounded-card">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-bm-white border-2 border-bm-ink rounded-card">
           <DialogHeader>
             <DialogTitle className="font-display text-xl font-extrabold text-bm-ink">
               {editingPaper ? "Chỉnh sửa đề thi" : "Đăng đề thi đặc sắc mới"}
@@ -516,6 +596,14 @@ export default function ExamBankAdminPage() {
                   accept=".pdf,image/jpeg,image/png,image/webp"
                   onChange={(e) => setExamFile(e.target.files?.[0] ?? null)}
                 />
+                <UploadFilePreview
+                  file={examFile}
+                  label="tệp đề thi"
+                  onClear={() => {
+                    setExamFile(null);
+                    if (examFileRef.current) examFileRef.current.value = "";
+                  }}
+                />
                 {editingPaper && !examFile && (
                   <p className="mt-1 text-xs text-bm-ink-muted">
                     Đang giữ tệp đề hiện tại. Chọn tệp mới nếu muốn thay.
@@ -536,6 +624,14 @@ export default function ExamBankAdminPage() {
                     const nextFile = e.target.files?.[0] ?? null;
                     setSolutionFile(nextFile);
                     if (nextFile) setRemoveSolution(false);
+                  }}
+                />
+                <UploadFilePreview
+                  file={solutionFile}
+                  label="tệp lời giải"
+                  onClear={() => {
+                    setSolutionFile(null);
+                    if (solutionFileRef.current) solutionFileRef.current.value = "";
                   }}
                 />
                 {editingPaper?.has_solution && !solutionFile && (

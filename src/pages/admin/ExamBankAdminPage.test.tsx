@@ -129,7 +129,12 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
     });
   });
 
-  it("accepts image files (PNG/JPG/WebP) when publishing a paper", async () => {
+  it("accepts image files (PNG/JPG/WebP) and shows inline upload preview", async () => {
+    const createObjectUrlSpy = vi.fn().mockReturnValue("blob:preview-khtn");
+    const revokeObjectUrlSpy = vi.fn();
+    URL.createObjectURL = createObjectUrlSpy;
+    URL.revokeObjectURL = revokeObjectUrlSpy;
+
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -145,6 +150,13 @@ describe("ExamBankAdminPage (/quan-tri/kho-de)", () => {
 
     const imgFile = new File(["img"], "khtn.png", { type: "image/png" });
     await user.upload(screen.getByLabelText(/Tệp đề thi/i), imgFile);
+
+    expect(await screen.findByAltText(/Xem trước tệp đề thi/i)).toHaveAttribute(
+      "src",
+      "blob:preview-khtn",
+    );
+    expect(screen.getByRole("button", { name: /Bỏ chọn/i })).toBeInTheDocument();
+
     await user.click(screen.getByRole("button", { name: /Đăng đề ngay/i }));
 
     await waitFor(() => {
