@@ -12,7 +12,7 @@ updated: 2026-12-17T02:30:00Z
 
 # Phase 26: Kho đề thi đặc sắc và ngưỡng màu — UAT Checklist
 
-> **Điều kiện trước khi test:** Chạy migration [20261217_43_phase26_exam_bank_and_thresholds.sql](../../../supabase/migrations/20261217_43_phase26_exam_bank_and_thresholds.sql) trên Supabase (SQL Editor hoặc CLI) để tạo bảng `exam_bank_papers`, `saved_exam_papers`, `score_thresholds`, cột `profiles.tuition_status`, `has_active_tuition()`, và 2 bucket `exam-bank-papers` / `exam-bank-solutions`.
+> Đã áp dụng và kiểm chứng migration [20261217_43_phase26_exam_bank_and_thresholds.sql](../../../supabase/migrations/20261217_43_phase26_exam_bank_and_thresholds.sql) trên Supabase project `bumath` (`gtdyvfsndwxaawssdhbf`) qua `supabase_mcp` (4 mức `score_thresholds`, 2 bucket private `exam-bank-papers` & `exam-bank-solutions`, RPC `count_new_exam_bank_papers()` hoạt động).
 
 ## Tests
 
