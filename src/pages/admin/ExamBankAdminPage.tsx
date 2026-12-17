@@ -455,8 +455,8 @@ export default function ExamBankAdminPage() {
   return (
     <div className="space-y-4">
       <header className="rounded-card border-2 border-bm-ink bg-bm-white p-4 shadow-hard-s flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-bm-ink">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl sm:text-[26px] font-extrabold text-bm-ink">
             Quản lý kho đề thi đặc sắc
           </h1>
           <p className="text-sm text-bm-ink-muted">
@@ -470,7 +470,7 @@ export default function ExamBankAdminPage() {
         </Button>
       </header>
 
-      <section className="rounded-card border border-bm-line bg-bm-white p-3 grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-2.5 items-end">
+      <section className="rounded-card border border-bm-line bg-bm-white p-3.5 grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-3 items-end">
         <div>
           <span className="block text-xs font-bold text-bm-ink-muted mb-1">Tìm kiếm</span>
           <BmSearchInput
@@ -563,49 +563,50 @@ export default function ExamBankAdminPage() {
         />
       ) : (
         <>
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {filtered.map((paper) => (
             <article
               key={paper.id}
-              className="rounded-card border border-bm-line hover:border-bm-ink bg-bm-white px-3.5 py-2.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+              className="rounded-card border border-bm-line hover:border-bm-ink bg-bm-white px-4 py-3.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <div className="space-y-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   {isNewExamPaper(paper.created_at) && (
-                    <Badge variant="ink" className="text-[11px] px-2 py-0">
+                    <Badge variant="ink" className="text-xs px-2.5 py-0.5">
                       Mới
                     </Badge>
                   )}
                   <Badge
                     variant={paper.is_published ? "green" : "gray"}
-                    className="text-[11px] px-2 py-0"
+                    className="text-xs px-2.5 py-0.5"
                   >
                     {paper.is_published ? "Đang hiện" : "Đang ẩn"}
                   </Badge>
-                  <h2 className="font-display text-[15px] font-bold text-bm-ink leading-snug">
+                  <h2 className="font-display text-base sm:text-[17px] font-extrabold text-bm-ink leading-snug">
                     {paper.title}
                   </h2>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-bm-ink-muted">
-                  <span>
-                    {paper.school_name} • {paper.province_name} • Năm {paper.exam_year} •{" "}
-                    {formatDateVi(paper.created_at)}
-                  </span>
-                  <Badge variant="orange" className="text-[11px] px-2 py-0">
+                <p className="text-[13px] text-bm-ink-muted">
+                  {paper.school_name} • {paper.province_name} • Năm {paper.exam_year} • Thêm ngày{" "}
+                  {formatDateVi(paper.created_at)}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <Badge variant="orange" className="text-xs px-2.5 py-0.5">
                     {EXAM_BANK_TYPE_LABELS[paper.exam_type]}
                   </Badge>
                   <Badge
                     variant={paper.has_solution ? "yellow" : "outline"}
-                    className="text-[11px] px-2 py-0"
+                    className="text-xs px-2.5 py-0.5"
                   >
-                    <FileText className="h-3 w-3" aria-hidden="true" />
-                    {paper.has_solution ? "Có lời giải" : "Chưa có lời giải"}
+                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                    {paper.has_solution ? "Có lời giải chi tiết" : "Chưa có lời giải"}
                   </Badge>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button

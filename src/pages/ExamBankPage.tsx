@@ -203,9 +203,9 @@ export default function ExamBankPage() {
   }
 
   const content = (
-    <div className="space-y-3.5">
-      <section className="space-y-0.5">
-        <h1 className="font-display text-xl sm:text-2xl font-extrabold text-bm-ink">
+    <div className="space-y-4">
+      <section className="space-y-1">
+        <h1 className="font-display text-2xl sm:text-[26px] font-extrabold text-bm-ink">
           Các đề thi đặc sắc trên cả nước
         </h1>
         <p className="text-sm text-bm-ink-muted">
@@ -217,9 +217,9 @@ export default function ExamBankPage() {
       {/* Filter bar matching Figure 20 */}
       <section
         aria-label="Bộ lọc kho đề"
-        className="rounded-card border border-bm-line bg-bm-white p-3 space-y-2.5"
+        className="rounded-card border border-bm-line bg-bm-white p-3.5 space-y-3"
       >
-        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-2.5 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-3 items-end">
           <div>
             <span className="block text-xs font-bold text-bm-ink-muted mb-1">
               Tìm không dấu theo trường hoặc tên đề
@@ -274,7 +274,7 @@ export default function ExamBankPage() {
               type="button"
               onClick={() => setSavedOnly(false)}
               className={cn(
-                "min-h-[36px] px-3.5 rounded-full border text-xs font-bold transition-colors",
+                "min-h-[40px] px-4 rounded-full border text-sm font-bold transition-colors",
                 !savedOnly
                   ? "border-bm-ink bg-bm-ink text-bm-white"
                   : "border-bm-line bg-bm-surface text-bm-ink hover:bg-bm-orange-light",
@@ -286,7 +286,7 @@ export default function ExamBankPage() {
               type="button"
               onClick={() => setSavedOnly(true)}
               className={cn(
-                "min-h-[36px] px-3.5 rounded-full border text-xs font-bold transition-colors",
+                "min-h-[40px] px-4 rounded-full border text-sm font-bold transition-colors",
                 savedOnly
                   ? "border-bm-ink bg-bm-ink text-bm-white"
                   : "border-bm-line bg-bm-surface text-bm-ink hover:bg-bm-orange-light",
@@ -342,7 +342,7 @@ export default function ExamBankPage() {
 
       {!isLoading && !isError && filteredPapers.length > 0 && (
         <>
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {filteredPapers.map((paper) => {
             const isNew = isNewExamPaper(paper.created_at);
             const isSaved = savedIds.has(paper.id);
@@ -354,36 +354,37 @@ export default function ExamBankPage() {
             return (
               <article
                 key={paper.id}
-                className="rounded-card border border-bm-line hover:border-bm-ink bg-bm-white px-3.5 py-2.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                className="rounded-card border border-bm-line hover:border-bm-ink bg-bm-white px-4 py-3.5 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="space-y-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     {isNew && (
-                      <Badge variant="ink" data-testid="paper-new-badge" className="text-[11px] px-2 py-0">
+                      <Badge variant="ink" data-testid="paper-new-badge" className="text-xs px-2.5 py-0.5">
                         Mới
                       </Badge>
                     )}
-                    <h2 className="font-display text-[15px] font-bold text-bm-ink leading-snug">
+                    <h2 className="font-display text-base sm:text-[17px] font-extrabold text-bm-ink leading-snug">
                       {paper.title}
                     </h2>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-bm-ink-muted">
-                    <span>
-                      {paper.school_name}, {paper.province_name} • {formatDateVi(paper.created_at)}
-                    </span>
-                    <Badge variant="orange" className="text-[11px] px-2 py-0">
+                  <p className="text-[13px] text-bm-ink-muted">
+                    {paper.school_name}, {paper.province_name} • Thêm ngày {formatDateVi(paper.created_at)}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <Badge variant="orange" className="text-xs px-2.5 py-0.5">
                       {EXAM_BANK_TYPE_LABELS[paper.exam_type]}
                     </Badge>
                     {paper.has_solution && (
-                      <Badge variant="gray" className="text-[11px] px-2 py-0">
-                        Có lời giải
+                      <Badge variant="gray" className="text-xs px-2.5 py-0.5">
+                        Có lời giải chi tiết
                       </Badge>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-2 shrink-0">
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
