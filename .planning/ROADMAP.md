@@ -66,7 +66,7 @@ Full details: [.planning/milestones/v3.0-ROADMAP.md](.planning/milestones/v3.0-R
 - [x] **Phase 23: Theme bản 2 và mèo Abu** - Token màu, font, khoảng cách, 17 component, Abu 5 biểu cảm giữ chỗ, truy cập; bỏ dark mode
 - [x] **Phase 24: Khung chung và nút hỗ trợ nổi** - Thanh trên cam logo "BuMath-X", cột trái 264px, thanh đáy điện thoại, khung quản trị/tổ chấm gọn theo §3.1, nút nổi "Hỗ trợ" (Zalo + Facebook), trang 404 v2
 - [x] **Phase 25: Công khai và tài khoản** - Landing thuần ôn thi vào 10 (bỏ lớp 7–8, bảng giá cũ, form Google Sheets), giới thiệu, học thử cho khách, đăng nhập, đăng ký không cần admin duyệt, quên mật khẩu
-- [ ] **Phase 26: Kho đề thi đặc sắc và ngưỡng màu** - Kho đề có lọc không dấu, xem nhanh, tải PDF & lời giải cho học viên đã đóng học phí (khách chỉ xem đề), quản trị đăng đề nhanh, cấu hình ngưỡng màu và mẫu câu
+- [x] **Phase 26: Kho đề thi đặc sắc và ngưỡng màu** - Kho đề có lọc không dấu, xem nhanh, tải PDF & lời giải cho học viên đã đóng học phí (khách chỉ xem đề), quản trị đăng đề nhanh, cấu hình ngưỡng màu và mẫu câu
 - [ ] **Phase 27: Trang chủ và chọn trường** - Trang chủ 4 ô, chọn trường/tỉnh có tìm không dấu, dữ liệu 22 trường mẫu + tỉnh/thành trong DB, điểm mốc `m` tuỳ chọn theo trường, quản trị trường và khoá
 - [ ] **Phase 28: Học bài và mục tiêu** - Khoá học của tôi, trang học hai cột, video dài/ngắn AI (tự ẩn tab nếu chưa có, chừa `source_lesson_id`/`status`), mờ nước, nhớ vị trí; hồ sơ; mục tiêu và tiến độ
 - [ ] **Phase 29: Hỏi đáp dưới video dài** - Nâng cấp `lesson_chat_messages` thành hỏi đáp có đính kèm, mốc giây, trạng thái `Chờ trả lời` / `Đã trả lời` (không ràng buộc cuối tuần); Câu hỏi của tôi; hàng chờ tổ chấm
@@ -148,10 +148,10 @@ Plans:
   5. Quản trị sửa 4 mức ngưỡng (<50, 50–65, 65–80, ≥80) gồm màu, nhãn, sticker và mẫu câu thông báo; giá trị đã lưu đọc lại đúng
 **Plans**: 4 plans
 Plans:
-- [x] 25-01-PLAN.md — DB migration (`is_free_preview`, anon `lessons_view`, `resolve_login_email`), centralized auth API & validators
-- [x] 25-02-PLAN.md — AuthShell v2, Login, Register (single phone + light parent consent), ForgotPassword, ResetPassword, ProtectedRoute
-- [x] 25-03-PLAN.md — Guest free-preview playback inside `/khoa-hoc/:courseSlug` & admin `is_free_preview` toggle
-- [x] 25-04-PLAN.md — Public v2 Header, Footer, Landing `/`, `/gioi-thieu` & SEO metadata
+- [x] 26-01-PLAN.md — DB migration (`tuition_status`, `exam_bank_papers`, `score_thresholds`, Storage RLS), 34 provinces & APIs
+- [x] 26-02-PLAN.md — `/kho-de` ExamBankPage, paper-frame Quick View modal, live 7-day new-paper badge
+- [x] 26-03-PLAN.md — `/quan-tri/kho-de` quick-publish CRUD & `/quan-tri/nguong-mau` 4-tier config
+- [x] 26-04-PLAN.md — App.tsx & SEO wiring, ci:local + audits, 26-VERIFICATION.md & 26-UAT.md
 **UI hint**: yes
 
 ### Phase 27: Trang chủ và chọn trường
@@ -270,7 +270,7 @@ Plans:
 | 23. Theme bản 2 và mèo Abu | v4.0 | 11/11 | Complete | 2026-12-16 |
 | 24. Khung chung và nút hỗ trợ nổi | v4.0 | 4/4 | Complete | 2026-12-16 |
 | 25. Công khai và tài khoản | v4.0 | 4/4 | Complete | 2026-12-17 |
-| 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 0/TBD | Not started | - |
+| 26. Kho đề thi đặc sắc và ngưỡng màu | v4.0 | 4/4 | Complete | 2026-12-17 |
 | 27. Trang chủ và chọn trường | v4.0 | 0/TBD | Not started | - |
 | 28. Học bài và mục tiêu | v4.0 | 0/TBD | Not started | - |
 | 29. Hỏi đáp dưới video dài | v4.0 | 0/TBD | Not started | - |

@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { fetchOpenExamSessionsForStudent } from "@/lib/api/exams";
+import { countNewExamBankPapers } from "@/lib/api/exam-bank";
 
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: vi.fn(),
@@ -15,6 +16,10 @@ vi.mock("@/components/student/BellNotification", () => ({
 
 vi.mock("@/lib/api/exams", () => ({
   fetchOpenExamSessionsForStudent: vi.fn().mockResolvedValue([]),
+}));
+
+vi.mock("@/lib/api/exam-bank", () => ({
+  countNewExamBankPapers: vi.fn().mockResolvedValue(0),
 }));
 
 function setProfile(overrides: Record<string, unknown> = {}) {
@@ -67,6 +72,7 @@ describe("StudentLayout", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(fetchOpenExamSessionsForStudent).mockResolvedValue([]);
+    vi.mocked(countNewExamBankPapers).mockResolvedValue(0);
     setProfile();
   });
 

@@ -48,6 +48,7 @@ export default function StudentLayout({
 
   const { examBanner, newExamCount: liveNewExamCount } = useShellStatus({
     enabled: !isFocused && profile?.role === "student",
+    countEnabled: !isFocused && Boolean(profile),
     newExamCountOverride: newExamCount,
   });
 

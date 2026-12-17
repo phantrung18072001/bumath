@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchOpenExamSessionsForStudent, type StudentExamSession } from "@/lib/api/exams";
+import { countNewExamBankPapers } from "@/lib/api/exam-bank";
 
 export interface ExamBannerStatus {
   state: "open" | "done" | "idle";
@@ -43,7 +44,11 @@ export function deriveExamBannerStatus(
   return { state: "idle", text: "Xem lịch các đợt thi thử" };
 }
 
-export function useShellStatus(options?: { enabled?: boolean; newExamCountOverride?: number }) {
+export function useShellStatus(options?: {
+  enabled?: boolean;
+  countEnabled?: boolean;
+  newExamCountOverride?: number;
+}) {
   const { data } = useQuery({
     queryKey: ["student-shell-exam-status"],
     queryFn: fetchOpenExamSessionsForStudent,
@@ -52,9 +57,21 @@ export function useShellStatus(options?: { enabled?: boolean; newExamCountOverri
     enabled: Boolean(options?.enabled),
   });
 
+  const shouldFetchCount =
+    (options?.countEnabled ?? Boolean(options?.enabled)) &&
+    options?.newExamCountOverride === undefined;
+
+  const { data: liveNewExamCount } = useQuery({
+    queryKey: ["exam-bank-new-count"],
+    queryFn: countNewExamBankPapers,
+    staleTime: 60_000,
+    retry: false,
+    enabled: shouldFetchCount,
+  });
+
   return {
     examBanner: deriveExamBannerStatus(data),
-    newExamCount: options?.newExamCountOverride ?? 0,
+    newExamCount: options?.newExamCountOverride ?? liveNewExamCount ?? 0,
   };
 }
 

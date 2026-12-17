@@ -72,16 +72,16 @@ Phạm vi v4.0: chuyển hẳn sang sản phẩm **BuMath-X (Bản 2)** chỉ ô
 
 ### Kho đề thi đặc sắc (FR-06)
 
-- [ ] **BANK-01**: Danh sách đề mới nhất ở trên; lọc ô tìm không dấu, tỉnh thành, loại đề; nhãn "Mới" 7 ngày đầu
-- [ ] **BANK-02**: Mỗi đề có Xem nhanh (trình bày như đề giấy), Tải PDF, Lưu; có danh sách đề đã lưu
-- [ ] **BANK-03**: Quyền đã chốt theo bản 2: khách & tài khoản miễn phí chỉ xem đề; tải PDF và xem lời giải chi tiết chỉ mở cho học viên đã đóng học phí (đợt 1 trong hạn hoặc đủ 2 đợt), bảo vệ bằng RLS/Storage policy
-- [ ] **BANK-04**: Quản trị đăng đề trong dưới một phút: tiêu đề, trường, tỉnh, năm, loại, tệp đề, tệp lời giải; sửa, ẩn
+- [x] **BANK-01**: Danh sách đề mới nhất ở trên; lọc ô tìm không dấu, tỉnh thành, loại đề; nhãn "Mới" 7 ngày đầu
+- [x] **BANK-02**: Mỗi đề có Xem nhanh (trình bày như đề giấy), Tải PDF, Lưu; có danh sách đề đã lưu
+- [x] **BANK-03**: Quyền đã chốt theo bản 2: khách & tài khoản miễn phí chỉ xem đề; tải PDF và xem lời giải chi tiết chỉ mở cho học viên đã đóng học phí (đợt 1 trong hạn hoặc đủ 2 đợt), bảo vệ bằng RLS/Storage policy
+- [x] **BANK-04**: Quản trị đăng đề trong dưới một phút: tiêu đề, trường, tỉnh, năm, loại, tệp đề, tệp lời giải; sửa, ẩn
 
 ### Quản trị
 
 - [ ] **ADM-01**: Trường và khoá học: quản lý trường/tỉnh (thêm ô tuỳ chọn **điểm mốc `m` riêng** trên từng trường, để trống mặc định `7,0`), gắn khoá với trường và nội dung (ô 1 / ô 2)
 - [ ] **ADM-02**: Bài giảng trong khoá: thêm loại video (`Video dài` / `Video ngắn AI`, hỗ trợ `source_lesson_id`, `status`) và đánh dấu nửa đầu / nửa sau
-- [ ] **ADM-03**: Ngưỡng màu và mẫu câu: sửa 4 mức (<50, 50–65, 65–80, ≥80), màu, nhãn, sticker, mẫu câu thông báo
+- [x] **ADM-03**: Ngưỡng màu và mẫu câu: sửa 4 mức (<50, 50–65, 65–80, ≥80), màu, nhãn, sticker, mẫu câu thông báo
 
 ### Thi thử tự luận linh hoạt (FR-04, FR-05, FR-13)
 
@@ -160,11 +160,11 @@ Mang sang từ Phase 22; số phase gán khi bắt đầu v5.0.
 | PUB-01 | Phase 25 | Complete |
 | PUB-02 | Phase 25 | Complete |
 | PUB-03 | Phase 25 | Complete |
-| BANK-01 | Phase 26 | Pending |
-| BANK-02 | Phase 26 | Pending |
-| BANK-03 | Phase 26 | Pending |
-| BANK-04 | Phase 26 | Pending |
-| ADM-03 | Phase 26 | Pending |
+| BANK-01 | Phase 26 | Complete |
+| BANK-02 | Phase 26 | Complete |
+| BANK-03 | Phase 26 | Complete |
+| BANK-04 | Phase 26 | Complete |
+| ADM-03 | Phase 26 | Complete |
 | HOME-01 | Phase 27 | Pending |
 | HOME-02 | Phase 27 | Pending |
 | SCHOOL-01 | Phase 27 | Pending |
